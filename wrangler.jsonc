@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zhliu-blog",
+  "compatibility_date": "2026-07-02",
+  "assets": {
+    "directory": "public"
+  },
+  "routes": [
+    {
+      "pattern": "zhliu.com/*",
+      "zone_name": "zhliu.com"
+    },
+    {
+      "pattern": "www.zhliu.com/*",
+      "zone_name": "zhliu.com"
+    }
+  ]
+}
