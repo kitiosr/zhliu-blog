@@ -3,7 +3,8 @@ title: "zhliu 的博客"
 languageCode: "zh-CN"
 theme: "PaperMod"
 
-paginate: 10
+pagination:
+  pagerSize: 10
 
 menu:
   main:
