@@ -1,7 +1,14 @@
-baseURL: "https://zhliu.com"
+baseURL: "https://zhliu.com/"
 title: "zhliu 的博客"
-languageCode: "zh-CN"
+locale: "zh-CN"
 theme: "PaperMod"
+enableRobotsTXT: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
 
 pagination:
   pagerSize: 10
@@ -17,13 +24,17 @@ menu:
     - name: 标签
       url: /tags/
       weight: 3
+    - name: 搜索
+      url: /search/
+      weight: 4
     - name: 关于
       url: /about/
-      weight: 4
+      weight: 5
 
 params:
   description: "软件开发工程师的思考与记录"
   author: "zhliu"
+  DateFormat: "2006-01-02"
   defaultTheme: "auto"
   ShowReadingTime: true
   ShowShareButtons: true
@@ -33,4 +44,4 @@ params:
 
   homeInfoParams:
     Title: "你好，我是 zhliu 👋"
-    Content: "欢迎来到我的个人技术博客"
+    Content: "这里记录后端开发、工程实践、系统设计和日常问题排查。"
