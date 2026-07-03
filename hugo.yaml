@@ -34,6 +34,11 @@ menu:
 params:
   description: "软件开发工程师的思考与记录"
   author: "zhliu"
+  assets:
+    favicon: "favicon.ico?v=20260703"
+    favicon16x16: "favicon-16x16.png?v=20260703"
+    favicon32x32: "favicon-32x32.png?v=20260703"
+    apple_touch_icon: "apple-touch-icon.png?v=20260703"
   DateFormat: "2006-01-02"
   defaultTheme: "auto"
   ShowReadingTime: true

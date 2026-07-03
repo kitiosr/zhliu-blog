@@ -41,8 +41,8 @@ content:
         type: date
         required: true
         options:
-          time: true
-          format: yyyy-MM-dd'T'HH:mm:ssxxx
+          time: false
+          format: yyyy-MM-dd
       - name: draft
         label: 草稿
         type: boolean
@@ -210,6 +210,22 @@ content:
               - name: author
                 label: 作者
                 type: string
+              - name: assets
+                label: 站点图标
+                type: object
+                fields:
+                  - name: favicon
+                    label: ICO 图标
+                    type: string
+                  - name: favicon16x16
+                    label: 16x16 图标
+                    type: string
+                  - name: favicon32x32
+                    label: 32x32 图标
+                    type: string
+                  - name: apple_touch_icon
+                    label: Apple Touch 图标
+                    type: string
               - name: DateFormat
                 label: 日期格式
                 type: string
