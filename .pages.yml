@@ -1,0 +1,94 @@
+media:
+  - name: images
+    label: Images
+    input: static/images
+    output: /images
+    categories: [image]
+    extensions: [png, jpg, jpeg, gif, webp, svg]
+    rename: safe
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    filename:
+      template: "{year}-{month}-{day}-{title}.md"
+      field: create
+    view:
+      fields: [title, date, draft, tags, categories]
+      primary: title
+      sort: [date, title]
+      search: [title, tags, categories, body]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm:ssxxx
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+          switcher: true
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: about
+        label: About page
+        type: file
+        path: content/about.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            readonly: true
+          - name: summary
+            label: Summary
+            type: text
+            options:
+              maxlength: 160
+          - name: showToc
+            label: Show table of contents
+            type: boolean
+            default: false
+          - name: body
+            label: Body
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+              switcher: true
