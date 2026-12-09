@@ -50,10 +50,18 @@ content:
       - name: topics
         label: 首页主题
         type: select
-        default: 工程
+        default: agent
         description: 留空的文章仅在归档、标签和搜索等页面展示。
         options:
-          values: [Agent, 大模型, RAG, 工程]
+          values:
+            - { name: llm, label: "LLM 大模型" }
+            - { name: agent, label: "AI Agent" }
+            - { name: multi-agent, label: "Multi-Agent" }
+            - { name: ai-coding, label: "AI Coding" }
+            - { name: mcp-skills, label: "MCP & Skills" }
+            - { name: rag, label: "RAG 知识库" }
+            - { name: ai-infra, label: "AI Infra" }
+            - { name: frontier, label: "AI 前沿" }
       - name: indexOrder
         label: 同日文章排序
         type: number

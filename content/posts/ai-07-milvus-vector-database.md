@@ -2,7 +2,7 @@
 title: "07 Milvus向量数据库实战"
 summary: "介绍 Milvus 在向量检索系统中的定位、集合设计、字段规划、索引搜索、数据更新和生产排查要点，帮助后端开发者把语义检索落到工程实现。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: RAG
 tags:
   - Milvus

@@ -2,7 +2,7 @@
 title: "08 LangChain入门"
 summary: "从工程角度理解 LangChain 的定位：它不是魔法框架，而是一组用于组织模型、Prompt、检索器、工具和链路的抽象，适合在复杂 AI 应用中降低胶水代码成本。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: 工程
 tags:
   - LangChain

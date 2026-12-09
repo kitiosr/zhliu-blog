@@ -1,4 +1,4 @@
-# zhliu · Agent 与大模型
+# zhliu's AI Blog
 
 这是一个基于 Hugo 和 PaperMod 主题的静态博客。代码推送到 GitHub 后，由 Cloudflare Pages 自动构建并发布到 `https://zhliu.com/`。
 
@@ -36,7 +36,11 @@
 
 ### 首页主题与排序
 
-每篇文章用 `topics` 单选一个首页主题（`Agent`、`大模型`、`RAG` 或 `工程`）。不填主题的文章仍保留原链接，可从索引和搜索找到。原有标签与分类独立保留。
+每篇文章用 `topics` 选择一个主题，分别是 `llm`、`agent`、`multi-agent`、`ai-coding`、`mcp-skills`、`rag`、`ai-infra` 和 `frontier`。专题介绍放在 `content/topics/<主题>/_index.md`。没选主题的公开文章仍可在索引和搜索找到。
+
+七个栏目入口定义在 `data/columns.yaml`，正文分别放在 `content/{knowledge,models,lab,skills,resources,notes,papers}.md`。
+
+旧文章保留为草稿，只在执行 `hugo server -D` 时可见。恢复前建议先重写内容、选择新主题，再关闭草稿。
 
 首页和主题页按日期倒序排列。同一天发布多篇时，可用 `indexOrder` 调整顺序，数字越小越靠前，未填的排在当天末尾。标题开头的两位数字和空格会显示为系列编号，无编号时显示月日。
 
@@ -102,7 +106,7 @@ content/posts/my-new-post.md
 
 ```yaml
 title: "文章标题"
-topics: Agent
+topics: agent
 summary: "文章摘要"
 date: 2026-07-03T10:00:00+08:00
 draft: false

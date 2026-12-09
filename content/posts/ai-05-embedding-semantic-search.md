@@ -2,7 +2,7 @@
 title: "05 Embedding与语义检索"
 summary: "解释 Embedding 如何把文本转成向量，语义检索如何基于向量相似度召回相关内容，以及后端实现时需要处理的切分、索引、召回和重排问题。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: RAG
 indexOrder: 5
 tags:

@@ -48,7 +48,7 @@ a, button { transition: color 160ms, background-color 160ms; }
 a:hover, button:hover, a[aria-current], .wordmark span { color: var(--accent); }
 ::selection { background: var(--accent); color: var(--theme); }
 
-.icon, .site-header, .site-header nav, .site-header a, .site-header button,
+.icon, .site-header, .site-header nav, .site-actions, .site-header a, .site-header button,
 .index-bar, .index-bar > a, .unavailable, .topics a, .topics h2 {
   display: flex;
   align-items: center;
@@ -77,7 +77,10 @@ a:hover, button:hover, a[aria-current], .wordmark span { color: var(--accent); }
   letter-spacing: -1.8px;
 }
 
-.site-header nav { font-size: 14px; gap: clamp(4px, 1.4vw, 20px); flex-wrap: wrap; }
+.site-header nav { font-size: 14px; gap: clamp(4px, 1.15vw, 16px); flex-wrap: wrap; }
+.site-menu { margin-left: auto; }
+.site-actions { margin-left: clamp(4px, 1.15vw, 16px); }
+.site-menu a { white-space: nowrap; }
 .site-header :is(a,button), .index-bar :is(a,.unavailable) {
   min-height: 44px;
   min-width: 44px;
@@ -169,11 +172,24 @@ a:hover, button:hover, a[aria-current], .wordmark span { color: var(--accent); }
 }
 .notes-index:has(.dated) .note-link { grid-template-columns: 44px minmax(0, 1fr) auto 16px; }
 .note-title { font-size: clamp(15px, 1.8vw, 21px); font-weight: 500; line-height: 1.5; }
+.note-title small, .column-list small { display: block; color: var(--secondary); font-size: 14px; font-weight: 400; line-height: 1.65; }
+.note-title small { margin-top: 6px; }
 .note-link .icon { color: var(--secondary); transition: transform 160ms; }
 .note-link:is(:hover,:focus-visible) :is(.note-id,.icon) { color: var(--accent); }
 .note-link:hover .icon { transform: translate(2px, -2px); }
 .notes-empty { padding: 24px 0; color: var(--content); }
 .notes-empty a, .index-tools a, .post-content a:not(.anchor), .toc a:hover { color: var(--accent); }
+.topic-experiment { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 12px; }
+.topic-experiment h2, .column-heading h2 { font-size: 18px; font-weight: 600; }
+.topic-experiment p { margin-top: 8px; color: var(--content); }
+.column-index { margin-top: clamp(24px, 3.2vw, 40px); }
+.column-heading, .column-heading nav { display: flex; align-items: center; gap: 16px; }
+.column-heading { justify-content: space-between; }
+.column-heading a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--secondary); }
+.column-heading a:hover { color: var(--accent); }
+.column-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.column-list a { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding: 8px 0; }
+.column-list .icon { color: var(--secondary); }
 
 /* Article, archive, search and taxonomy pages. */
 .page-header h1, .post-title {
@@ -254,26 +270,29 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
 @media (max-width: 675px) {
   :root { --gap: 5.5vw; --header-height: 60px; }
   .wordmark { font-size: 23px; }
-  .site-header nav { gap: clamp(2px, 1.2vw, 8px); font-size: 13px; }
+  .site-header { padding-top: 4px; }
+  .site-header .site-menu { order: 1; width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font-size: 13px; }
+  .site-menu a { justify-content: flex-start; }
   .site-header .icon { font-size: 17px; }
   .notes-hero, .notes-grid { display: block; }
   .notes-hero > div { padding: 28px 0 0; }
   .notes-hero h1 { font-size: clamp(30px, 9vw, 46px); }
   .notes-wave { height: clamp(130px, 34vw, 160px); margin-bottom: 10px; }
   .notes-grid { padding-top: 12px; }
-  .topics { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 13px; }
+  .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; font-size: 13px; }
   .topics h2, .topics a span, .note-topic { display: none; }
   .topics a {
     min-width: 44px;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 0;
-    padding: 0 4px;
+    padding: 0 6px;
     border-left: none;
     border-bottom: 2px solid transparent;
   }
   .topics a[aria-current] { background: none; }
   .index-bar { margin-top: 8px; }
   .index-bar h2 { font-size: 16px; }
+  .column-list { column-gap: 16px; }
   .note-link { grid-template-columns: 20px minmax(0, 1fr) 16px; gap: 8px; min-height: 50px; }
   .notes-index:has(.dated) .note-link { grid-template-columns: 40px minmax(0, 1fr) 16px; }
   .archive-group .note-title { font-size: 15px; }
@@ -288,7 +307,6 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
 @media (max-width: 360px) {
   :root { --gap: 12px; }
   .wordmark { font-size: 20px; }
-  .site-header nav { gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

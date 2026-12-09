@@ -5,14 +5,11 @@ summary: "关于 zhliu 和这个博客"
 showToc: false
 hideMeta: true
 disableShare: true
+hiddenInRss: true
 ---
 
-你好，我是 zhliu，一名专注于后端开发和 AI 应用的工程师。
+你好，我是 zhliu，一名专注于大模型与 AI Agent 的开发者。我从后端工程出发，关心模型接进系统以后，工具怎么调用、权限怎么划、结果怎么验证。
 
-我在这里记录做 AI 应用时遇到的工程问题。
+我把这里当作实验记录。每篇实战尽量交代约束、改动和验收，也记录调度失败、判断失误和后来修正的做法。
 
-- [Agent 与工具调用](/posts/ai-09-agent-tool-calling/)里，哪些操作可以交给模型，哪些需要程序校验？
-- [接入大模型](/posts/ai-03-llm-api-principles/)时，如何处理流式响应、超时和重试？
-- [知识库答错了](/posts/ai-14-rag-evaluation-optimization/)，怎样分辨问题出在检索还是生成？
-
-我会尽量写清楚问题的背景、做过的取舍和验证方法。你可以从[文章索引](/archives/)挑一篇感兴趣的开始读，也可以通过 [RSS](/index.xml) 订阅更新。
+第一项实验就是这个博客。可以从[三位 Agent 如何协作改博客](/posts/orca-multi-agent-blog/)读起，也可以逛[文章索引](/archives/)或订阅 [RSS](/index.xml)。

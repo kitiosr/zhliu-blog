@@ -2,7 +2,7 @@
 title: "12 NLP文本处理与文档清洗"
 summary: "补齐 NLP 文本处理基础：分词、清洗、规范化、去重、分段、元数据抽取和文档质量控制，这些是 RAG 与知识库效果稳定的前置工程。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: RAG
 tags:
   - NLP

@@ -2,7 +2,7 @@
 title: "02 Pydantic与结构化数据输出"
 summary: "介绍如何用 Pydantic 约束输入输出、表达业务结构，并把大模型的不稳定文本输出转成后端系统可以验证、存储和消费的结构化数据。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: 工程
 tags:
   - Pydantic

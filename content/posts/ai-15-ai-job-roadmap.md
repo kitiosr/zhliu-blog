@@ -2,7 +2,7 @@
 title: "15 AI岗位能力地图与学习路线"
 summary: "对照 AI 服务开发岗位要求，把 FastAPI、Pydantic、LangChain、LlamaIndex、RAG、Embedding、Milvus、流式问答和工程化部署整理成可执行的学习路线和项目作品清单。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: 工程
 tags:
   - AI岗位

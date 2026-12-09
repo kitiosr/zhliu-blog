@@ -2,7 +2,7 @@
 title: "06 RAG系统完整实现"
 summary: "从知识入库、文本切分、向量化、检索、重排、上下文拼接、答案生成和引用返回几个环节，梳理一个可落地 RAG 系统的完整实现路径。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: RAG
 tags:
   - RAG

@@ -1,5 +1,5 @@
 baseURL: "https://zhliu.com/"
-title: "zhliu · Agent 与大模型"
+title: "zhliu's AI Blog"
 defaultContentLanguage: zh
 locale: "zh-CN"
 theme: "PaperMod"
@@ -24,15 +24,27 @@ menu:
     - name: 首页
       url: /
       weight: 1
-    - name: 索引
-      url: /archives/
+    - name: 大模型
+      url: /topics/llm/
       weight: 2
+    - name: Agent
+      url: /topics/agent/
+      weight: 3
+    - name: AI 编程
+      url: /topics/ai-coding/
+      weight: 4
+    - name: 知识库
+      url: /knowledge/
+      weight: 5
+    - name: 实验室
+      url: /lab/
+      weight: 6
+    - name: 导航
+      url: /resources/
+      weight: 7
     - name: 关于
       url: /about/
-      weight: 3
-    - name: 搜索
-      url: /search/
-      weight: 4
+      weight: 8
 
 params:
   description: "zhliu 的 AI 工程笔记，记录 Agent、模型调用、RAG 与应用部署实践。"
@@ -53,4 +65,4 @@ params:
 
   homeInfoParams:
     Title: "Agent 与大模型"
-    Content: "我是 zhliu，记录构建 AI 应用的工程实践。"
+    Content: "你好，我是 zhliu。我写大模型、Agent 和 AI 编程，也记录把它们接进真实工程的过程。"

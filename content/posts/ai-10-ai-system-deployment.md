@@ -2,7 +2,7 @@
 title: "10 AI系统工程化部署"
 summary: "总结 AI 应用从 demo 到生产需要补齐的工程能力：配置管理、异步任务、缓存、限流、日志、监控、评测、成本控制、灰度发布和安全边界。"
 date: 2026-07-03
-draft: false
+draft: true
 topics: 工程
 tags:
   - AI部署
