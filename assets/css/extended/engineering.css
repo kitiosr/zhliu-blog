@@ -193,15 +193,28 @@ a:hover, button:hover, a[aria-current], .wordmark span { color: var(--accent); }
 .md-content a:not(.anchor) { text-decoration-color: var(--border); }
 .md-content a:hover { text-decoration-color: currentColor; }
 .md-content blockquote { border-color: var(--accent); }
-.md-content pre code { padding: 20px; font: 14px/1.75 var(--mono); }
-.md-content :is(.highlight, pre):has(> .copy-code) pre code,
-.md-content pre:has(> .copy-code) code { padding-top: 40px; }
 .md-content .highlight { border: 1px solid var(--border); }
+.md-content .highlight > pre {
+  overflow-x: auto;
+  background: var(--code-block-bg) !important;
+  border-radius: var(--radius);
+}
+.md-content pre code { padding: 20px; font: 14px/1.75 var(--mono); }
+.md-content .highlight > pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  overflow-x: visible;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.md-content :is(.highlight, pre):has(> .copy-code) pre code,
+.md-content pre:has(> .copy-code) code { padding-top: 46px; }
 details.toc summary { padding: 12px 16px; }
 details.toc .inner { font-size: 15px; line-height: 1.9; }
 .post-tags a, .terms-tags a { background: var(--entry); border: 1px solid var(--border); }
 .post-tags a:hover, .terms-tags a:hover, .paginav a:hover { color: var(--accent); background: var(--selected); }
-.copy-code { display: block; top: 6px; right: 6px; color: var(--copy-fg); background: var(--copy-bg); padding: 4px 8px; font-size: 12px; }
+.copy-code { display: block; top: 8px; right: 8px; color: var(--copy-fg); background: var(--copy-bg); padding: 4px 8px; font-size: 12px; }
 .copy-code:hover { color: var(--copy-hover); }
 .index-tools { display: flex; align-items: center; gap: 24px; margin: 12px 0; font-size: 14px; }
 .index-tools a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -241,9 +254,8 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
 @media (max-width: 675px) {
   :root { --gap: 5.5vw; --header-height: 60px; }
   .wordmark { font-size: 23px; }
-  .site-header nav { gap: 0; font-size: 13px; }
+  .site-header nav { gap: clamp(2px, 1.2vw, 8px); font-size: 13px; }
   .site-header .icon { font-size: 17px; }
-  .site-header :is(a,button) { min-width: 40px; }
   .notes-hero, .notes-grid { display: block; }
   .notes-hero > div { padding: 28px 0 0; }
   .notes-hero h1 { font-size: clamp(30px, 9vw, 46px); }
@@ -271,6 +283,12 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
   .md-content pre code { padding: 16px; font-size: 13px; }
   .footer { line-height: 20px; }
   .top-link, .list .top-link { right: 12px; bottom: 16px; transform: none; }
+}
+
+@media (max-width: 360px) {
+  :root { --gap: 12px; }
+  .wordmark { font-size: 20px; }
+  .site-header nav { gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
