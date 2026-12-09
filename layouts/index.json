@@ -1,0 +1,8 @@
+{{- /* Keep the index local to each render, including incremental Hugo server rebuilds. */ -}}
+{{- $entries := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- if not .Params.searchHidden -}}
+    {{- $entries = $entries | append (dict "title" .Title "summary" .Summary "content" .Plain "permalink" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

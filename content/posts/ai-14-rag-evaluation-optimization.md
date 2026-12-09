@@ -3,6 +3,8 @@ title: "14 RAG评测与检索优化"
 summary: "补齐 RAG 从能跑到好用之间的关键能力：评测集、检索命中率、引用准确率、混合检索、重排、无答案拒答和线上反馈闭环。"
 date: 2026-07-03
 draft: false
+topics: RAG
+indexOrder: 3
 tags:
   - RAG评测
   - 检索优化

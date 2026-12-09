@@ -1,0 +1,2 @@
+{{- /* Only bundle the local Lucide assets supplied by our templates. */ -}}
+<span class="icon icon-{{ . }}" aria-hidden="true">{{ (resources.Get (printf "icons/%s.svg" .)).Content | safeHTML }}</span>

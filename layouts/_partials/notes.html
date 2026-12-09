@@ -1,0 +1,63 @@
+{{- $topics := slice "Agent" "大模型" "RAG" "工程" -}}
+{{- $all := where (where site.RegularPages "Section" "posts") "Params.topics" "in" $topics -}}
+{{- $pages := $all -}}
+{{- if not .IsHome }}{{ $pages = .Pages }}{{ end -}}
+{{- /* Give articles published together an editorial order without affecting the archive or next/previous links. */ -}}
+{{- $ordered := slice -}}
+{{- range $pages.GroupByDate "2006-01-02" }}
+  {{- $ranked := where .Pages "Params.indexorder" "ne" nil }}
+  {{- $ordered = $ordered | append (sort $ranked "Params.indexorder") | append (where .Pages "Params.indexorder" "eq" nil) }}
+{{- end }}
+{{- $pager := .Paginate $ordered -}}
+<section class="notes-hero" aria-labelledby="notes-heading">
+  <div>
+    <p class="eyebrow">Engineering notes</p>
+    <h1 id="notes-heading">{{ site.Params.homeInfoParams.Title }}</h1>
+    <p>{{ site.Params.homeInfoParams.Content }}</p>
+  </div>
+  <canvas class="notes-wave" aria-hidden="true"></canvas>
+</section>
+<div class="notes-grid">
+  <nav class="topics" aria-label="按主题浏览">
+    <h2>按主题浏览</h2>
+    <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>全部 <span>{{ printf "%02d" (len $all) }}</span></a>
+    {{- range $topics }}
+      {{- with site.GetPage (printf "/topics/%s" .) }}
+        <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }} <span>{{ printf "%02d" (len .Pages) }}</span></a>
+      {{- end }}
+    {{- end }}
+  </nav>
+  <section class="notes-index" aria-label="文章索引">
+    <div class="index-bar">
+      <h2>{{ if .IsHome }}文章索引{{ else }}{{ .LinkTitle }}{{ end }}</h2>
+      {{- if $pager.TotalPages }}
+        <span class="page-position">{{ printf "%02d / %02d" $pager.PageNumber $pager.TotalPages }}</span>
+        {{- if $pager.HasPrev }}
+          <a href="{{ $pager.Prev.URL }}" rel="prev" aria-label="上一页">{{ partial "icon.html" "chevron-left" }}</a>
+        {{- else }}
+          <span class="unavailable">{{ partial "icon.html" "chevron-left" }}</span>
+        {{- end }}
+        {{- if $pager.HasNext }}
+          <a href="{{ $pager.Next.URL }}" rel="next" aria-label="下一页">{{ partial "icon.html" "chevron-right" }}</a>
+        {{- else }}
+          <span class="unavailable">{{ partial "icon.html" "chevron-right" }}</span>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{- range $pager.Pages }}
+      {{- $prefix := index (findRE `^[0-9]{2} ` .Title) 0 }}
+      {{- $title := strings.TrimPrefix ($prefix | default "") .Title }}
+      {{- $title = replaceRE `([A-Za-z0-9])([一-龥])` "$1 $2" $title | replaceRE `([一-龥])([A-Za-z0-9])` "$1 $2" }}
+      <a class="note-link{{ if not $prefix }} dated{{ end }}" href="{{ .RelPermalink }}">
+        <span class="note-id">{{ $prefix | default (.Date.Format "01/02") }}</span>
+        <span class="note-title">{{ $title }}{{ if .Draft }}（草稿）{{ end }}</span>
+        <span class="note-topic">{{ range .GetTerms "topics" }}{{ .LinkTitle }}{{ end }}</span>
+        {{ partial "icon.html" "arrow-up-right" }}
+      </a>
+    {{- else }}
+      <p class="notes-empty">还没有发表主题文章。<a href="{{ "archives/" | relLangURL }}">浏览全部归档</a></p>
+    {{- end }}
+  </section>
+</div>
+{{- $wave := resources.Get "js/notes-wave.js" | minify | fingerprint }}
+<script defer src="{{ $wave.RelPermalink }}" integrity="{{ $wave.Data.Integrity }}"></script>

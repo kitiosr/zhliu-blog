@@ -3,6 +3,7 @@ title: "01 FastAPI基础与AI接口设计"
 summary: "从后端工程视角梳理 FastAPI 的项目结构、请求模型、响应模型，以及面向 AI 能力封装时应该如何设计稳定、可观测、可扩展的 HTTP 接口。"
 date: 2026-07-03
 draft: false
+topics: 工程
 tags:
   - FastAPI
   - AI接口

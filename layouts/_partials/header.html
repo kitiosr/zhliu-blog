@@ -1,0 +1,17 @@
+<header class="site-header">
+  <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页" accesskey="h">{{ site.Params.author }}<span aria-hidden="true">_</span></a>
+  <nav aria-label="主导航">
+    {{- range site.Menus.main }}
+      {{- $active := or (eq $.RelPermalink .URL) (and (eq .URL "/") (eq $.Type "topics")) }}
+      <a href="{{ .URL | relLangURL }}" {{ if $active }}aria-current="page"{{ end }}
+        {{ if eq .URL "/search/" }}aria-label="{{ .Name }}" title="{{ .Name }}" accesskey="/"{{ end }}>
+        {{- if eq .URL "/search/" }}{{ partial "icon.html" "search" }}{{ else }}{{ .Name }}{{ end -}}
+      </a>
+    {{- end }}
+    {{- if not site.Params.disableThemeToggle }}
+      <button type="button" id="theme-toggle" aria-label="切换深浅主题" title="切换深浅主题" accesskey="t">
+        {{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}
+      </button>
+    {{- end }}
+  </nav>
+</header>

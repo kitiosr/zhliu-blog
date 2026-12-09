@@ -1,0 +1,24 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <nav class="index-tools" aria-label="其他浏览方式">
+    <a href="{{ "tags/" | relLangURL }}">按标签浏览</a>
+    <a href="{{ "categories/" | relLangURL }}">按分类浏览</a>
+    <a href="{{ "index.xml" | relLangURL }}">RSS 订阅</a>
+  </nav>
+</header>
+{{ range (where site.RegularPages "Section" "posts").GroupByPublishDate "2006" }}
+  <section class="archive-group">
+    <h2 id="{{ .Key }}">{{ .Key }} <span class="index-date">{{ len .Pages }} 篇</span></h2>
+    {{ range .Pages }}
+      <a class="note-link" href="{{ .RelPermalink }}">
+        <time class="index-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time>
+        <span class="note-title">{{ .Title }}{{ if .Draft }}（草稿）{{ end }}</span>
+        {{ partial "icon.html" "arrow-up-right" }}
+      </a>
+    {{ end }}
+  </section>
+{{ else }}
+  <p class="notes-empty">暂无文章。</p>
+{{ end }}
+{{ end }}

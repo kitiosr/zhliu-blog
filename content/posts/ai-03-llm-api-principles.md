@@ -3,6 +3,8 @@ title: "03 LLM API调用原理"
 summary: "从 HTTP 协议、消息结构、采样参数、流式响应、超时重试和成本控制几个角度，理解后端服务调用大模型 API 时真正要管理的工程问题。"
 date: 2026-07-03
 draft: false
+topics: 大模型
+indexOrder: 2
 tags:
   - LLM
   - API设计

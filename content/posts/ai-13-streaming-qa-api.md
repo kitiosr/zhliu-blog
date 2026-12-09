@@ -3,6 +3,8 @@ title: "13 流式问答接口设计"
 summary: "系统梳理流式问答的后端实现方式：SSE、StreamingResponse、断连处理、错误协议、日志落库和前端展示，适合聊天机器人和 RAG 问答场景。"
 date: 2026-07-03
 draft: false
+topics: 工程
+indexOrder: 4
 tags:
   - 流式问答
   - FastAPI

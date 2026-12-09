@@ -1,4 +1,4 @@
-# zhliu 的博客
+# zhliu · Agent 与大模型
 
 这是一个基于 Hugo 和 PaperMod 主题的静态博客。代码推送到 GitHub 后，由 Cloudflare Pages 自动构建并发布到 `https://zhliu.com/`。
 
@@ -27,12 +27,20 @@
 3. 选择 `kitiosr/zhliu-blog` 仓库和 `main` 分支。
 4. 进入 `博客文章`。
 5. 新建或编辑文章。
-6. 填写标题、摘要、发布时间、标签、分类、封面图和正文。
+6. 填写标题、摘要、发布时间、首页主题、标签、分类、封面图和正文。
 7. `草稿` 关闭表示正式发布。
 8. 保存后 Pages CMS 会自动提交到 GitHub。
 9. Cloudflare Pages 检测到 GitHub 更新后自动发布。
 
 文章摘要字段是 `summary`，用于控制文章列表和 SEO 摘要。建议控制在 80 到 160 个中文字符内。
+
+### 首页主题与排序
+
+每篇文章用 `topics` 单选一个首页主题（`Agent`、`大模型`、`RAG` 或 `工程`）。不填主题的文章仍保留原链接，可从索引和搜索找到。原有标签与分类独立保留。
+
+首页和主题页按日期倒序排列。同一天发布多篇时，可用 `indexOrder` 调整顺序，数字越小越靠前，未填的排在当天末尾。标题开头的两位数字和空格会显示为系列编号，无编号时显示月日。
+
+首页文案在「设置 → 站点设置 → 主题参数 → 首页文案」维护。样式和模板覆盖放在 `assets/css/extended/` 与 `layouts/`，无需修改 PaperMod 子模块。
 
 ## 图片使用
 
@@ -94,6 +102,7 @@ content/posts/my-new-post.md
 
 ```yaml
 title: "文章标题"
+topics: Agent
 summary: "文章摘要"
 date: 2026-07-03T10:00:00+08:00
 draft: false

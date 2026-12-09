@@ -3,15 +3,16 @@ title: "关于"
 url: "/about/"
 summary: "关于 zhliu 和这个博客"
 showToc: false
+hideMeta: true
+disableShare: true
 ---
 
-你好，我是 zhliu，一名关注后端开发和工程效率的软件开发者。
+你好，我是 zhliu，一名专注于后端开发和 AI 应用的工程师。
 
-这个博客主要记录：
+我在这里记录做 AI 应用时遇到的工程问题。
 
-- 后端开发中的设计取舍和问题复盘
-- Java、Spring Boot、数据库、缓存、消息队列等技术实践
-- 部署、监控、排障和性能优化经验
-- 日常学习过程中值得沉淀的笔记
+- [Agent 与工具调用](/posts/ai-09-agent-tool-calling/)里，哪些操作可以交给模型，哪些需要程序校验？
+- [接入大模型](/posts/ai-03-llm-api-principles/)时，如何处理流式响应、超时和重试？
+- [知识库答错了](/posts/ai-14-rag-evaluation-optimization/)，怎样分辨问题出在检索还是生成？
 
-如果某篇文章能帮你少踩一个坑，这个博客就有价值。
+我会尽量写清楚问题的背景、做过的取舍和验证方法。你可以从[文章索引](/archives/)挑一篇感兴趣的开始读，也可以通过 [RSS](/index.xml) 订阅更新。

@@ -1,0 +1,31 @@
+{{- if and .IsPage (.Param "ShowCodeCopyButtons") -}}
+<script>
+  // PaperMod adds the buttons after this hook and reports success before writeText resolves.
+  // Intercept only those clicks, keeping the theme's markup and keyboard activation.
+  document.querySelector(".post-content")?.addEventListener("click", async (event) => {
+    const button = event.target.closest("button.copy-code");
+    if (!button) return;
+    const code = button.parentElement.querySelector("pre > code");
+    if (!code) return;
+    event.stopPropagation();
+    const original = button.textContent;
+    button.disabled = true;
+    button.setAttribute("aria-live", "polite");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "已复制！";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "请手动复制";
+    }
+    setTimeout(() => {
+      button.textContent = original;
+      button.disabled = false;
+    }, 2000);
+  }, true);
+</script>
+{{- end -}}

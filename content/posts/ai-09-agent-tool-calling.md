@@ -3,6 +3,8 @@ title: "09 Agent与工具调用"
 summary: "解释 Agent 的本质是让模型在目标驱动下选择工具、读取结果并继续推理，重点讨论工具设计、权限边界、执行审计、失败兜底和生产安全。"
 date: 2026-07-03
 draft: false
+topics: Agent
+indexOrder: 1
 tags:
   - Agent
   - 工具调用

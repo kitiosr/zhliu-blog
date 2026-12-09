@@ -3,6 +3,7 @@ title: "11 LlamaIndex与RAG应用编排"
 summary: "补齐 LlamaIndex 这条技术线：理解它在数据接入、索引构建、查询引擎和 RAG 编排中的定位，并和 LangChain 的使用边界做工程化对比。"
 date: 2026-07-03
 draft: false
+topics: RAG
 tags:
   - LlamaIndex
   - RAG

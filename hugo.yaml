@@ -1,5 +1,6 @@
 baseURL: "https://zhliu.com/"
-title: "zhliu 的博客"
+title: "zhliu · Agent 与大模型"
+defaultContentLanguage: zh
 locale: "zh-CN"
 theme: "PaperMod"
 enableRobotsTXT: true
@@ -10,29 +11,31 @@ outputs:
     - RSS
     - JSON
 
+taxonomies:
+  category: categories
+  tag: tags
+  topic: topics
+
 pagination:
-  pagerSize: 10
+  pagerSize: 5
 
 menu:
   main:
     - name: 首页
       url: /
       weight: 1
-    - name: 归档
+    - name: 索引
       url: /archives/
       weight: 2
-    - name: 标签
-      url: /tags/
+    - name: 关于
+      url: /about/
       weight: 3
     - name: 搜索
       url: /search/
       weight: 4
-    - name: 关于
-      url: /about/
-      weight: 5
 
 params:
-  description: "软件开发工程师的思考与记录"
+  description: "zhliu 的 AI 工程笔记，记录 Agent、模型调用、RAG 与应用部署实践。"
   author: "zhliu"
   assets:
     favicon: "favicon.ico?v=20260703"
@@ -40,13 +43,14 @@ params:
     favicon32x32: "favicon-32x32.png?v=20260703"
     apple_touch_icon: "apple-touch-icon.png?v=20260703"
   DateFormat: "2006-01-02"
-  defaultTheme: "auto"
-  ShowReadingTime: true
+  defaultTheme: "dark"
+  ShowReadingTime: false
+  hideAuthor: true
   ShowShareButtons: true
   ShowPostNavLinks: true
   ShowCodeCopyButtons: true
   ShowToc: true
 
   homeInfoParams:
-    Title: "你好，我是 zhliu 👋"
-    Content: "这里记录后端开发、工程实践、系统设计和日常问题排查。"
+    Title: "Agent 与大模型"
+    Content: "我是 zhliu，记录构建 AI 应用的工程实践。"

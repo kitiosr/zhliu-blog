@@ -3,6 +3,7 @@ title: "04 Prompt工程实战"
 summary: "Prompt 工程不是写漂亮提示词，而是把任务目标、输入边界、输出格式、示例和失败兜底设计清楚，让模型在工程系统里稳定完成可验证任务。"
 date: 2026-07-03
 draft: false
+topics: 大模型
 tags:
   - Prompt工程
   - LLM
