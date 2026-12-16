@@ -699,6 +699,118 @@ def merge_section(
     return ordered, distilled
 
 
+BRIEFING_PROMPT = """你是技术情报站「zhliu's AI 工程雷达」的主编。请从输入的最新 AI 动态中挑选最具行业代表性的 3 条（尽量兼顾国内大模型、海外前沿、论文或开源工程，不要重复同一主题），写成给管理者与工程师 30 秒速读的「今日速览」。
+
+文风：克制、干练、有信息密度，杜绝营销词。
+严格输出一个 JSON 数组（恰好 3 项），不要包含 Markdown 代码块或额外文字：
+[
+  {
+    "section": "china | global | papers | opensource | community（必须与输入条目所属模块一致）",
+    "headline": "一句干练结论（16-28 字，保留模型/项目英文名）",
+    "detail": "一句补充价值或影响判断（30-60 字）",
+    "url": "必须严格原样复制输入里该条目的 url"
+  }
+]"""
+
+
+def generate_briefing(
+    sections_out: dict[str, dict],
+    api_key: str,
+    base_url: str,
+    model: str,
+) -> list[dict]:
+    valid_urls: dict[str, tuple[str, dict]] = {}
+    digest_lines: list[str] = []
+    for sec_key in ("china", "global", "papers", "opensource", "community"):
+        items = (sections_out.get(sec_key) or {}).get("items", [])
+        for it in items[:3]:
+            u = it.get("url", "")
+            if u:
+                valid_urls[u] = (sec_key, it)
+                digest_lines.append(
+                    f"[{sec_key}] {it.get('date', '')} | {it.get('source', '')} | "
+                    f"标题：{it.get('title', '')} | 要点：{it.get('takeaway', '')} | URL：{u}"
+                )
+
+    if api_key and digest_lines:
+        endpoint = base_url.rstrip("/") + "/chat/completions"
+        body = json.dumps(
+            {
+                "model": model,
+                "temperature": 0.2,
+                "messages": [
+                    {"role": "system", "content": BRIEFING_PROMPT},
+                    {"role": "user", "content": "\n".join(digest_lines)},
+                ],
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint,
+            data=body,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            content = data["choices"][0]["message"]["content"].strip()
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+            match = re.search(r"\[.*\]", content, flags=re.S)
+            parsed = json.loads(match.group(0) if match else content)
+            briefing: list[dict] = []
+            seen: set[str] = set()
+            for entry in parsed:
+                u = str(entry.get("url") or "").strip()
+                if u not in valid_urls or u in seen:
+                    continue
+                sec_key, src_item = valid_urls[u]
+                headline = clean_text(str(entry.get("headline") or ""), max_len=60)
+                detail = clean_text(str(entry.get("detail") or ""), max_len=140)
+                if headline and detail:
+                    briefing.append(
+                        {
+                            "section": sec_key,
+                            "section_title": SECTION_META[sec_key]["title"],
+                            "source": src_item.get("source", ""),
+                            "date": src_item.get("date", ""),
+                            "headline": headline,
+                            "detail": detail,
+                            "url": u,
+                        }
+                    )
+                    seen.add(u)
+                if len(briefing) == 3:
+                    return briefing
+        except Exception as exc:
+            print(f"[warn] Daily briefing LLM failed: {exc}", file=sys.stderr)
+
+    # Deterministic fallback from top items of china / global / opensource or papers
+    fallback: list[dict] = []
+    for sec_key in ("china", "global", "opensource", "papers", "community"):
+        items = (sections_out.get(sec_key) or {}).get("items", [])
+        if not items:
+            continue
+        top = items[0]
+        fallback.append(
+            {
+                "section": sec_key,
+                "section_title": SECTION_META[sec_key]["title"],
+                "source": top.get("source", ""),
+                "date": top.get("date", ""),
+                "headline": clean_text(top.get("title", ""), max_len=56),
+                "detail": clean_text(top.get("takeaway", ""), max_len=110),
+                "url": top.get("url", ""),
+            }
+        )
+        if len(fallback) == 3:
+            break
+    return fallback
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch and distill AI engineering radar modules.")
     parser.add_argument("--dry-run", action="store_true", help="Print summary without writing file.")
@@ -747,15 +859,19 @@ def main() -> int:
         total_distilled += sum(1 for i in final_items if i.get("llm_summarized"))
         print(f"[{sec_key:10s}] {len(final_items):2d} items (newly LLM-distilled: {newly})")
 
-    # Skip rewriting when no section items actually changed
-    if existing_doc.get("sections") == sections_out and OUTPUT_PATH.exists():
+    # Skip rewriting when neither items nor briefing need updating
+    existing_briefing = existing_doc.get("briefing") or []
+    if existing_doc.get("sections") == sections_out and len(existing_briefing) == 3 and OUTPUT_PATH.exists():
         print(f"No changes across {total_items} items; keeping {OUTPUT_PATH} untouched.")
         return 0
+
+    briefing = generate_briefing(sections_out, api_key, base_url, model)
 
     tz_cn = dt.timezone(dt.timedelta(hours=8))
     output = {
         "updated_at": dt.datetime.now(tz_cn).strftime("%Y-%m-%d %H:%M"),
         "llm_enabled": bool(api_key or total_distilled > 0),
+        "briefing": briefing,
         "sections": sections_out,
     }
 

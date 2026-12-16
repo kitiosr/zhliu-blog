@@ -1,0 +1,17 @@
+<div class="cmdk-backdrop" id="cmdk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmdk-title" data-index="{{ "index.json" | relURL }}">
+  <div class="cmdk-dialog">
+    <div class="cmdk-input-row">
+      {{ partial "icon.html" "search" }}
+      <label id="cmdk-title" class="sr-only" for="cmdk-input">搜索全站 AI 情报</label>
+      <input id="cmdk-input" type="search" placeholder="搜索国内外模型、论文、开源项目或讨论（如 DeepSeek、vLLM、Agent）" autocomplete="off" maxlength="80">
+      <button type="button" class="cmdk-close" data-close-cmdk aria-label="关闭搜索">ESC</button>
+    </div>
+    <p class="cmdk-status" id="cmdk-status" role="status">正在加载索引…</p>
+    <ul class="cmdk-results" id="cmdk-results" aria-label="搜索结果"></ul>
+    <div class="cmdk-footer" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开原文</span>
+      <span><kbd>ESC</kbd> 关闭</span>
+    </div>
+  </div>
+</div>

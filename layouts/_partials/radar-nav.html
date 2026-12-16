@@ -18,7 +18,10 @@
       {{- $sec := index $sections .key -}}
       {{- $cnt := 0 -}}
       {{- if and $sec $sec.items }}{{ $cnt = len $sec.items }}{{ end -}}
-      <a href="{{ .url | relLangURL }}" {{ if eq $.RelPermalink (.url | relLangURL) }}aria-current="page"{{ end }}>{{ .label }} <span>{{ $cnt }} 条</span></a>
+      <a href="{{ .url | relLangURL }}" data-section="{{ .key }}" {{ if eq $.RelPermalink (.url | relLangURL) }}aria-current="page"{{ end }}>
+        <span class="topic-label"><i class="sec-dot" aria-hidden="true"></i>{{ .label }}</span>
+        <span>{{ $cnt }} 条</span>
+      </a>
     {{- end }}
     <h2>站点</h2>
     <a href="{{ "/search/" | relLangURL }}" {{ if eq $.RelPermalink ("/search/" | relLangURL) }}aria-current="page"{{ end }}>搜索全部情报{{ partial "icon.html" "chevron-right" }}</a>

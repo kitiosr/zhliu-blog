@@ -1,5 +1,8 @@
+{{ partial "command-palette.html" . }}
 {{- $browse := resources.Get "js/browse.js" | minify | fingerprint -}}
 <script defer src="{{ $browse.RelPermalink }}" integrity="{{ $browse.Data.Integrity }}"></script>
+{{- $radarUI := resources.Get "js/radar-ui.js" | minify | fingerprint -}}
+<script defer src="{{ $radarUI.RelPermalink }}" integrity="{{ $radarUI.Data.Integrity }}"></script>
 {{- if and .IsPage (.Param "ShowCodeCopyButtons") -}}
 <script>
   // PaperMod adds the buttons after this hook and reports success before writeText resolves.

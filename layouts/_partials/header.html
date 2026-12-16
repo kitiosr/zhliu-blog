@@ -9,8 +9,8 @@
     {{- end }}
   </nav>
   <div class="site-actions" role="group" aria-label="站点工具">
-    <a href="{{ "search/" | relLangURL }}" aria-label="搜索" title="搜索" accesskey="/" {{ if eq .Layout "search" }}aria-current="page"{{ end }}>
-      {{ partial "icon.html" "search" }}
+    <a class="cmdk-trigger" href="{{ "search/" | relLangURL }}" aria-label="快捷搜索 (⌘K)" title="快捷搜索 (⌘K 或 /)" data-open-cmdk {{ if eq .Layout "search" }}aria-current="page"{{ end }}>
+      {{ partial "icon.html" "search" }}<kbd class="cmdk-kbd" aria-hidden="true">⌘K</kbd>
     </a>
     {{- if not site.Params.disableThemeToggle }}
       <button type="button" id="theme-toggle" aria-label="切换深浅主题" title="切换深浅主题" accesskey="t">

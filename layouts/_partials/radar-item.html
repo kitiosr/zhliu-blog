@@ -1,21 +1,29 @@
-<li class="radar-item">
+{{- $item := .item -}}
+{{- $sec := .section | default "global" -}}
+{{- $detailed := .detailed | default false -}}
+{{- $searchBlob := lower (printf "%s %s %s %s %s" $item.title ($item.original_title | default "") ($item.takeaway | default "") ($item.source | default "") (delimit ($item.tags | default (slice)) " ")) -}}
+<li class="radar-item" data-section="{{ $sec }}" data-radar-url="{{ $item.url }}" data-radar-date="{{ $item.date }}" data-radar-search="{{ $searchBlob }}">
   <div class="radar-meta">
-    {{- with .date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
-    <span class="radar-source">{{ .source }}</span>
-    {{- range .tags }}<span class="radar-tag">{{ . }}</span>{{ end }}
-    {{- with .metric }}<span class="radar-votes">{{ . }}</span>{{ end }}
+    {{- with $item.date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
+    <span class="radar-source">{{ $item.source }}</span>
+    {{- range first 2 ($item.tags | default (slice)) }}<span class="radar-tag">{{ . }}</span>{{ end }}
+    <span class="radar-new" hidden>NEW</span>
+    {{- with $item.metric }}<span class="radar-votes">{{ . }}</span>{{ end }}
+    <button type="button" class="radar-bookmark" aria-label="收藏该条目" aria-pressed="false" title="收藏 / 稍后读" data-bookmark-url="{{ $item.url }}">
+      {{ partial "icon.html" "bookmark" }}
+    </button>
   </div>
-  <a class="radar-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-    <span class="radar-title">{{ .title }}</span>
+  <a class="radar-link" href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" data-track-read="{{ $item.url }}"{{ if and $item.original_title (ne $item.original_title $item.title) }} title="{{ $item.original_title }}"{{ end }}>
+    <span class="radar-title">{{ $item.title }}</span>
     {{ partial "icon.html" "arrow-up-right" }}
   </a>
-  {{- if and .original_title (ne .original_title .title) }}
-    <p class="radar-original">{{ .original_title }}</p>
+  {{- if and $detailed $item.original_title (ne $item.original_title $item.title) }}
+    <p class="radar-original">{{ $item.original_title }}</p>
   {{- end }}
-  {{- with .takeaway }}
-    <p class="radar-takeaway">{{ . }}</p>
+  {{- with $item.takeaway }}
+    <p class="radar-takeaway{{ if not $detailed }} is-compact{{ end }}">{{ . }}</p>
   {{- end }}
-  {{- with .extra_url }}
-    <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
+  {{- with $item.extra_url }}
+    <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
   {{- end }}
 </li>

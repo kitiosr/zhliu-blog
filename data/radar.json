@@ -1093,5 +1093,34 @@
         }
       ]
     }
-  }
+  },
+  "briefing": [
+    {
+      "section": "china",
+      "section_title": "国内大模型",
+      "source": "量子位",
+      "date": "2026-12-15",
+      "headline": "商汤 SenseNova 6.9 Flash 用代码重建卢浮宫",
+      "detail": "商汤发布 SenseNova 6.9 Flash，并演示用代码重建卢浮宫场景，其中展示出轻量快速模型在长代码生成与图形渲染类任务上的能力。具体参数与评测数据未披露，工程上可关注其成本与稳定性表现。",
+      "url": "https://www.qbitai.com/2026/12/517454.html"
+    },
+    {
+      "section": "global",
+      "section_title": "海外前沿",
+      "source": "OpenAI",
+      "date": "2026-12-15",
+      "headline": "判断泡沫：AI 建议成本仍为人类判断留空间",
+      "detail": "文章讨论即使面对超级智能，采纳建议仍有理解、验证与责任成本，因此人类判断不会被完全替代。工程上应显式暴露建议的不确定性、依据与采纳成本，保留可审计的人类决策节点。",
+      "url": "https://openai.com/index/the-judgement-bubble"
+    },
+    {
+      "section": "opensource",
+      "section_title": "开源雷达",
+      "source": "GitHub 新秀",
+      "date": "2026-12-16",
+      "headline": "微软开源 FreeHand：Agent 只留一个 bash 工具",
+      "detail": "微软开源 Python 项目 FreeHand，把“苦涩教训”用于 Agent 执行框架：只保留一个 bash 工具、约 200 词提示词和由模型自管的上下文，并提供上下文、成本与时间计量。它提醒工程团队，预设工作流可能…",
+      "url": "https://github.com/microsoft/FreeHand"
+    }
+  ]
 }

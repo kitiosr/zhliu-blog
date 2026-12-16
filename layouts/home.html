@@ -1,15 +1,21 @@
 {{ define "main" }}
 {{- $radar := site.Data.radar -}}
 {{- $sections := cond (and $radar $radar.sections) $radar.sections (dict) -}}
-{{- $order := slice
-  (dict "key" "china" "label" "国内大模型" "url" "/china/")
-  (dict "key" "global" "label" "海外前沿" "url" "/global/")
-  (dict "key" "papers" "label" "论文速递" "url" "/papers/")
-  (dict "key" "opensource" "label" "开源雷达" "url" "/opensource/")
-  (dict "key" "community" "label" "社区热议" "url" "/community/")
+{{- $briefing := cond (and $radar $radar.briefing) $radar.briefing (slice) -}}
+{{- $pairs := slice
+  (dict "key" "china" "label" "国内大模型" "url" "/china/" "wide" false)
+  (dict "key" "global" "label" "海外前沿" "url" "/global/" "wide" false)
+  (dict "key" "papers" "label" "论文速递" "url" "/papers/" "wide" false)
+  (dict "key" "opensource" "label" "开源雷达" "url" "/opensource/" "wide" false)
+  (dict "key" "community" "label" "社区热议" "url" "/community/" "wide" true)
 -}}
+{{- $total := 0 -}}
+{{- range $pairs }}
+  {{- $sec := index $sections .key -}}
+  {{- if and $sec $sec.items }}{{ $total = add $total (len $sec.items) }}{{ end -}}
+{{- end -}}
 
-<section class="notes-hero" aria-labelledby="notes-heading">
+<section class="notes-hero radar-hero" aria-labelledby="notes-heading">
   <div>
     <p class="eyebrow">AI Engineering Radar</p>
     <h1 id="notes-heading">{{ site.Params.homeInfoParams.Title }}</h1>
@@ -18,36 +24,60 @@
   <canvas class="notes-wave" aria-hidden="true" data-animate></canvas>
 </section>
 
-<div class="radar-status-bar">
-  <div class="radar-jump" role="navigation" aria-label="快速跳转模块">
-    {{- range $order }}
-      {{- $sec := index $sections .key -}}
-      {{- $cnt := 0 -}}
-      {{- if and $sec $sec.items }}{{ $cnt = len $sec.items }}{{ end -}}
-      <a href="#sec-{{ .key }}">{{ .label }} <span>{{ $cnt }}</span></a>
+{{- if $briefing }}
+<section class="briefing-band" aria-labelledby="briefing-heading">
+  <div class="briefing-head">
+    <h2 id="briefing-heading"><span class="live-dot" aria-hidden="true"></span>今日 30 秒速览</h2>
+    {{- if and $radar $radar.updated_at }}
+      <span class="radar-updated">更新于 {{ $radar.updated_at }} · 每日 08:00 / 13:00 / 20:00 自动同步 · 共 {{ $total }} 条</span>
     {{- end }}
   </div>
-  {{- if and $radar $radar.updated_at }}
-    <span class="radar-updated">更新于 {{ $radar.updated_at }} · 每日 08:00 / 13:00 / 20:00 自动同步</span>
-  {{- end }}
+  <div class="briefing-grid">
+    {{- range $idx, $b := $briefing }}
+    <a class="briefing-card" href="{{ $b.url }}" target="_blank" rel="noopener noreferrer" data-section="{{ $b.section }}" data-track-read="{{ $b.url }}">
+      <div class="briefing-meta">
+        <span class="briefing-idx">0{{ add $idx 1 }}</span>
+        <span class="briefing-sec"><i class="sec-dot" aria-hidden="true"></i>{{ $b.section_title }}</span>
+        {{- with $b.date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
+      </div>
+      <h3>{{ $b.headline }}</h3>
+      <p>{{ $b.detail }}</p>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<div class="radar-toolbar" data-radar-toolbar>
+  <div class="radar-filters" role="group" aria-label="视图筛选">
+    <button type="button" class="filter-chip is-active" data-filter-mode="all" aria-pressed="true">全部看板</button>
+    <button type="button" class="filter-chip" data-filter-mode="unread" aria-pressed="false">未读 <span data-count="unread"></span></button>
+    <button type="button" class="filter-chip" data-filter-mode="saved" aria-pressed="false">已收藏 <span data-count="saved">0</span></button>
+  </div>
+  <div class="radar-inline-search">
+    {{ partial "icon.html" "search" }}
+    <input type="search" id="radar-filter-input" placeholder="筛选看板（DeepSeek、Qwen、vLLM…）" aria-label="按关键词筛选看板" autocomplete="off">
+  </div>
 </div>
 
-<div class="radar-dashboard">
-  {{- range $order }}
-    {{- $sec := index $sections .key -}}
+<div class="radar-board" id="radar-board" data-radar-board data-updated-at="{{ $radar.updated_at | default "" }}">
+  {{- range $pairs }}
+    {{- $secKey := .key -}}
+    {{- $sec := index $sections $secKey -}}
     {{- $items := cond (and $sec $sec.items) $sec.items (slice) -}}
-    <section class="radar-module" id="sec-{{ .key }}" aria-labelledby="heading-{{ .key }}">
-      <div class="radar-module-head">
+    {{- $limit := cond .wide 6 4 -}}
+    <section class="radar-panel{{ if .wide }} is-wide{{ end }}" id="sec-{{ $secKey }}" data-section="{{ $secKey }}" aria-labelledby="heading-{{ $secKey }}">
+      <div class="radar-panel-head">
         <div>
-          <h2 id="heading-{{ .key }}">{{ .label }}</h2>
+          <h2 id="heading-{{ $secKey }}"><i class="sec-dot" aria-hidden="true"></i>{{ .label }}</h2>
           {{- with $sec.description }}<p class="radar-note">{{ . }}</p>{{ end }}
         </div>
-        <a class="radar-more" href="{{ .url | relLangURL }}">查看全部 {{ len $items }} 条{{ partial "icon.html" "arrow-up-right" }}</a>
+        <a class="radar-more" href="{{ .url | relLangURL }}">全部 {{ len $items }} 条{{ partial "icon.html" "arrow-up-right" }}</a>
       </div>
       {{- if $items }}
-      <ul class="radar-list">
-        {{- range first 4 $items }}
-          {{ partial "radar-item.html" . }}
+      <ul class="radar-list{{ if .wide }} is-two-col{{ end }}">
+        {{- range first $limit $items }}
+          {{ partial "radar-item.html" (dict "item" . "section" $secKey "detailed" false) }}
         {{- end }}
       </ul>
       {{- else }}
@@ -56,6 +86,8 @@
     </section>
   {{- end }}
 </div>
+
+<p class="radar-empty-filter" id="radar-empty-filter" hidden>当前筛选条件下没有匹配的条目，试试切换回「全部看板」或换个关键词。</p>
 
 {{- $wave := resources.Get "js/notes-wave.js" | minify | fingerprint }}
 <script defer src="{{ $wave.RelPermalink }}" integrity="{{ $wave.Data.Integrity }}"></script>
