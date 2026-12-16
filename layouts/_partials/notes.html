@@ -99,7 +99,7 @@
         </nav>
       </div>
       <ul class="column-list">
-      {{- range hugo.Data.columns }}
+      {{- range site.Data.columns }}
         {{- $column := . }}
         {{- range where site.RegularPages "RelPermalink" ($column.path | relLangURL) }}
           <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" $column.icon }}<span>{{ $column.label }}<small>{{ $column.description }}</small></span>{{ partial "icon.html" "arrow-up-right" }}</a></li>

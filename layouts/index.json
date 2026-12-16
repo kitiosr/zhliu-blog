@@ -16,7 +16,7 @@
     ) -}}
   {{- end -}}
 {{- end -}}
-{{- range hugo.Data.columns -}}
+{{- range site.Data.columns -}}
   {{- range where site.RegularPages "RelPermalink" (.path | relLangURL) -}}
     {{- if not .Params.searchHidden -}}
       {{- $entries = $entries | append (dict

@@ -1,4 +1,4 @@
-{{- $items := hugo.Data.exercises -}}
+{{- $items := site.Data.exercises -}}
 {{- if not .IsHome }}
   {{- $items = where $items "topic" .Data.Term -}}
 {{- end }}
