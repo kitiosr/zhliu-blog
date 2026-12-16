@@ -119,6 +119,10 @@
     }
 
     if (emptyFilter) emptyFilter.hidden = visibleTotal > 0;
+    if (kbdIndex >= 0) {
+      items.forEach((el) => el.classList.remove("is-kbd-active"));
+      kbdIndex = -1;
+    }
   }
 
   if (items.length) {
@@ -286,17 +290,28 @@
     return items.filter((el) => !el.hidden && !el.closest(".radar-panel")?.hidden);
   }
 
-  function focusRadarItem(nextIdx) {
+  function focusRadarItem(nextIdx, instant = false) {
     const list = visibleRadarItems();
     if (!list.length) return;
-    list.forEach((el) => el.classList.remove("is-kbd-active"));
+    items.forEach((el) => el.classList.remove("is-kbd-active"));
     kbdIndex = ((nextIdx % list.length) + list.length) % list.length;
     const target = list[kbdIndex];
     target.classList.add("is-kbd-active");
-    target.scrollIntoView({
-      block: "nearest",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+
+    const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+    const rect = target.getBoundingClientRect();
+    const topSafe = headerH + (kbdIndex === 0 ? 110 : 32);
+    const bottomSafe = window.innerHeight - 32;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = instant || reduced ? "auto" : "smooth";
+
+    if (rect.top < topSafe) {
+      const nextTop = Math.max(0, window.scrollY + rect.top - topSafe);
+      window.scrollTo({ top: nextTop, behavior });
+    } else if (rect.bottom > bottomSafe) {
+      const nextTop = window.scrollY + rect.bottom - bottomSafe;
+      window.scrollTo({ top: nextTop, behavior });
+    }
   }
 
   document.addEventListener("keydown", (event) => {
@@ -308,10 +323,13 @@
 
     if (event.key === "j") {
       event.preventDefault();
-      focusRadarItem(kbdIndex + 1);
+      focusRadarItem(kbdIndex + 1, event.repeat);
     } else if (event.key === "k") {
       event.preventDefault();
-      focusRadarItem(kbdIndex <= 0 ? visibleRadarItems().length - 1 : kbdIndex - 1);
+      focusRadarItem(kbdIndex <= 0 ? visibleRadarItems().length - 1 : kbdIndex - 1, event.repeat);
+    } else if (event.key === "Escape" && kbdIndex >= 0) {
+      items.forEach((el) => el.classList.remove("is-kbd-active"));
+      kbdIndex = -1;
     } else if (event.key === "o" && kbdIndex >= 0) {
       const target = visibleRadarItems()[kbdIndex];
       const link = target?.querySelector(".radar-link");

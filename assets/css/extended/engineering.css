@@ -543,7 +543,7 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 18px 20px 6px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 .radar-panel[hidden],
 .radar-item[hidden],
@@ -591,6 +591,7 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
 .radar-item {
   border-top: 1px solid var(--border);
   padding: 13px 0 14px;
+  scroll-margin-top: calc(var(--header-height) + 28px);
   transition: opacity 160ms, background-color 160ms, padding-left 140ms;
 }
 .radar-item.is-kbd-active {
