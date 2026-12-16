@@ -1,4 +1,5 @@
-<header class="site-header">
+<header class="site-header" id="site-header">
+  <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
   <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页" accesskey="h"><span class="wordmark-track" style="--wordmark-chars: {{ len site.Params.author }};"><span class="wordmark-text">{{ site.Params.author }}</span><span class="wordmark-cursor" aria-hidden="true">_</span></span></a>
   <button type="button" class="mobile-toggle menu-toggle" aria-label="主导航" aria-controls="site-menu" aria-expanded="false" hidden>
     {{ partial "icon.html" "menu" }}{{ partial "icon.html" "x" }}

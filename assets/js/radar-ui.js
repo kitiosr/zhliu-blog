@@ -37,8 +37,25 @@
   const emptyFilter = document.getElementById("radar-empty-filter");
   const unreadCountEl = document.querySelector('[data-count="unread"]');
   const savedCountEl = document.querySelector('[data-count="saved"]');
+  const toastEl = document.getElementById("radar-toast");
 
   let activeMode = "all";
+  let toastTimer = null;
+  let kbdIndex = -1;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      toastTimer = setTimeout(() => {
+        toastEl.hidden = true;
+      }, 220);
+    }, 2200);
+  }
 
   // Show NEW badge for returning visitors when items are newer than their previous visit date
   let prevSeenDate = "";
@@ -121,11 +138,13 @@
       const bookmarkBtn = event.target.closest(".radar-bookmark[data-bookmark-url]");
       if (bookmarkBtn) {
         const url = bookmarkBtn.dataset.bookmarkUrl;
-        if (savedSet.has(url)) savedSet.delete(url);
-        else savedSet.add(url);
+        const added = !savedSet.has(url);
+        if (added) savedSet.add(url);
+        else savedSet.delete(url);
         writeList(SAVED_KEY, savedSet);
         syncItemStates();
         applyBoardFilter();
+        showToast(added ? "已加入稍后读" : "已取消收藏");
         return;
       }
 
@@ -155,6 +174,160 @@
 
     filterInput?.addEventListener("input", applyBoardFilter);
   }
+
+  // -------------------------------------------------------------------------
+  // 1. Sticky Header Frosted Glass + Reading Progress Hairline
+  // -------------------------------------------------------------------------
+  const siteHeader = document.getElementById("site-header");
+  const progressBar = document.getElementById("scroll-progress");
+  if (siteHeader || progressBar) {
+    let scrollTicking = false;
+    function updateScrollChrome() {
+      scrollTicking = false;
+      const y = window.scrollY || 0;
+      siteHeader?.classList.toggle("is-scrolled", y > 12);
+      if (progressBar) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, y / max));
+        progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+      }
+    }
+    updateScrollChrome();
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollChrome);
+      }
+    }, { passive: true });
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. Cursor Spotlight Glow on .spotlight-card (Desktop fine pointers only)
+  // -------------------------------------------------------------------------
+  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const card of document.querySelectorAll(".spotlight-card")) {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(event.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty("--my", `${(event.clientY - rect.top).toFixed(1)}px`);
+      }, { passive: true });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Live Countdown to Next Beijing Time Sync (08:00 / 13:00 / 20:00)
+  // -------------------------------------------------------------------------
+  const countdownEl = document.getElementById("radar-countdown");
+  if (countdownEl) {
+    const syncHours = [8, 13, 20];
+    function updateCountdown() {
+      // Shift UTC timestamp to UTC+8
+      const nowUtc = Date.now();
+      const bjt = new Date(nowUtc + 8 * 3600 * 1000);
+      const h = bjt.getUTCHours();
+      const m = bjt.getUTCMinutes();
+      const s = bjt.getUTCSeconds();
+      const curSec = h * 3600 + m * 60 + s;
+      let nextSec = syncHours.map((hr) => hr * 3600).find((t) => t > curSec);
+      if (nextSec === undefined) nextSec = syncHours[0] * 3600 + 86400;
+      const diff = nextSec - curSec;
+      const dh = String(Math.floor(diff / 3600)).padStart(2, "0");
+      const dm = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+      const ds = String(diff % 60).padStart(2, "0");
+      countdownEl.textContent = ` · 距下次同步 ${dh}:${dm}:${ds}`;
+      countdownEl.hidden = false;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. One-Click Copy Daily Briefing (for Feishu / WeChat / DingTalk)
+  // -------------------------------------------------------------------------
+  const copyBriefBtn = document.getElementById("copy-brief-btn");
+  const briefingGrid = document.getElementById("briefing-grid");
+  if (copyBriefBtn && briefingGrid) {
+    copyBriefBtn.addEventListener("click", async () => {
+      const cards = Array.from(briefingGrid.querySelectorAll(".briefing-card"));
+      if (!cards.length) return;
+      const dateLabel = (briefingGrid.dataset.updatedAt || "").slice(0, 10) || new Date().toISOString().slice(0, 10);
+      const total = briefingGrid.dataset.total || "";
+      const lines = [`📡 AI 工程雷达 · 今日速览（${dateLabel}）`, ""];
+      cards.forEach((c, i) => {
+        const sec = c.dataset.briefSec || "";
+        const title = c.dataset.briefHeadline || "";
+        const detail = c.dataset.briefDetail || "";
+        lines.push(`${i + 1}. [${sec}] ${title}`);
+        if (detail) lines.push(`   ${detail}`);
+      });
+      lines.push("", `查看全部${total ? ` ${total} 条` : ""}动态：https://zhliu.com/`);
+      const text = lines.join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBriefBtn.classList.add("is-copied");
+        const label = copyBriefBtn.querySelector("span:last-child");
+        if (label) label.textContent = "已复制";
+        showToast("已复制今日速览，可直接转发到飞书或微信群");
+        setTimeout(() => {
+          copyBriefBtn.classList.remove("is-copied");
+          if (label) label.textContent = "复制日报";
+        }, 2000);
+      } catch {
+        showToast("浏览器限制了剪贴板权限，请手动复制");
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Keyboard Roaming (j / k to step items, o to open, s to bookmark)
+  // -------------------------------------------------------------------------
+  function visibleRadarItems() {
+    return items.filter((el) => !el.hidden && !el.closest(".radar-panel")?.hidden);
+  }
+
+  function focusRadarItem(nextIdx) {
+    const list = visibleRadarItems();
+    if (!list.length) return;
+    list.forEach((el) => el.classList.remove("is-kbd-active"));
+    kbdIndex = ((nextIdx % list.length) + list.length) % list.length;
+    const target = list[kbdIndex];
+    target.classList.add("is-kbd-active");
+    target.scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    const modalEl = document.getElementById("cmdk-modal");
+    if (modalEl && !modalEl.hidden) return;
+    if (!items.length) return;
+
+    if (event.key === "j") {
+      event.preventDefault();
+      focusRadarItem(kbdIndex + 1);
+    } else if (event.key === "k") {
+      event.preventDefault();
+      focusRadarItem(kbdIndex <= 0 ? visibleRadarItems().length - 1 : kbdIndex - 1);
+    } else if (event.key === "o" && kbdIndex >= 0) {
+      const target = visibleRadarItems()[kbdIndex];
+      const link = target?.querySelector(".radar-link");
+      if (link) {
+        event.preventDefault();
+        link.click();
+      }
+    } else if (event.key === "s" && kbdIndex >= 0) {
+      const target = visibleRadarItems()[kbdIndex];
+      const btn = target?.querySelector(".radar-bookmark");
+      if (btn) {
+        event.preventDefault();
+        btn.click();
+      }
+    }
+  });
 
   // -------------------------------------------------------------------------
   // Global Cmd+K / Ctrl+K / '/' Command Palette

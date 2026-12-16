@@ -28,13 +28,18 @@
 <section class="briefing-band" aria-labelledby="briefing-heading">
   <div class="briefing-head">
     <h2 id="briefing-heading"><span class="live-dot" aria-hidden="true"></span>今日 30 秒速览</h2>
-    {{- if and $radar $radar.updated_at }}
-      <span class="radar-updated">更新于 {{ $radar.updated_at }} · 每日 08:00 / 13:00 / 20:00 自动同步 · 共 {{ $total }} 条</span>
-    {{- end }}
+    <div class="briefing-meta-right">
+      {{- if and $radar $radar.updated_at }}
+        <span class="radar-updated">更新于 {{ $radar.updated_at }} · 共 {{ $total }} 条<span class="radar-countdown" id="radar-countdown" hidden></span></span>
+      {{- end }}
+      <button type="button" class="copy-brief-btn" id="copy-brief-btn" title="复制今日 30 秒速览，便于转发到飞书或微信群">
+        {{ partial "icon.html" "copy" }}{{ partial "icon.html" "check" }}<span>复制日报</span>
+      </button>
+    </div>
   </div>
-  <div class="briefing-grid">
+  <div class="briefing-grid" id="briefing-grid" data-updated-at="{{ $radar.updated_at | default "" }}" data-total="{{ $total }}">
     {{- range $idx, $b := $briefing }}
-    <a class="briefing-card" href="{{ $b.url }}" target="_blank" rel="noopener noreferrer" data-section="{{ $b.section }}" data-track-read="{{ $b.url }}">
+    <a class="briefing-card spotlight-card" href="{{ $b.url }}" target="_blank" rel="noopener noreferrer" data-section="{{ $b.section }}" data-track-read="{{ $b.url }}" data-brief-sec="{{ $b.section_title }}" data-brief-headline="{{ $b.headline }}" data-brief-detail="{{ $b.detail }}">
       <div class="briefing-meta">
         <span class="briefing-idx">0{{ add $idx 1 }}</span>
         <span class="briefing-sec"><i class="sec-dot" aria-hidden="true"></i>{{ $b.section_title }}</span>
@@ -66,7 +71,7 @@
     {{- $sec := index $sections $secKey -}}
     {{- $items := cond (and $sec $sec.items) $sec.items (slice) -}}
     {{- $limit := cond .wide 6 4 -}}
-    <section class="radar-panel{{ if .wide }} is-wide{{ end }}" id="sec-{{ $secKey }}" data-section="{{ $secKey }}" aria-labelledby="heading-{{ $secKey }}">
+    <section class="radar-panel spotlight-card{{ if .wide }} is-wide{{ end }}" id="sec-{{ $secKey }}" data-section="{{ $secKey }}" aria-labelledby="heading-{{ $secKey }}">
       <div class="radar-panel-head">
         <div>
           <h2 id="heading-{{ $secKey }}"><i class="sec-dot" aria-hidden="true"></i>{{ .label }}</h2>
