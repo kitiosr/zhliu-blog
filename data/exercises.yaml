@@ -1,0 +1,111 @@
+- topic: rag
+  question: 检索命中了，为什么还是答错了？
+  context: 报销助手用了通用标准。A 市的例外条款排在检索前五，却没出现在最终请求里。先查哪里？
+  choices:
+    - label: 文档切分
+      reason: 检索已经找到了例外条款。沿着这条记录继续往后查，看看它在哪一步消失了。
+    - label: 上下文拼接
+      preferred: true
+      reason: 把检索结果和最终请求逐段对照。先查重排后保留了几条，再查拼接时有没有超出上下文预算。
+    - label: 提示词
+      reason: 模型还没看到例外条款。先把条款补进请求，用原来的提示词复跑，看看答案会不会变。
+  reading: /posts/rag-context-budget
+  link: 重放一次例外条款消失的过程
+
+- topic: agent
+  question: 创建工单超时了，要马上重试吗？
+  context: Agent 提交了工单，等了十秒没收到响应。服务端可能已经写入，手上还有一个可以查询状态的请求编号。
+  choices:
+    - label: 按编号查状态
+      preferred: true
+      reason: 先确认上一次请求有没有生效。如果仍在处理就继续等，明确失败后再按接口的重试约定处理。
+    - label: 直接再提交
+      reason: 超时只能说明没等到响应。服务端可能已经建单，重复提交前要先核对请求状态或幂等约定。
+    - label: 报告创建失败
+      reason: 现在只知道结果未确认。把请求编号留在记录里，查到最终状态再告诉用户。
+  reading: /posts/agent-timeout-receipt
+  link: 在数据库提交前后分别模拟超时
+
+- topic: multi-agent
+  question: 两个 Worker 都说完成了，能合入吗？
+  context: 两个工作树都从同一提交出发。一个改了模板，另一个改了脚本，各自构建都通过了。怎样确认它们放在一起也能工作？
+  choices:
+    - label: 比较提交时间
+      reason: 时间只能说明先后。要确认脚本还能找到模板里的元素，需要在同时包含两份改动的页面上操作一次。
+    - label: 各自再构建一次
+      reason: 单独构建仍然会配上旧版的另一半。把两份改动放进同一个临时分支，再从真实入口验证。
+    - label: 合在一起复测
+      preferred: true
+      reason: 在临时分支应用两份改动，打开页面走一遍关键操作。即使文件没有冲突，模板和脚本也可能约定了不同的元素名称。
+  reading: /posts/worker-contract-test
+  link: 跑一次模板和脚本的四种组合
+
+- topic: llm
+  question: 工单转成 JSON 就能用吗？
+  context: 客户只说重复支付了 88 元，没提供订单号。模型返回的字段齐全，格式校验也通过了。接下来最值得核对什么？
+  choices:
+    - label: 回复有多长
+      reason: 长度影响成本，却看不出订单号有没有依据。先给输入中缺失的字段写清楚预期值。
+    - label: 订单号是否为空
+      preferred: true
+      reason: 这条样本没有订单号。应当保留空值并把它列为待补信息，否则一串格式正确的数字也可能指向错误订单。
+    - label: 返回字段的顺序
+      reason: 调整字段顺序解决不了凭空补值的问题。先把每个字段和原始工单一一对应起来。
+  reading: /posts/llm-order-evidence
+  link: 用五条断言检查订单号的来源
+
+- topic: ai-coding
+  question: 鼠标能滚动代码块，就算修好了吗？
+  context: 读者说长代码用键盘无法横向滚动。改完 CSS 后，手机截图看起来正常。哪项检查能直接验证这次修复？
+  choices:
+    - label: 用 Tab 和方向键
+      preferred: true
+      reason: 在窄屏上用 Tab 聚焦代码块，按右方向键，确认代码横向移动、页面不跟着偏移，复制按钮也留在原位。
+    - label: 对比两张截图
+      reason: 两张静态截图能说明排版变了，却看不出键盘能否把焦点移到真正负责滚动的元素上。
+    - label: 重跑静态构建
+      reason: 构建能检查模板能否生成。键盘交互还得打开页面，用超出容器宽度的代码试一次。
+  reading: /posts/keyboard-scroll-contract
+  link: 在测试页亲自试一次键盘滚动
+
+- topic: mcp-skills
+  question: 每次提交都要重复交代检查步骤，怎么办？
+  context: Agent 已经能读取 Git 差异和运行测试，但经常漏报未测项。想让不同项目都复用同一套检查流程，先改哪里？
+  choices:
+    - label: 再接一个 Git 工具
+      reason: 现有工具已经能读取差异。可以先把报告需要包含的项目写下来，检查遗漏发生在哪一步。
+    - label: 扩大写入权限
+      reason: 汇报未测项只需要读取检查结果。扩大写入范围无法补齐漏掉的步骤。
+    - label: 写成可复用的 Skill
+      preferred: true
+      reason: 把输入、检查顺序、失败处理和报告格式写进 Skill，让它调用项目已有的命令，并单列未执行的检查。
+  reading: /posts/skill-review-missing-files
+  link: 在临时仓库里验收提交前自检
+
+- topic: ai-infra
+  question: 换了模型，用户要等更久才看到第一个字吗？
+  context: 两次请求的输出长度不同，完整响应耗时也不同。要比较用户从发出请求到看到正文的等待时间，应该记录什么？
+  choices:
+    - label: 第一个正文片段的到达时间
+      preferred: true
+      reason: 从发出请求开始计时，到首段可见正文到达为止。忽略空事件和角色字段，在相同网络条件下重复测量。
+    - label: 每秒输出的词元数
+      reason: 持续输出的速度快，首段正文也可能来得晚。把开始输出前后的两段时间分开记录。
+    - label: 完整响应耗时
+      reason: 答案越长，生成阶段通常越久。只看总耗时，无法判断用户在第一段内容出现前等了多久。
+  reading: /posts/stream-first-content
+  link: 对照两条流式请求的时间线
+
+- topic: frontier
+  question: 加了工具，模型答得更准了吗？
+  context: 读论文时发现，使用工具的一组最多可以尝试五次，对照组只有一次。要看清工具本身带来的影响，先补哪组实验？
+  choices:
+    - label: 换一套更难的题
+      reason: 换题会再引入一个变量。先让两组在同一批题上用相同的尝试次数作答。
+    - label: 统一两组尝试次数
+      preferred: true
+      reason: 固定模型、题集和尝试次数，再比较有无工具的结果。工具实际消耗的时间和费用也值得单独记录。
+    - label: 只看成功的案例
+      reason: 成功轨迹能解释工具如何帮上忙。要判断是否更准确，还需要两组完整的成功和失败记录。
+  reading: /posts/react-read-the-table
+  link: 带着对照问题读 ReAct 表 1

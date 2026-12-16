@@ -1,7 +1,16 @@
 {{- $topics := (where (site.GetPage "/topics").Pages "Params.experiment" "ne" nil).ByWeight -}}
-{{- $keys := slice -}}
-{{- range $topics }}{{ $keys = $keys | append .Data.Term }}{{ end -}}
-{{- $all := where (where site.RegularPages "Section" "posts") "Params.topics" "in" $keys -}}
+{{- $all := slice -}}
+{{- $withPosts := slice -}}
+{{- $otherTopics := slice -}}
+{{- range $topics }}
+  {{- if .Pages }}
+    {{- $withPosts = $withPosts | append . }}
+    {{- $all = $all | append .Pages }}
+  {{- else }}
+    {{- $otherTopics = $otherTopics | append . }}
+  {{- end }}
+{{- end }}
+{{- $all = intersect (where site.RegularPages "Section" "posts") $all -}}
 {{- $pages := $all -}}
 {{- if not .IsHome }}{{ $pages = .Pages }}{{ end -}}
 {{- /* Give articles published together an editorial order without affecting the archive or next/previous links. */ -}}
@@ -17,17 +26,29 @@
     <h1 id="notes-heading">{{ if .IsHome }}{{ site.Params.homeInfoParams.Title }}{{ else }}{{ .Title }}{{ end }}</h1>
     <p>{{ if .IsHome }}{{ site.Params.homeInfoParams.Content }}{{ else }}{{ .Description }}{{ end }}</p>
   </div>
-  <canvas class="notes-wave" aria-hidden="true"></canvas>
+  <canvas class="notes-wave" aria-hidden="true"{{ if .IsHome }} data-animate{{ else }} data-topic="{{ .Data.Term }}"{{ end }}></canvas>
 </section>
 <div class="notes-grid">
-  <nav class="topics" aria-label="按主题浏览">
-    <h2>按主题浏览</h2>
-    <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>全部 <span>{{ printf "%02d" (len $all) }}</span></a>
-    {{- range $topics }}
-      <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }} <span>{{ printf "%02d" (len .Pages) }}</span></a>
-    {{- end }}
+  <nav class="topics" aria-label="按专题浏览">
+    <button type="button" class="mobile-toggle topic-toggle" aria-controls="topic-list" aria-expanded="false" hidden>
+      浏览专题{{ partial "icon.html" "chevron-down" }}
+    </button>
+    <div id="topic-list">
+      <h2>按专题浏览</h2>
+      <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>全部专题 <span>{{ len $all }} 篇</span></a>
+      {{- range $withPosts }}
+        <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }} <span>{{ len .Pages }} 篇</span></a>
+      {{- end }}
+      {{- with $otherTopics }}
+        <h2>专题练习</h2>
+        {{- range . }}
+          <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }}{{ partial "icon.html" "chevron-right" }}</a>
+        {{- end }}
+      {{- end }}
+    </div>
   </nav>
-  <section class="notes-index" aria-label="文章索引">
+  <section class="notes-index" aria-label="{{ if .IsHome }}文章与练习{{ else }}专题内容{{ end }}">
+    {{- if or .IsHome $pager.Pages }}
     <div class="index-bar">
       <h2>{{ if .IsHome }}最新文章{{ else }}专题文章{{ end }}</h2>
       {{- if gt $pager.TotalPages 1 }}
@@ -42,35 +63,45 @@
         {{- else }}
           <span class="unavailable">{{ partial "icon.html" "chevron-right" }}</span>
         {{- end }}
+      {{- else if .IsHome }}
+        <a class="archive-link" href="{{ "archives/" | relLangURL }}">文章索引{{ partial "icon.html" "arrow-up-right" }}</a>
       {{- end }}
     </div>
     {{- range $pager.Pages }}
       {{- $prefix := index (findRE `^[0-9]{2} ` .Title) 0 }}
       {{- $title := strings.TrimPrefix ($prefix | default "") .Title }}
       {{- $title = replaceRE `([A-Za-z0-9])([一-龥])` "$1 $2" $title | replaceRE `([一-龥])([A-Za-z0-9])` "$1 $2" }}
-      <a class="note-link{{ if not $prefix }} dated{{ end }}" href="{{ .RelPermalink }}">
-        <span class="note-id">{{ $prefix | default (.Date.Format "01/02") }}</span>
-        <span class="note-title">{{ $title }}{{ if .Draft }}（草稿）{{ end }}{{ if $.IsHome }}<small>{{ .Summary | plainify | htmlUnescape }}</small>{{ end }}</span>
-        <span class="note-topic">{{ range .GetTerms "topics" }}{{ .LinkTitle }}{{ end }}</span>
+      <a class="note-link" href="{{ .RelPermalink }}">
+        <span class="note-meta">
+          {{- if $prefix }}<span>{{ $prefix }}</span>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          {{- if $.IsHome }}{{ range .GetTerms "topics" }}<span>{{ .LinkTitle }}</span>{{ end }}{{ end }}
+        </span>
+        <span class="note-title">{{ $title }}{{ if .Draft }}（草稿）{{ end }}<small>{{ .Summary | plainify | htmlUnescape }}</small></span>
         {{ partial "icon.html" "arrow-up-right" }}
       </a>
     {{- else }}
-      <p class="notes-empty">这个专题暂时还没有文章。<a href="{{ "archives/" | relLangURL }}">浏览已发布的文章</a></p>
+      <p class="notes-empty">暂无专题文章。<a href="{{ "archives/" | relLangURL }}">浏览文章索引</a></p>
     {{- end }}
+    {{- end }}
+    {{- if eq $pager.PageNumber 1 }}{{ partial "exercises.html" . }}{{ end }}
     {{- with .Params.experiment }}
-      <aside class="topic-experiment"><h2>一个可以试的问题</h2><p>{{ . }}</p></aside>
+      <aside class="topic-experiment"><h2>动手验证</h2><p>{{ . }}</p></aside>
     {{- end }}
 {{- if .IsHome }}
     <section class="column-index" aria-labelledby="columns-heading">
       <div class="column-heading">
         <h2 id="columns-heading">常用栏目</h2>
-        <nav aria-label="订阅与归档"><a href="{{ "archives/" | relLangURL }}">文章索引</a><a href="{{ "index.xml" | relLangURL }}">RSS</a></nav>
+        <nav aria-label="订阅与归档">
+          {{- if gt $pager.TotalPages 1 }}<a href="{{ "archives/" | relLangURL }}">文章索引</a>{{ end }}
+          <a href="{{ "index.xml" | relLangURL }}">{{ partial "icon.html" "rss" }}RSS 订阅</a>
+        </nav>
       </div>
       <ul class="column-list">
       {{- range hugo.Data.columns }}
         {{- $column := . }}
         {{- range where site.RegularPages "RelPermalink" ($column.path | relLangURL) }}
-          <li><a href="{{ .RelPermalink }}"><span>{{ $column.label }}<small>{{ $column.description }}</small></span>{{ partial "icon.html" "arrow-up-right" }}</a></li>
+          <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" $column.icon }}<span>{{ $column.label }}<small>{{ $column.description }}</small></span>{{ partial "icon.html" "arrow-up-right" }}</a></li>
         {{- end }}
       {{- end }}
       </ul>
@@ -78,5 +109,5 @@
 {{- end }}
   </section>
 </div>
-{{- $wave := resources.Get "js/notes-wave.js" | minify | fingerprint }}
+{{- $wave := resources.Get (cond .IsHome "js/notes-wave.js" "js/topic-plot.js") | minify | fingerprint }}
 <script defer src="{{ $wave.RelPermalink }}" integrity="{{ $wave.Data.Integrity }}"></script>

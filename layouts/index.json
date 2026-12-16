@@ -2,7 +2,32 @@
 {{- $entries := slice -}}
 {{- range where site.RegularPages "Section" "posts" -}}
   {{- if not .Params.searchHidden -}}
-    {{- $entries = $entries | append (dict "title" .Title "summary" .Summary "content" .Plain "permalink" .Permalink) -}}
+    {{- $topic := "" -}}
+    {{- with .GetTerms "topics" -}}
+      {{- $topic = (index . 0).LinkTitle -}}
+    {{- end -}}
+    {{- $entries = $entries | append (dict
+      "title" .Title
+      "summary" (.Summary | plainify | htmlUnescape)
+      "content" .Plain
+      "permalink" .Permalink
+      "date" (.Date.Format "2006.01.02")
+      "topic" $topic
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- range hugo.Data.columns -}}
+  {{- range where site.RegularPages "RelPermalink" (.path | relLangURL) -}}
+    {{- if not .Params.searchHidden -}}
+      {{- $entries = $entries | append (dict
+        "title" .Title
+        "summary" (.Summary | plainify | htmlUnescape)
+        "content" .Plain
+        "permalink" .Permalink
+        "date" ""
+        "topic" "栏目"
+      ) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $entries | jsonify -}}

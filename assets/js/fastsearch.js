@@ -77,14 +77,42 @@ function sortTitleFirst(hits, query) {
   return inTitle.concat(inBody);
 }
 
-// Render user-controlled text (titles) via the text API only — never innerHTML.
+// Render user-controlled text via the text API only — never innerHTML.
 function render(hits) {
   results.replaceChildren();
   for (const { item } of hits) {
     const li = document.createElement("li");
     const link = document.createElement("a");
     link.href = item.permalink || "";
-    link.textContent = item.title || "";
+
+    if (item.date || item.topic) {
+      const meta = document.createElement("span");
+      meta.className = "search-meta";
+      if (item.date) {
+        const time = document.createElement("time");
+        time.textContent = item.date;
+        meta.append(time);
+      }
+      if (item.topic) {
+        const topic = document.createElement("span");
+        topic.textContent = item.topic;
+        meta.append(topic);
+      }
+      link.append(meta);
+    }
+
+    const title = document.createElement("span");
+    title.className = "search-title";
+    title.textContent = item.title || "";
+    link.append(title);
+
+    if (item.summary) {
+      const summary = document.createElement("small");
+      summary.className = "search-summary";
+      summary.textContent = item.summary;
+      link.append(summary);
+    }
+
     li.append(link);
     results.append(li);
   }
@@ -116,7 +144,7 @@ async function loadIndex() {
   retry.hidden = true;
   status.textContent = "正在加载搜索索引…";
   try {
-    const response = await fetch("../index.json");
+    const response = await fetch(input.dataset.index || "../index.json");
     if (!response.ok) throw new Error("Search index unavailable");
     fuse = new Fuse(await response.json(), buildFuseOptions());
     input.disabled = false;

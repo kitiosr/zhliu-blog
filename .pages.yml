@@ -243,6 +243,10 @@ content:
               - name: author
                 label: 作者
                 type: string
+              - name: images
+                label: 默认分享图
+                type: string
+                list: true
               - name: assets
                 label: 站点图标
                 type: object

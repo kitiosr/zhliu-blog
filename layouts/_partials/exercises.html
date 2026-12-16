@@ -1,0 +1,42 @@
+{{- $items := hugo.Data.exercises -}}
+{{- if not .IsHome }}
+  {{- $items = where $items "topic" .Data.Term -}}
+{{- end }}
+{{- with $items }}
+<section class="practice" aria-label="工程练习">
+  {{- if gt (len .) 1 }}
+  <button type="button" class="next-exercise" aria-controls="exercise-list" hidden>
+    {{ partial "icon.html" "refresh-cw" }} 换一题
+  </button>
+  {{- end }}
+  <div id="exercise-list" aria-live="polite">
+    {{- range $index, $case := . }}
+    {{- $topic := site.GetPage (printf "/topics/%s" .topic) }}
+    <form class="exercise" autocomplete="off" {{ if $index }}hidden{{ end }}>
+      <div class="exercise-label">
+        {{ partial "icon.html" "flask-conical" }} 工程练习
+        {{- if and $.IsHome $topic }}
+          <a href="{{ $topic.RelPermalink }}">{{ $topic.LinkTitle }}{{ partial "icon.html" "chevron-right" }}</a>
+        {{- end }}
+      </div>
+      <h2 id="question-{{ $index }}">{{ .question }}</h2>
+      <p class="exercise-context" id="context-{{ $index }}">{{ .context }}</p>
+      <div class="exercise-options" role="radiogroup" aria-labelledby="question-{{ $index }}" aria-describedby="context-{{ $index }}">
+        {{- range $i, $choice := .choices }}
+        <label class="exercise-choice">
+          <input type="radio" name="choice" value="{{ $i }}">
+          <span aria-hidden="true">{{ printf "%c" (add 65 $i) }}</span>{{ .label }}
+        </label>
+        <p class="exercise-feedback">
+          <strong>{{ if .preferred }}推荐做法{{ else }}再想一步{{ end }}</strong>{{ .reason }}
+        </p>
+        {{- end }}
+      </div>
+      {{- with site.GetPage .reading }}
+      <a class="exercise-link" href="{{ .RelPermalink }}">{{ $case.link }}{{ partial "icon.html" "arrow-up-right" }}</a>
+      {{- end }}
+    </form>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

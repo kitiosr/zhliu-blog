@@ -5,11 +5,19 @@ locale: "zh-CN"
 theme: "PaperMod"
 enableRobotsTXT: true
 
+outputFormats:
+  llms:
+    mediaType: "text/plain"
+    baseName: "llms"
+    isPlainText: true
+    notAlternative: true
+
 outputs:
   home:
     - HTML
     - RSS
     - JSON
+    - llms
 
 taxonomies:
   category: categories
@@ -49,6 +57,8 @@ menu:
 params:
   description: "zhliu 的 AI 工程笔记，记录 Agent、模型调用、RAG 与应用部署实践。"
   author: "zhliu"
+  images:
+    - "site-icon.png"
   assets:
     favicon: "favicon.ico?v=20260703"
     favicon16x16: "favicon-16x16.png?v=20260703"
@@ -58,7 +68,7 @@ params:
   defaultTheme: "dark"
   ShowReadingTime: false
   hideAuthor: true
-  ShowShareButtons: true
+  ShowShareButtons: false
   ShowPostNavLinks: true
   ShowCodeCopyButtons: true
   ShowToc: true

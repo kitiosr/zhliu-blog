@@ -1,21 +1,28 @@
 - path: /knowledge/
+  icon: book-open
   label: AI 知识库
   description: 查概念和常用方法
 - path: /models/
+  icon: boxes
   label: 模型百科
   description: 用同一套任务比较模型
 - path: /lab/
+  icon: flask-conical
   label: Agent 实验室
   description: 看实际改动、验收与复盘
 - path: /skills/
+  icon: square-terminal
   label: Skills 仓库
   description: 复用可以验证的工作步骤
 - path: /resources/
+  icon: compass
   label: AI 导航
   description: 查官方文档与开源入口
 - path: /notes/
+  icon: notebook-pen
   label: AI 手记
   description: 读短记录和未解问题
 - path: /papers/
+  icon: file-text
   label: 论文精读
   description: 从实验条件读懂结论
