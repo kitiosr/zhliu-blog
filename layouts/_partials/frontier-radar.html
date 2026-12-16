@@ -1,0 +1,37 @@
+{{- $feed := hugo.Data.frontier_feed -}}
+{{- if and $feed $feed.items -}}
+<section class="frontier-radar" aria-labelledby="frontier-radar-heading">
+  <div class="radar-heading">
+    <div>
+      <h2 id="frontier-radar-heading">前沿雷达</h2>
+      <p class="radar-note">{{ if $feed.llm_enabled }}每日自动追踪论文与头部工程博客，由 LLM 提炼核心问题与工程启发。{{ else }}每日自动追踪精选论文与头部工程博客，保留原文与代码入口。{{ end }}</p>
+    </div>
+    {{- with $feed.updated_at }}<span class="radar-updated">更新于 {{ . }}</span>{{ end }}
+  </div>
+  <ul class="radar-list">
+    {{- range $feed.items }}
+    <li class="radar-item">
+      <div class="radar-meta">
+        {{- with .date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
+        <span class="radar-source">{{ .source }}</span>
+        {{- range .tags }}<span class="radar-tag">{{ . }}</span>{{ end }}
+        {{- if gt (int (.upvotes | default 0)) 0 }}<span class="radar-votes">▲ {{ .upvotes }}</span>{{ end }}
+      </div>
+      <a class="radar-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+        <span class="radar-title">{{ .title }}</span>
+        {{ partial "icon.html" "arrow-up-right" }}
+      </a>
+      {{- if and .original_title (ne .original_title .title) }}
+        <p class="radar-original">{{ .original_title }}</p>
+      {{- end }}
+      {{- with .takeaway }}
+        <p class="radar-takeaway">{{ . }}</p>
+      {{- end }}
+      {{- with .code_url }}
+        <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">代码 / 项目页{{ partial "icon.html" "arrow-up-right" }}</a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end -}}

@@ -85,6 +85,7 @@
     {{- end }}
     {{- end }}
     {{- if eq $pager.PageNumber 1 }}{{ partial "exercises.html" . }}{{ end }}
+    {{- if and (not .IsHome) (eq .Data.Term "frontier") (eq $pager.PageNumber 1) }}{{ partial "frontier-radar.html" . }}{{ end }}
     {{- with .Params.experiment }}
       <aside class="topic-experiment"><h2>动手验证</h2><p>{{ . }}</p></aside>
     {{- end }}

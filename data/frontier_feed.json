@@ -1,0 +1,189 @@
+{
+  "updated_at": "2026-12-16 15:07",
+  "llm_enabled": false,
+  "items": [
+    {
+      "title": "The judgement bubble",
+      "original_title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "code_url": "",
+      "source": "OpenAI",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "Dynamic Weird Machine Programming",
+      "original_title": "Dynamic Weird Machine Programming",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "code_url": "",
+      "source": "OpenAI",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "original_title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "code_url": "",
+      "source": "Google DeepMind",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "original_title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "code_url": "",
+      "source": "Google DeepMind",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "original_title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "code_url": "",
+      "source": "Hugging Face",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "original_title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "code_url": "",
+      "source": "Hugging Face",
+      "source_type": "blog",
+      "date": "2026-12-15",
+      "upvotes": 0,
+      "takeaway": "",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "original_title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "url": "https://arxiv.org/abs/2612.11004",
+      "code_url": "https://github.com/SeerRay-Lab/AV-DuplexBench",
+      "source": "HF Daily Papers",
+      "source_type": "paper",
+      "date": "2026-12-14",
+      "upvotes": 31,
+      "takeaway": "AV-DuplexBench provides a unified full-duplex audio-visual benchmark evaluating whether assistants should change or preserve behavior across speaking/silent states and audio/visual cues, while…",
+      "tags": [
+        "论文",
+        "full-duplex audio-visual interaction"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+      "original_title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+      "url": "https://arxiv.org/abs/2612.24800",
+      "code_url": "https://github.com/InternLM/Sage-Evolve",
+      "source": "HF Daily Papers",
+      "source_type": "paper",
+      "date": "2026-12-14",
+      "upvotes": 25,
+      "takeaway": "Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and…",
+      "tags": [
+        "论文"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "original_title": "360°-JEPA: Latent Prediction Is All You Need",
+      "url": "https://arxiv.org/abs/2612.22573",
+      "code_url": "",
+      "source": "HF Daily Papers",
+      "source_type": "paper",
+      "date": "2026-12-13",
+      "upvotes": 60,
+      "takeaway": "A simple latent-prediction objective adapts frozen pretrained visual encoders to 360° panoramas, improving geometric and semantic performance without changing inference cost.",
+      "tags": [
+        "论文",
+        "visual encoders"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "original_title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "url": "https://arxiv.org/abs/2612.22951",
+      "code_url": "https://github.com/TencentARC/JiT-World",
+      "source": "HF Daily Papers",
+      "source_type": "paper",
+      "date": "2026-12-13",
+      "upvotes": 46,
+      "takeaway": "JiT-World connects coding agents and a streaming video model through 2D boxes to enable on-demand, persistent, and continuously evolving interactive worlds without costly 3D annotations.",
+      "tags": [
+        "论文",
+        "agentic world model"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "original_title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "url": "https://arxiv.org/abs/2612.21257",
+      "code_url": "https://github.com/turturturturtur/InnovatorVL-v2-eval-harness",
+      "source": "HF Daily Papers",
+      "source_type": "paper",
+      "date": "2026-12-13",
+      "upvotes": 26,
+      "takeaway": "We introduce InnovatorVL-v2, a dense 9B-parameter multimodal model built on Qwen3.5-9B-Base that strengthens both general and scientific understanding through a training pipeline centred on…",
+      "tags": [
+        "论文"
+      ],
+      "llm_summarized": false
+    },
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "original_title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "code_url": "",
+      "source": "Simon Willison",
+      "source_type": "blog",
+      "date": "2026-12-13",
+      "upvotes": 0,
+      "takeaway": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D…",
+      "tags": [
+        "前沿动态"
+      ],
+      "llm_summarized": false
+    }
+  ]
+}
