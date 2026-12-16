@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192529"/>
+      <stop offset="100%" stop-color="#0d1215"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="58%">
+      <stop offset="0%" stop-color="#77eac0" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#77eac0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#77eac0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="256" y1="256" x2="404" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#77eac0" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#77eac0" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="zstroke" x1="140" y1="148" x2="372" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2fbf7"/>
+      <stop offset="52%" stop-color="#96f2d0"/>
+      <stop offset="100%" stop-color="#58dfb0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square dark slate tile (transparent corners) -->
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#glow)"/>
+  <rect x="20" y="20" width="472" height="472" rx="112" stroke="#2c4044" stroke-width="8"/>
+
+  <!-- Subtle radar rings & upper-right sweep sector -->
+  <path d="M256 256 L256 76 A180 180 0 0 1 436 256 Z" fill="url(#sweep)"/>
+  <circle cx="256" cy="256" r="180" stroke="#77eac0" stroke-opacity="0.18" stroke-width="7"/>
+  <circle cx="256" cy="256" r="114" stroke="#77eac0" stroke-opacity="0.14" stroke-width="6"/>
+
+  <!-- Bold geometric Z monogram -->
+  <path d="M144 170 H334 L162 354 H356"
+        stroke="url(#zstroke)"
+        stroke-width="48"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Mint radar ping dot at top-right -->
+  <circle cx="386" cy="126" r="34" fill="#77eac0" fill-opacity="0.22"/>
+  <circle cx="386" cy="126" r="18" fill="#77eac0"/>
+</svg>
