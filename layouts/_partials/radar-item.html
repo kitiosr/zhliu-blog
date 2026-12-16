@@ -1,0 +1,21 @@
+<li class="radar-item">
+  <div class="radar-meta">
+    {{- with .date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
+    <span class="radar-source">{{ .source }}</span>
+    {{- range .tags }}<span class="radar-tag">{{ . }}</span>{{ end }}
+    {{- with .metric }}<span class="radar-votes">{{ . }}</span>{{ end }}
+  </div>
+  <a class="radar-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+    <span class="radar-title">{{ .title }}</span>
+    {{ partial "icon.html" "arrow-up-right" }}
+  </a>
+  {{- if and .original_title (ne .original_title .title) }}
+    <p class="radar-original">{{ .original_title }}</p>
+  {{- end }}
+  {{- with .takeaway }}
+    <p class="radar-takeaway">{{ . }}</p>
+  {{- end }}
+  {{- with .extra_url }}
+    <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
+  {{- end }}
+</li>

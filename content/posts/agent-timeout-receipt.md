@@ -3,7 +3,7 @@ title: "工单已经建好，Agent 却等到了超时"
 summary: "把超时放到写入前和写入后，客户端会看到同一个错误，工单表里却会差一行。用一个内存数据库重放两次，再决定什么时候查询、等待或重试。"
 date: 2026-12-14
 indexOrder: 2
-draft: false
+draft: true
 topics: agent
 categories: [工程实战]
 tags: ["Agent","工具调用","幂等"]

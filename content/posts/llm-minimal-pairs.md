@@ -3,7 +3,7 @@ title: "只改一句话，测出工单抽取器到底读懂了什么"
 summary: "一半样本要求答案改变，另一半要求答案保持不变。用六条可复制的输入，把编号缺失、否定句和重复引用分开计分。"
 date: 2026-12-14
 indexOrder: 11
-draft: false
+draft: true
 topics: llm
 categories: [评测方法]
 tags: ["LLM","评测","结构化输出"]

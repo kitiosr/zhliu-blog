@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "AI 导航"
 summary: "大模型接口、MCP、Orca 和论文的一手资料入口。"
 url: "/resources/"

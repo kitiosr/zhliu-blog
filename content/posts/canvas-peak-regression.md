@@ -3,7 +3,7 @@ title: "点阵图跑到第 2.45 秒，波峰少了 3 个像素"
 summary: "第一帧看起来没问题，AI Infra 专题的波峰却会在循环中途越界。把绘图时间固定下来，用三种画布尺寸重放一次，再把「看着顺眼」变成能复查的验收条件。"
 date: 2026-12-14
 indexOrder: 1
-draft: false
+draft: true
 topics: ai-coding
 categories: [工程实战]
 tags: ["AI Coding","Canvas","回归测试"]

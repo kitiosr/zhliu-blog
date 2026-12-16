@@ -3,7 +3,7 @@ title: "同一把工具调了六次，Agent 在等什么？"
 summary: "缺字段、权限不足、后台处理中，都会让一次工具调用拿不到最终结果。给每种返回值安排一个可检查的下一步，再用四段模拟轨迹测循环何时停止。"
 date: 2026-12-14
 indexOrder: 9
-draft: false
+draft: true
 topics: agent
 categories: [工程实战]
 tags: ["Agent","工具调用","状态机"]

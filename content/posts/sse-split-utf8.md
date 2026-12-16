@@ -3,7 +3,7 @@ title: "流式输出丢了一个「你」，把每个字节边界都试一遍"
 summary: "收到第一块数据就解码，有时能跑通，有时丢中文。用一条 14 字节的事件重现错误，再把可能的切分位置全部送进同一个测试。"
 date: 2026-12-14
 indexOrder: 5
-draft: false
+draft: true
 topics: ai-infra
 categories: [工程实战]
 tags: ["AI Infra","SSE","Python"]

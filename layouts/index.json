@@ -1,32 +1,31 @@
-{{- /* Keep the index local to each render, including incremental Hugo server rebuilds. */ -}}
+{{- /* Index personal notes and all 5 AI radar modules for local search. */ -}}
 {{- $entries := slice -}}
 {{- range where site.RegularPages "Section" "posts" -}}
   {{- if not .Params.searchHidden -}}
-    {{- $topic := "" -}}
-    {{- with .GetTerms "topics" -}}
-      {{- $topic = (index . 0).LinkTitle -}}
-    {{- end -}}
     {{- $entries = $entries | append (dict
       "title" .Title
       "summary" (.Summary | plainify | htmlUnescape)
       "content" .Plain
       "permalink" .Permalink
       "date" (.Date.Format "2006.01.02")
-      "topic" $topic
+      "topic" "我的笔记"
     ) -}}
   {{- end -}}
 {{- end -}}
-{{- range site.Data.columns -}}
-  {{- range where site.RegularPages "RelPermalink" (.path | relLangURL) -}}
-    {{- if not .Params.searchHidden -}}
-      {{- $entries = $entries | append (dict
-        "title" .Title
-        "summary" (.Summary | plainify | htmlUnescape)
-        "content" .Plain
-        "permalink" .Permalink
-        "date" ""
-        "topic" "栏目"
-      ) -}}
+{{- with site.Data.radar -}}
+  {{- with .sections -}}
+    {{- range $key, $sec := . -}}
+      {{- $label := $sec.title | default $key -}}
+      {{- range $sec.items -}}
+        {{- $entries = $entries | append (dict
+          "title" .title
+          "summary" (.takeaway | default "")
+          "content" (printf "%s %s %s %s %s" .title (.original_title | default "") (.takeaway | default "") (.source | default "") (delimit (.tags | default (slice)) " "))
+          "permalink" .url
+          "date" (replace (.date | default "") "-" ".")
+          "topic" $label
+        ) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

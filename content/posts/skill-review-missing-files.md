@@ -3,7 +3,7 @@ title: "提交前的 Skill 漏掉了新文件，我给它留了一道考题"
 summary: "一个全新的 JavaScript 文件能在本机运行，却可能从交付里消失。用临时 Git 目录造出反例，再把工作区、暂存区和未跟踪文件拆进一份检查报告。"
 date: 2026-12-14
 indexOrder: 13
-draft: false
+draft: true
 topics: mcp-skills
 categories: [工程实战]
 tags: ["Skills","Git","AI Coding"]

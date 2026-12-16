@@ -3,7 +3,7 @@ title: "把同一条证据挪到中间，再问一遍"
 summary: "读 Lost in the Middle 时，最值得借走的是改变证据位置的实验设计。用五条虚构的城市规定生成三份输入，让文档集合、问题和答案都保持不变。"
 date: 2026-12-14
 indexOrder: 15
-draft: false
+draft: true
 topics: frontier
 categories: [论文精读]
 tags: ["论文精读","长上下文","RAG"]

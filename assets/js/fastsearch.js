@@ -84,6 +84,10 @@ function render(hits) {
     const li = document.createElement("li");
     const link = document.createElement("a");
     link.href = item.permalink || "";
+    if (/^https?:\/\//i.test(link.href) && new URL(link.href).origin !== window.location.origin) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
 
     if (item.date || item.topic) {
       const meta = document.createElement("span");

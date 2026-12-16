@@ -3,7 +3,7 @@ title: "三道题全都检索命中，为什么只有一道能答全？"
 summary: "同一批 Top 3 结果，按命中计是 100%，按证据齐全计只有三分之一。把需要多条依据的问题单独算一次，看看下一步该补检索还是补上下文。"
 date: 2026-12-14
 indexOrder: 10
-draft: false
+draft: true
 topics: rag
 categories: [评测方法]
 tags: ["RAG","评测","检索"]

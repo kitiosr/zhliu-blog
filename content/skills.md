@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Skills 仓库"
 summary: "沉淀可复用的 Agent SKILL.md 编写规范与可直接复制的本地指令片段。"
 url: "/skills/"

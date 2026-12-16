@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Agent 实验室"
 summary: "记录真实多 Agent 协作、工作树隔离与自动化验证的实验现场与复盘。"
 url: "/lab/"

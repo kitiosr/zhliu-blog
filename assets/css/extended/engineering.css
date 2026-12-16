@@ -321,6 +321,74 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
   color: var(--accent);
 }
 .radar-code:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.radar-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.radar-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radar-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--content);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.radar-jump a span {
+  font: 400 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+.radar-jump a:hover, .radar-jump a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--selected);
+}
+.radar-jump a:hover span, .radar-jump a:focus-visible span { color: inherit; }
+
+.radar-dashboard {
+  display: grid;
+  gap: 40px;
+  padding-top: 28px;
+}
+.radar-module { scroll-margin-top: 24px; }
+.radar-module-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+}
+.radar-module-head h2 { font-size: clamp(19px, 1.9vw, 22px); font-weight: 600; }
+.radar-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.radar-more:hover, .radar-more:focus-visible { color: var(--accent); }
+.radar-notes-links { display: flex; align-items: center; gap: 16px; }
+.radar-notes-module .note-link { row-gap: 8px; padding: 18px 0 20px; }
+.radar-notes-module .note-link .icon { align-self: start; margin-top: 6px; font-size: 20px; }
 .column-index { margin-top: 28px; }
 .column-heading, .column-heading nav { display: flex; align-items: center; gap: 16px; }
 .column-heading { justify-content: space-between; }
@@ -595,6 +663,12 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
   .md-content pre code { padding: 16px; font-size: 13px; }
   .footer { line-height: 20px; padding-inline: 36px; }
   .top-link, .list .top-link { right: 12px; bottom: 16px; transform: none; }
+  .radar-dashboard { gap: 28px; padding-top: 20px; }
+  .radar-status-bar { padding: 12px 0; }
+  .radar-jump a { padding: 5px 10px; font-size: 12px; }
+  .radar-item { padding: 14px 0; }
+  .radar-title { font-size: 16px; }
+  .radar-takeaway { font-size: 13.5px; }
 }
 
 @media (max-width: 360px) {

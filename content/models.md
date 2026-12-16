@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "模型百科"
 summary: "不堆砌宣传跑分，用统一的工程维度和可复现测试卡片记录模型能力边界。"
 url: "/models/"

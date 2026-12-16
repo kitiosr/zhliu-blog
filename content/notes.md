@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "AI 手记"
 summary: "记录构建博客与日常使用 AI 工程工具过程中的真实取舍、踩坑和阶段观察。"
 url: "/notes/"

@@ -3,7 +3,7 @@ title: "检索排在前五，为什么模型没看到那条规定？"
 summary: "把一次报销问答拆成召回、重排和拼接三份清单。只改一个长度上限，就能重现例外条款在最后一步消失的过程。"
 date: 2026-12-14
 indexOrder: 3
-draft: false
+draft: true
 topics: rag
 categories: [工程实战]
 tags: ["RAG","上下文","检索"]

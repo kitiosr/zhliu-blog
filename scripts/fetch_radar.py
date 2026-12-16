@@ -1,0 +1,776 @@
+#!/usr/bin/env python3
+"""Fetch and incrementally LLM-distill 5 AI engineering radar modules:
+  1. china      - 国内大模型动态 (Qwen blog, QbitAI filtered RSS, HF Chinese lab drops)
+  2. global     - 海外前沿动态 (OpenAI, Google DeepMind, Hugging Face, Simon Willison)
+  3. papers     - 论文速递 (Hugging Face Daily Papers)
+  4. opensource - 开源雷达 (GitHub trending AI repos + key AI infra releases)
+  5. community  - 社区热议 (Hacker News high-signal AI discussions)
+
+Zero external dependencies (Python 3 stdlib only).
+
+Environment variables:
+  LLM_API_KEY   Optional. OpenAI-compatible API key for Chinese engineering distillation.
+  LLM_BASE_URL  Optional. Defaults to https://api.openai.com/v1
+  LLM_MODEL     Optional. Defaults to gpt-4o-mini
+  GITHUB_TOKEN  Optional. Raises GitHub API rate limit in Actions.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import email.utils
+import gzip
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_PATH = ROOT / "data" / "radar.json"
+LEGACY_FEED_PATH = ROOT / "data" / "frontier_feed.json"
+USER_AGENT = "zhliu-blog-ai-radar/2.0 (+https://zhliu.com/)"
+
+MAX_ITEMS_PER_SECTION = 15
+MAX_AGE_DAYS = 45
+
+CHINA_HF_ORGS = [
+    ("deepseek-ai", "DeepSeek"),
+    ("Qwen", "通义千问 Qwen"),
+    ("zai-org", "智谱 GLM"),
+    ("moonshotai", "月之暗面 Kimi"),
+    ("MiniMaxAI", "MiniMax"),
+    ("ByteDance-Seed", "字节 Seed"),
+    ("tencent", "腾讯混元/优图"),
+    ("stepfun-ai", "阶跃星辰"),
+]
+
+CHINA_KEYWORDS = (
+    "deepseek", "qwen", "千问", "通义", "智谱", "glm", "kimi", "月之暗面",
+    "minimax", "豆包", "字节", "seed", "混元", "腾讯", "阶跃", "step",
+    "文心", "百度", "阿里", "华为", "盘古", "讯飞", "星火", "商汤", "国产",
+    "大模型", "开源模型", "多模态", "agent", "智能体", "推理模型",
+)
+
+GLOBAL_RSS_FEEDS = [
+    ("OpenAI", "https://openai.com/news/rss.xml"),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
+    ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
+    ("Simon Willison", "https://simonwillison.net/atom/entries/"),
+]
+
+HF_DAILY_PAPERS_URL = "https://huggingface.co/api/daily_papers?limit=25"
+
+KEY_GITHUB_REPOS = [
+    "vllm-project/vllm",
+    "sgl-project/sglang",
+    "ollama/ollama",
+    "open-webui/open-webui",
+    "langchain-ai/langgraph",
+    "modelcontextprotocol/python-sdk",
+    "anthropics/claude-code",
+    "huggingface/transformers",
+]
+
+HN_QUERIES = [
+    "LLM",
+    "AI Agent",
+    "OpenAI",
+    "Anthropic",
+    "DeepSeek",
+    "Qwen",
+    "MCP",
+]
+
+SECTION_META = {
+    "china": {
+        "title": "国内大模型",
+        "eyebrow": "China LLM",
+        "description": "追踪 DeepSeek、Qwen、智谱 GLM、Kimi、MiniMax、字节 Seed、腾讯等国内头部模型与开源动态。",
+    },
+    "global": {
+        "title": "海外前沿",
+        "eyebrow": "Global Frontier",
+        "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
+    },
+    "papers": {
+        "title": "论文速递",
+        "eyebrow": "Daily Papers",
+        "description": "每日筛选社区高关注 AI 论文，聚焦核心问题、实验结论与开源复现入口。",
+    },
+    "opensource": {
+        "title": "开源雷达",
+        "eyebrow": "Open Source",
+        "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
+    },
+    "community": {
+        "title": "社区热议",
+        "eyebrow": "Community Pulse",
+        "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
+    },
+}
+
+SYSTEM_PROMPT = """你是技术博客「zhliu's AI Blog」的编辑助手，负责为「AI 工程雷达」提炼一条外部动态。
+文风要求：克制、平实、工程视角，禁止营销词和标题党（不用“重磅”“炸裂”“颠覆”“史诗级”等词）。
+
+严格输出一个 JSON 对象，不要包含 Markdown 代码块或任何额外文字：
+{
+  "title": "简明中文标题（保留 DeepSeek、Qwen、GLM、Kimi、LLM、Agent、RAG、MCP、vLLM 等专有词，不超过 36 字）",
+  "takeaway": "1-2 句中文工程提炼（55-110 字）：说清它发布了什么/解决什么问题，以及对工程实践的参考价值；信息不足时如实说明，绝不编造参数或结论。",
+  "tags": ["1-2 个简短标签，如 DeepSeek、Qwen、开源、Agent、推理、多模态、评测、论文、工具链、安全"]
+}"""
+
+
+def fetch_bytes(url: str, timeout: int = 15, extra_headers: dict[str, str] | None = None) -> bytes:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, application/xml, text/xml, application/atom+xml, */*",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "").lower()
+        if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return raw
+
+
+def github_headers() -> dict[str, str]:
+    headers = {"Accept": "application/vnd.github+json"}
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def clean_text(raw: str, max_len: int = 240) -> str:
+    if not raw:
+        return ""
+    text = html.unescape(raw)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > max_len:
+        cut = text[:max_len].rsplit(" ", 1)[0]
+        text = (cut if len(cut) > max_len * 0.6 else text[:max_len]).rstrip(".,;: ") + "…"
+    return text
+
+
+def parse_date(raw: str) -> str:
+    if not raw:
+        return ""
+    raw = raw.strip()
+    iso_candidate = raw.replace("Z", "+00:00")
+    try:
+        return dt.datetime.fromisoformat(iso_candidate).astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
+    except ValueError:
+        pass
+    try:
+        parsed = email.utils.parsedate_to_datetime(raw)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        pass
+    match = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
+    return match.group(1) if match else ""
+
+
+def is_recent(date_str: str, max_days: int = MAX_AGE_DAYS) -> bool:
+    if not date_str:
+        return False
+    try:
+        d = dt.date.fromisoformat(date_str)
+    except ValueError:
+        return False
+    today = dt.datetime.now(dt.timezone.utc).date()
+    return (today - d).days <= max_days
+
+
+def normalize_url(url: str) -> str:
+    return url.strip().rstrip("/")
+
+
+def local_name(tag: str) -> str:
+    return tag.split("}", 1)[-1] if "}" in tag else tag
+
+
+def child_text(elem: ET.Element, *names: str) -> str:
+    wanted = set(names)
+    for child in elem:
+        if local_name(child.tag) in wanted:
+            text = "".join(child.itertext()).strip()
+            if text:
+                return text
+    return ""
+
+
+def extract_atom_link(elem: ET.Element) -> str:
+    fallback = ""
+    for child in elem:
+        if local_name(child.tag) == "link":
+            href = (child.attrib.get("href") or "").strip()
+            rel = (child.attrib.get("rel") or "alternate").strip()
+            if href and rel == "alternate":
+                return href
+            if href and not fallback:
+                fallback = href
+    return fallback
+
+
+def parse_rss_or_atom(source_name: str, feed_url: str, max_items: int = 5, max_days: int = MAX_AGE_DAYS) -> list[dict]:
+    items: list[dict] = []
+    try:
+        raw = fetch_bytes(feed_url)
+        root = ET.fromstring(raw)
+    except Exception as exc:
+        print(f"[warn] Feed failed for {source_name} ({feed_url}): {exc}", file=sys.stderr)
+        return items
+
+    root_tag = local_name(root.tag).lower()
+    nodes: list[ET.Element] = []
+    if root_tag == "rss":
+        for ch in root:
+            if local_name(ch.tag).lower() == "channel":
+                nodes = [n for n in ch if local_name(n.tag).lower() == "item"]
+                break
+    elif root_tag == "feed":
+        nodes = [n for n in root if local_name(n.tag).lower() == "entry"]
+
+    for node in nodes:
+        title = clean_text(child_text(node, "title"), max_len=200)
+        if root_tag == "feed":
+            url = extract_atom_link(node)
+            date_str = parse_date(child_text(node, "published", "updated"))
+            summary = child_text(node, "summary", "content")
+        else:
+            url = child_text(node, "link")
+            date_str = parse_date(child_text(node, "pubDate", "date"))
+            summary = child_text(node, "description", "encoded", "summary")
+
+        if not title or not url or not is_recent(date_str, max_days=max_days):
+            continue
+
+        cleaned = clean_text(summary, max_len=900)
+        items.append(
+            {
+                "title": title,
+                "original_title": title,
+                "url": url,
+                "extra_url": "",
+                "extra_label": "",
+                "source": source_name,
+                "date": date_str,
+                "metric": "",
+                "raw_summary": cleaned,
+                "takeaway": clean_text(cleaned, max_len=200),
+                "tags": [],
+                "llm_summarized": False,
+            }
+        )
+        if len(items) >= max_items:
+            break
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 1. 国内大模型 (china)
+# ---------------------------------------------------------------------------
+def fetch_china() -> list[dict]:
+    items: list[dict] = []
+
+    # 1a. Qwen 官方博客
+    for it in parse_rss_or_atom("通义千问 Qwen 博客", "https://qwenlm.github.io/blog/index.xml", max_items=4, max_days=90):
+        it["tags"] = ["Qwen", "官方博客"]
+        items.append(it)
+
+    # 1b. 量子位 RSS（聚焦国内大模型与核心 AI 动态）
+    qbit_items = parse_rss_or_atom("量子位", "https://www.qbitai.com/feed", max_items=18, max_days=14)
+    kept_qbit = 0
+    for it in qbit_items:
+        haystack = (it["title"] + " " + it.get("raw_summary", "")).lower()
+        if any(kw in haystack for kw in CHINA_KEYWORDS):
+            it["tags"] = ["国内动态"]
+            items.append(it)
+            kept_qbit += 1
+            if kept_qbit >= 6:
+                break
+
+    # 1c. Hugging Face 国内 8 家头部模型实验室最新开源权重
+    for org, label in CHINA_HF_ORGS:
+        url = (
+            f"https://huggingface.co/api/models?"
+            f"author={urllib.parse.quote(org)}&sort=lastModified&direction=-1&limit=2"
+        )
+        try:
+            models = json.loads(fetch_bytes(url).decode("utf-8", errors="replace"))
+        except Exception as exc:
+            print(f"[warn] HF org {org} failed: {exc}", file=sys.stderr)
+            continue
+
+        for m in models:
+            model_id = (m.get("id") or "").strip()
+            date_str = parse_date(m.get("lastModified") or m.get("createdAt") or "")
+            if not model_id or not is_recent(date_str, max_days=75):
+                continue
+            pipeline = (m.get("pipeline_tag") or "").strip()
+            likes = int(m.get("likes") or 0)
+            downloads = int(m.get("downloads") or 0)
+            hf_tags = [t for t in (m.get("tags") or []) if not t.startswith(("region:", "license:", "arxiv:", "base_model:"))][:6]
+            summary_parts = [f"{label} 在 Hugging Face 更新/发布模型 {model_id}"]
+            if pipeline:
+                summary_parts.append(f"任务类型：{pipeline}")
+            if hf_tags:
+                summary_parts.append("标签：" + ", ".join(hf_tags))
+            if likes or downloads:
+                summary_parts.append(f"社区热度：{likes} likes，近 30 天 {downloads} 次下载")
+            raw_summary = "；".join(summary_parts) + "。"
+            short_name = model_id.split("/", 1)[-1]
+            metric = f"♥ {likes}" if likes > 0 else ""
+            items.append(
+                {
+                    "title": f"{label} 发布/更新 {short_name}",
+                    "original_title": model_id,
+                    "url": f"https://huggingface.co/{model_id}",
+                    "extra_url": "",
+                    "extra_label": "",
+                    "source": label,
+                    "date": date_str,
+                    "metric": metric,
+                    "raw_summary": raw_summary,
+                    "takeaway": raw_summary,
+                    "tags": [label.split()[0], "开源权重"],
+                    "llm_summarized": False,
+                }
+            )
+            break  # 1 newest model per lab to keep diversity high
+
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 2. 海外前沿 (global)
+# ---------------------------------------------------------------------------
+def fetch_global() -> list[dict]:
+    items: list[dict] = []
+    for name, url in GLOBAL_RSS_FEEDS:
+        for it in parse_rss_or_atom(name, url, max_items=4, max_days=MAX_AGE_DAYS):
+            it["tags"] = ["海外前沿"]
+            items.append(it)
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 3. 论文速递 (papers)
+# ---------------------------------------------------------------------------
+def fetch_papers() -> list[dict]:
+    items: list[dict] = []
+    try:
+        payload = json.loads(fetch_bytes(HF_DAILY_PAPERS_URL).decode("utf-8", errors="replace"))
+    except Exception as exc:
+        print(f"[warn] HF Daily Papers failed: {exc}", file=sys.stderr)
+        return items
+
+    for entry in payload:
+        paper = entry.get("paper") or {}
+        paper_id = (paper.get("id") or "").strip()
+        title = clean_text(entry.get("title") or paper.get("title") or "", max_len=200)
+        if not paper_id or not title:
+            continue
+        date_str = parse_date(
+            entry.get("publishedAt")
+            or paper.get("submittedOnDailyAt")
+            or paper.get("publishedAt")
+            or ""
+        )
+        upvotes = int(paper.get("upvotes") or 0)
+        code_url = (paper.get("githubRepo") or paper.get("projectPage") or "").strip()
+        raw_summary = (paper.get("ai_summary") or entry.get("summary") or paper.get("summary") or "").strip()
+        keywords = [str(k).strip() for k in (paper.get("ai_keywords") or [])[:2] if str(k).strip()]
+        items.append(
+            {
+                "title": title,
+                "original_title": title,
+                "url": f"https://arxiv.org/abs/{paper_id}",
+                "extra_url": code_url,
+                "extra_label": "代码 / 项目页" if code_url else "",
+                "source": "HF Daily Papers",
+                "date": date_str,
+                "metric": f"▲ {upvotes}" if upvotes > 0 else "",
+                "sort_score": upvotes,
+                "raw_summary": clean_text(raw_summary, max_len=900),
+                "takeaway": clean_text(raw_summary, max_len=200),
+                "tags": ["论文"] + keywords[:1],
+                "llm_summarized": False,
+            }
+        )
+
+    items.sort(key=lambda x: (x.get("sort_score", 0), x.get("date", "")), reverse=True)
+    return items[:12]
+
+
+# ---------------------------------------------------------------------------
+# 4. 开源雷达 (opensource)
+# ---------------------------------------------------------------------------
+def format_count(n: int) -> str:
+    if n >= 1000:
+        return f"{n / 1000:.1f}k"
+    return str(n)
+
+
+def fetch_opensource() -> list[dict]:
+    items: list[dict] = []
+    hdrs = github_headers()
+
+    # 4a. Key AI infra / agent repo latest releases
+    for repo in KEY_GITHUB_REPOS:
+        url = f"https://api.github.com/repos/{repo}/releases/latest"
+        try:
+            rel = json.loads(fetch_bytes(url, extra_headers=hdrs).decode("utf-8", errors="replace"))
+        except Exception as exc:
+            print(f"[warn] GitHub release {repo} failed: {exc}", file=sys.stderr)
+            continue
+
+        tag = (rel.get("tag_name") or "").strip()
+        html_url = (rel.get("html_url") or "").strip()
+        date_str = parse_date(rel.get("published_at") or rel.get("created_at") or "")
+        if not tag or not html_url or not is_recent(date_str, max_days=30):
+            continue
+        body = clean_text(rel.get("body") or "", max_len=900)
+        short_repo = repo.split("/", 1)[-1]
+        items.append(
+            {
+                "title": f"{repo} 发布 {tag}",
+                "original_title": f"{repo} {tag}",
+                "url": html_url,
+                "extra_url": f"https://github.com/{repo}",
+                "extra_label": "仓库主页",
+                "source": "GitHub Release",
+                "date": date_str,
+                "metric": tag,
+                "raw_summary": f"开源项目 {repo} 发布版本 {tag}。更新说明：{body}",
+                "takeaway": clean_text(body, max_len=200) or f"{short_repo} 发布新版本 {tag}。",
+                "tags": ["版本发布", short_repo],
+                "llm_summarized": False,
+            }
+        )
+
+    # 4b. Emerging high-star AI / Agent / MCP repositories created in last 30 days
+    since = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=30)).isoformat()
+    q = urllib.parse.quote(f"(llm OR agent OR mcp OR rag) created:>{since} stars:>150")
+    search_url = f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=8"
+    try:
+        res = json.loads(fetch_bytes(search_url, extra_headers=hdrs).decode("utf-8", errors="replace"))
+        for r in res.get("items", []):
+            full_name = (r.get("full_name") or "").strip()
+            html_url = (r.get("html_url") or "").strip()
+            desc = clean_text(r.get("description") or "", max_len=500)
+            stars = int(r.get("stargazers_count") or 0)
+            lang = (r.get("language") or "").strip()
+            date_str = parse_date(r.get("pushed_at") or r.get("created_at") or "")
+            if not full_name or not html_url:
+                continue
+            items.append(
+                {
+                    "title": f"{full_name}：{desc[:50]}" if desc else full_name,
+                    "original_title": full_name,
+                    "url": html_url,
+                    "extra_url": "",
+                    "extra_label": "",
+                    "source": "GitHub 新秀",
+                    "date": date_str,
+                    "metric": f"★ {format_count(stars)}",
+                    "sort_score": stars,
+                    "raw_summary": f"近 30 天新建的 GitHub 开源项目 {full_name}（{stars} stars，语言：{lang or '未标注'}）：{desc}",
+                    "takeaway": desc or f"近期高增长 AI 开源项目（{stars} stars）。",
+                    "tags": ["开源新秀"] + ([lang] if lang else []),
+                    "llm_summarized": False,
+                }
+            )
+    except Exception as exc:
+        print(f"[warn] GitHub search failed: {exc}", file=sys.stderr)
+
+    return items
+
+
+# ---------------------------------------------------------------------------
+# 5. 社区热议 (community)
+# ---------------------------------------------------------------------------
+def fetch_community() -> list[dict]:
+    cutoff_ts = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).timestamp())
+    by_id: dict[str, dict] = {}
+    for kw in HN_QUERIES:
+        params = urllib.parse.urlencode(
+            {
+                "query": kw,
+                "tags": "story",
+                "numericFilters": f"created_at_i>{cutoff_ts},points>60",
+                "hitsPerPage": 6,
+            }
+        )
+        url = f"https://hn.algolia.com/api/v1/search_by_date?{params}"
+        try:
+            data = json.loads(fetch_bytes(url).decode("utf-8", errors="replace"))
+        except Exception as exc:
+            print(f"[warn] HN query '{kw}' failed: {exc}", file=sys.stderr)
+            continue
+
+        for h in data.get("hits", []):
+            oid = str(h.get("objectID") or "").strip()
+            title = clean_text(h.get("title") or "", max_len=200)
+            if not oid or not title or oid in by_id:
+                continue
+            story_url = (h.get("url") or f"https://news.ycombinator.com/item?id={oid}").strip()
+            hn_url = f"https://news.ycombinator.com/item?id={oid}"
+            points = int(h.get("points") or 0)
+            comments = int(h.get("num_comments") or 0)
+            date_str = parse_date(h.get("created_at") or "")
+            by_id[oid] = {
+                "title": title,
+                "original_title": title,
+                "url": story_url,
+                "extra_url": hn_url if story_url != hn_url else "",
+                "extra_label": f"HN 讨论（{comments} 评）" if story_url != hn_url else "",
+                "source": "Hacker News",
+                "date": date_str,
+                "metric": f"▲ {points}",
+                "sort_score": points,
+                "raw_summary": f"Hacker News 热门讨论（{points} 赞，{comments} 条评论），标题：{title}，链接：{story_url}",
+                "takeaway": f"Hacker News 热门讨论（{points} 赞 / {comments} 条评论）。",
+                "tags": ["HN 热议"],
+                "llm_summarized": False,
+            }
+
+    ranked = sorted(by_id.values(), key=lambda x: (x.get("sort_score", 0), x.get("date", "")), reverse=True)
+    return ranked[:12]
+
+
+# ---------------------------------------------------------------------------
+# LLM Distillation & Incremental Merge
+# ---------------------------------------------------------------------------
+def distill_with_llm(section_key: str, item: dict, api_key: str, base_url: str, model: str) -> dict | None:
+    endpoint = base_url.rstrip("/") + "/chat/completions"
+    section_title = SECTION_META[section_key]["title"]
+    user_content = (
+        f"所属模块：{section_title}\n"
+        f"来源：{item['source']}\n"
+        f"原标题：{item['original_title']}\n"
+        f"补充信息：{item.get('raw_summary') or item.get('takeaway') or '仅提供标题'}"
+    )
+    body = json.dumps(
+        {
+            "model": model,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_content},
+            ],
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        endpoint,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=35) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = data["choices"][0]["message"]["content"].strip()
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+        match = re.search(r"\{.*\}", content, flags=re.S)
+        parsed = json.loads(match.group(0) if match else content)
+        title = clean_text(str(parsed.get("title") or ""), max_len=80)
+        takeaway = clean_text(str(parsed.get("takeaway") or ""), max_len=220)
+        tags = [clean_text(str(t), max_len=16) for t in (parsed.get("tags") or []) if str(t).strip()][:2]
+        if not title or not takeaway:
+            return None
+        return {"title": title, "takeaway": takeaway, "tags": tags}
+    except Exception as exc:
+        print(f"[warn] LLM distill failed ({section_key}) {item['url']}: {exc}", file=sys.stderr)
+        return None
+
+
+def load_existing() -> tuple[dict, dict[str, dict]]:
+    cached_by_url: dict[str, dict] = {}
+    doc: dict = {}
+
+    if OUTPUT_PATH.exists():
+        try:
+            doc = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+            for sec in (doc.get("sections") or {}).values():
+                for it in sec.get("items", []):
+                    if it.get("url"):
+                        cached_by_url[normalize_url(it["url"])] = it
+        except Exception as exc:
+            print(f"[warn] Failed to read {OUTPUT_PATH}: {exc}", file=sys.stderr)
+
+    # Seed from legacy frontier_feed.json so previously distilled items are reused
+    if LEGACY_FEED_PATH.exists():
+        try:
+            legacy = json.loads(LEGACY_FEED_PATH.read_text(encoding="utf-8"))
+            for it in legacy.get("items", []):
+                u = it.get("url")
+                if u and normalize_url(u) not in cached_by_url and it.get("llm_summarized"):
+                    migrated = {
+                        "title": it.get("title", ""),
+                        "original_title": it.get("original_title", ""),
+                        "url": u,
+                        "extra_url": it.get("code_url", ""),
+                        "extra_label": "代码 / 项目页" if it.get("code_url") else "",
+                        "source": it.get("source", ""),
+                        "date": it.get("date", ""),
+                        "metric": f"▲ {it['upvotes']}" if int(it.get("upvotes") or 0) > 0 else "",
+                        "takeaway": it.get("takeaway", ""),
+                        "tags": it.get("tags", []),
+                        "llm_summarized": True,
+                    }
+                    cached_by_url[normalize_url(u)] = migrated
+        except Exception:
+            pass
+
+    return doc, cached_by_url
+
+
+def merge_section(
+    section_key: str,
+    fetched: list[dict],
+    prev_section_items: list[dict],
+    cached_by_url: dict[str, dict],
+    api_key: str,
+    base_url: str,
+    model: str,
+    max_items: int,
+) -> tuple[list[dict], int]:
+    merged: dict[str, dict] = {}
+    for item in fetched:
+        key = normalize_url(item["url"])
+        prev = cached_by_url.get(key)
+        if prev and prev.get("llm_summarized"):
+            reused = dict(prev)
+            # Refresh dynamic fields like metric/extra_url if newly available
+            if item.get("metric"):
+                reused["metric"] = item["metric"]
+            if item.get("extra_url") and not reused.get("extra_url"):
+                reused["extra_url"] = item["extra_url"]
+                reused["extra_label"] = item.get("extra_label", "")
+            reused["sort_score"] = item.get("sort_score", 0)
+            merged[key] = reused
+        else:
+            merged[key] = item
+
+    # Keep recent previously persisted items in this section if a source temporarily blipped
+    for prev in prev_section_items:
+        key = normalize_url(prev.get("url", ""))
+        if key and key not in merged and is_recent(prev.get("date", "")):
+            merged[key] = dict(prev)
+
+    ordered = sorted(
+        merged.values(),
+        key=lambda x: (x.get("date", ""), int(x.get("sort_score") or 0)),
+        reverse=True,
+    )[:max_items]
+
+    distilled = 0
+    for item in ordered:
+        if api_key and not item.get("llm_summarized"):
+            res = distill_with_llm(section_key, item, api_key, base_url, model)
+            if res:
+                item["title"] = res["title"]
+                item["takeaway"] = res["takeaway"]
+                if res["tags"]:
+                    item["tags"] = res["tags"]
+                item["llm_summarized"] = True
+                distilled += 1
+        item.pop("raw_summary", None)
+        item.pop("sort_score", None)
+
+    return ordered, distilled
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fetch and distill AI engineering radar modules.")
+    parser.add_argument("--dry-run", action="store_true", help="Print summary without writing file.")
+    parser.add_argument("--max-per-section", type=int, default=MAX_ITEMS_PER_SECTION)
+    args = parser.parse_args()
+
+    existing_doc, cached_by_url = load_existing()
+    prev_sections = existing_doc.get("sections") or {}
+
+    api_key = (os.environ.get("LLM_API_KEY") or "").strip()
+    base_url = (os.environ.get("LLM_BASE_URL") or "https://api.openai.com/v1").strip()
+    model = (os.environ.get("LLM_MODEL") or "gpt-4o-mini").strip()
+
+    fetchers = {
+        "china": fetch_china,
+        "global": fetch_global,
+        "papers": fetch_papers,
+        "opensource": fetch_opensource,
+        "community": fetch_community,
+    }
+
+    sections_out: dict[str, dict] = {}
+    total_items = 0
+    total_distilled = 0
+    total_newly_distilled = 0
+
+    for sec_key, fn in fetchers.items():
+        fetched = fn()
+        prev_items = (prev_sections.get(sec_key) or {}).get("items", [])
+        final_items, newly = merge_section(
+            sec_key,
+            fetched,
+            prev_items,
+            cached_by_url,
+            api_key,
+            base_url,
+            model,
+            args.max_per_section,
+        )
+        sections_out[sec_key] = {
+            **SECTION_META[sec_key],
+            "items": final_items,
+        }
+        total_items += len(final_items)
+        total_newly_distilled += newly
+        total_distilled += sum(1 for i in final_items if i.get("llm_summarized"))
+        print(f"[{sec_key:10s}] {len(final_items):2d} items (newly LLM-distilled: {newly})")
+
+    # Skip rewriting when no section items actually changed
+    if existing_doc.get("sections") == sections_out and OUTPUT_PATH.exists():
+        print(f"No changes across {total_items} items; keeping {OUTPUT_PATH} untouched.")
+        return 0
+
+    tz_cn = dt.timezone(dt.timedelta(hours=8))
+    output = {
+        "updated_at": dt.datetime.now(tz_cn).strftime("%Y-%m-%d %H:%M"),
+        "llm_enabled": bool(api_key or total_distilled > 0),
+        "sections": sections_out,
+    }
+
+    if args.dry_run:
+        print(json.dumps({"updated_at": output["updated_at"], "counts": {k: len(v["items"]) for k, v in sections_out.items()}}, ensure_ascii=False, indent=2))
+        return 0
+
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Wrote {total_items} items across 5 modules to {OUTPUT_PATH} "
+        f"(newly LLM-distilled: {total_newly_distilled}, total LLM-distilled: {total_distilled})."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

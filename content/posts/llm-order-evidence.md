@@ -3,7 +3,7 @@ title: "JSON 校验通过，订单号却是模型补出来的"
 summary: "拿一张缺订单号的虚构工单，拆开检查字段、原文依据与缺失值。用五条断言挡住格式正确但无法从输入中找到的编号。"
 date: 2026-12-14
 indexOrder: 4
-draft: false
+draft: true
 topics: llm
 categories: [工程实战]
 tags: ["LLM","结构化输出","评测"]

@@ -1,0 +1,28 @@
+{{- $radar := site.Data.radar -}}
+{{- $sections := cond (and $radar $radar.sections) $radar.sections (dict) -}}
+{{- $order := slice
+  (dict "key" "china" "label" "国内大模型" "url" "/china/")
+  (dict "key" "global" "label" "海外前沿" "url" "/global/")
+  (dict "key" "papers" "label" "论文速递" "url" "/papers/")
+  (dict "key" "opensource" "label" "开源雷达" "url" "/opensource/")
+  (dict "key" "community" "label" "社区热议" "url" "/community/")
+-}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<nav class="topics" aria-label="按模块浏览">
+  <button type="button" class="mobile-toggle topic-toggle" aria-controls="topic-list" aria-expanded="false" hidden>
+    切换模块{{ partial "icon.html" "chevron-down" }}
+  </button>
+  <div id="topic-list">
+    <h2>情报雷达</h2>
+    <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>今日看板{{ partial "icon.html" "chevron-right" }}</a>
+    {{- range $order }}
+      {{- $sec := index $sections .key -}}
+      {{- $cnt := 0 -}}
+      {{- if and $sec $sec.items }}{{ $cnt = len $sec.items }}{{ end -}}
+      <a href="{{ .url | relLangURL }}" {{ if eq $.RelPermalink (.url | relLangURL) }}aria-current="page"{{ end }}>{{ .label }} <span>{{ $cnt }} 条</span></a>
+    {{- end }}
+    <h2>个人记录</h2>
+    <a href="{{ "/posts/" | relLangURL }}" {{ if eq $.RelPermalink ("/posts/" | relLangURL) }}aria-current="page"{{ end }}>我的笔记 <span>{{ len $posts }} 篇</span></a>
+    <a href="{{ "/archives/" | relLangURL }}" {{ if eq $.RelPermalink ("/archives/" | relLangURL) }}aria-current="page"{{ end }}>文章归档{{ partial "icon.html" "chevron-right" }}</a>
+  </div>
+</nav>

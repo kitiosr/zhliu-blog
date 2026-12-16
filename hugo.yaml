@@ -25,37 +25,37 @@ taxonomies:
   topic: topics
 
 pagination:
-  pagerSize: 5
+  pagerSize: 10
 
 menu:
   main:
     - name: 首页
       url: /
       weight: 1
-    - name: 大模型
-      url: /topics/llm/
+    - name: 国内模型
+      url: /china/
       weight: 2
-    - name: Agent
-      url: /topics/agent/
+    - name: 海外前沿
+      url: /global/
       weight: 3
-    - name: AI 编程
-      url: /topics/ai-coding/
+    - name: 论文
+      url: /papers/
       weight: 4
-    - name: 知识库
-      url: /knowledge/
+    - name: 开源
+      url: /opensource/
       weight: 5
-    - name: 实验室
-      url: /lab/
+    - name: 热议
+      url: /community/
       weight: 6
-    - name: 导航
-      url: /resources/
+    - name: 笔记
+      url: /posts/
       weight: 7
     - name: 关于
       url: /about/
       weight: 8
 
 params:
-  description: "zhliu 的 AI 工程笔记，记录 Agent、模型调用、RAG 与应用部署实践。"
+  description: "zhliu 的 AI 工程雷达与笔记：每日早中晚追踪国内外大模型、论文、开源项目与技术热议，并记录个人工程实践。"
   author: "zhliu"
   images:
     - "site-icon.png"
@@ -74,5 +74,5 @@ params:
   ShowToc: true
 
   homeInfoParams:
-    Title: "Agent 与大模型"
-    Content: "你好，我是 zhliu。我写大模型、Agent 和 AI 编程，也记录把它们接进真实工程的过程。"
+    Title: "AI 工程雷达"
+    Content: "你好，我是 zhliu。这里每日早中晚自动追踪国内外大模型、精选论文、开源项目与技术热议，由 LLM 提炼工程要点；也随缘记下我自己的实践笔记。"

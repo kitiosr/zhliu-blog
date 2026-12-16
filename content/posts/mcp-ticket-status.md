@@ -3,7 +3,7 @@ title: "只查工单进度，一把 MCP 工具应该暴露多少参数？"
 summary: "用户只想知道上次提交是否成功。把开放式查询缩成按请求编号查状态，沿着工具清单、调用参数和返回结果走一遍，找出哪些信息应该由服务端决定。"
 date: 2026-12-14
 indexOrder: 6
-draft: false
+draft: true
 topics: mcp-skills
 categories: [工程实战]
 tags: ["MCP","工具调用","Agent"]

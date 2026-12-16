@@ -3,7 +3,7 @@ title: "第一包只用了 40 毫秒，读者为什么还在等？"
 summary: "同一条流里，响应头、心跳、首段正文和结束标记先后到达。用两份模拟时间线演示，换一个计时终点就能得出相反的结论。"
 date: 2026-12-14
 indexOrder: 12
-draft: false
+draft: true
 topics: ai-infra
 categories: [评测方法]
 tags: ["AI Infra","流式响应","评测"]

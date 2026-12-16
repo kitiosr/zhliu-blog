@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "AI 知识库"
 summary: "面向 AI 工程落地的核心概念拆解、系统边界与最小验证方法。"
 url: "/knowledge/"

@@ -3,7 +3,7 @@ title: "两个 Worker 的检查都过了，合起来为什么失灵？"
 summary: "一边删掉旧属性，一边把旧属性当成新脚本的入口。四种模板和脚本组合就能复现一次没有文件冲突的集成故障。"
 date: 2026-12-14
 indexOrder: 14
-draft: false
+draft: true
 topics: multi-agent
 categories: [工程实战]
 tags: ["Multi-Agent","契约测试","回归测试"]

@@ -3,7 +3,7 @@ title: "ReAct 论文表格里的 35.1 到底是谁的成绩？"
 summary: "沿着 ReAct 论文表 1 的四行结果，区分单独使用工具、推理与行动交替、超出步数后回退三种策略。读完再给自己的 Agent 设计一张对照表。"
 date: 2026-12-14
 indexOrder: 7
-draft: false
+draft: true
 topics: frontier
 categories: [论文精读]
 tags: ["论文精读","ReAct","Agent"]

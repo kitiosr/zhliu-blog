@@ -3,7 +3,7 @@ title: "怎样证明 AI 修好了代码块的键盘滚动？"
 summary: "用这篇文章自己当测试页面。先让一行代码超出手机宽度，再按方向键，分别检查代码、页面和复制按钮的位置。"
 date: 2026-12-14
 indexOrder: 8
-draft: false
+draft: true
 topics: ai-coding
 categories: [工程实战]
 tags: ["AI Coding","Playwright","回归测试"]

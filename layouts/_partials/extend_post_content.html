@@ -1,25 +1,12 @@
 {{- if and .IsPage (eq .Section "posts") -}}
-  {{- $topic := false -}}
-  {{- $experiment := "" -}}
-  {{- range .GetTerms "topics" -}}
-    {{- $text := strings.TrimSpace (.Params.experiment | default "") -}}
-    {{- if and (not $topic) $text .RelPermalink -}}
-      {{- $topic = . -}}
-      {{- $experiment = $text -}}
-    {{- end -}}
-  {{- end -}}
-  {{- with $topic -}}
-    {{- $lab := site.GetPage "/lab" -}}
-    <aside class="post-experiment" aria-labelledby="post-experiment-heading">
-      <p class="eyebrow">{{ .LinkTitle }}</p>
-      <h2 id="post-experiment-heading">一个可以试的问题</h2>
-      <p class="post-experiment-prompt">{{ $experiment }}</p>
-      <nav class="post-experiment-links" aria-label="延伸阅读与验证">
-        <a href="{{ .RelPermalink }}"><span>进入专题 · {{ .LinkTitle }}</span>{{ partial "icon.html" "arrow-up-right" }}</a>
-        {{- if and $lab $lab.RelPermalink (ne $lab.RelPermalink .RelPermalink) (ne $lab.RelPermalink $.RelPermalink) }}
-        <a href="{{ $lab.RelPermalink }}"><span>前往 {{ $lab.LinkTitle }}</span>{{ partial "icon.html" "arrow-up-right" }}</a>
-        {{- end }}
-      </nav>
-    </aside>
-  {{- end -}}
+<aside class="post-experiment" aria-labelledby="post-experiment-heading">
+  <p class="eyebrow">继续浏览</p>
+  <h2 id="post-experiment-heading">逛逛今日 AI 工程雷达</h2>
+  <p class="post-experiment-prompt">首页每日早中晚自动追踪国内大模型、海外前沿、论文、开源项目与社区热议。</p>
+  <nav class="post-experiment-links" aria-label="延伸入口">
+    <a href="{{ site.Home.RelPermalink }}"><span>返回今日看板</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+    <a href="{{ "/china/" | relLangURL }}"><span>国内大模型动态</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+    <a href="{{ "/posts/" | relLangURL }}"><span>全部个人笔记</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+  </nav>
+</aside>
 {{- end -}}

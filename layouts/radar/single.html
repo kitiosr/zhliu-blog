@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $radar := site.Data.radar -}}
+{{- $key := .Params.radarSection | default "china" -}}
+{{- $sec := cond (and $radar $radar.sections) (index $radar.sections $key) nil -}}
+{{- $items := cond (and $sec $sec.items) $sec.items (slice) -}}
+
+<section class="notes-hero" aria-labelledby="notes-heading">
+  <div>
+    <p class="eyebrow">{{ .Params.eyebrow | default "AI Radar" }}</p>
+    <h1 id="notes-heading">{{ .Title }}</h1>
+    <p>{{ .Params.summary }}</p>
+  </div>
+  <canvas class="notes-wave" aria-hidden="true" data-topic="{{ .Params.plotStyle | default "llm" }}"></canvas>
+</section>
+
+<div class="notes-grid">
+  {{ partial "radar-nav.html" . }}
+  <section class="notes-index" aria-label="{{ .Title }}列表">
+    <div class="index-bar">
+      <h2>最新动态（{{ len $items }} 条）</h2>
+      {{- if and $radar $radar.updated_at }}
+        <span class="page-position">更新于 {{ $radar.updated_at }}</span>
+      {{- end }}
+    </div>
+    {{- if $items }}
+      <ul class="radar-list">
+        {{- range $items }}
+          {{ partial "radar-item.html" . }}
+        {{- end }}
+      </ul>
+    {{- else }}
+      <p class="notes-empty">暂无数据，等待定时任务同步。</p>
+    {{- end }}
+  </section>
+</div>
+
+{{- $plot := resources.Get "js/topic-plot.js" | minify | fingerprint }}
+<script defer src="{{ $plot.RelPermalink }}" integrity="{{ $plot.Data.Integrity }}"></script>
+{{ end }}
