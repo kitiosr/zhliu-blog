@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 16:48",
+  "updated_at": "2026-12-16 16:55",
   "llm_enabled": true,
   "sections": {
     "china": {
@@ -8,7 +8,7 @@
       "description": "追踪 DeepSeek、Qwen、智谱 GLM、Kimi、MiniMax、字节 Seed、腾讯等国内头部模型与开源动态。",
       "items": [
         {
-          "title": "国产AI用代码重建了整个卢浮宫，居然还是个Flash模型！",
+          "title": "商汤 SenseNova 6.9 Flash 用代码重建卢浮宫",
           "original_title": "国产AI用代码重建了整个卢浮宫，居然还是个Flash模型！",
           "url": "https://www.qbitai.com/2026/12/517454.html",
           "extra_url": "",
@@ -16,14 +16,15 @@
           "source": "量子位",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "商汤SenseNova 6.9 Flash",
+          "takeaway": "商汤发布 SenseNova 6.9 Flash，并演示用代码重建卢浮宫场景，其中展示出轻量快速模型在长代码生成与图形渲染类任务上的能力。具体参数与评测数据未披露，工程上可关注其成本与稳定性表现。",
           "tags": [
-            "国内动态"
+            "SenseNova",
+            "代码生成"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "国产超节点，“旗舰”来了！",
+          "title": "国产超节点发布：单柜 192 卡全互连",
           "original_title": "国产超节点，“旗舰”来了！",
           "url": "https://www.qbitai.com/2026/12/517388.html",
           "extra_url": "",
@@ -31,14 +32,15 @@
           "source": "量子位",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "单柜192卡全互连",
+          "takeaway": "国内厂商推出面向大模型训练的国产超节点，单柜实现 192 卡全互连，重点在 scale-up 互连域的规模与带宽。补充信息未给出厂商、互连协议与实测吞吐，工程上可关注其拓扑结构和故障域划分能否减少对多机 IB 组网的依赖。",
           "tags": [
-            "国内动态"
+            "国产算力",
+            "基础设施"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "阿里发布世界模型HappyOyster 1.5：新增实时文本指令控制，画面1秒响应",
+          "title": "阿里发布世界模型 HappyOyster 1.5：新增实时文本指令控制",
           "original_title": "阿里发布世界模型HappyOyster 1.5：新增实时文本指令控制，画面1秒响应",
           "url": "https://www.qbitai.com/2026/12/517377.html",
           "extra_url": "",
@@ -46,14 +48,15 @@
           "source": "量子位",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "12月15日，阿里巴巴发布新一代世界模型 HappyOyster 1.5（快乐生蚝1.5）。",
+          "takeaway": "阿里发布世界模型 HappyOyster 1.5，在上一代基础上加入实时文本指令控制，官方称画面响应约 1 秒。对做交互式内容生成或 Agent 仿真的团队，值得关注的是指令跟随的延迟与可控性；参数量和评测细节尚未披露。",
           "tags": [
-            "国内动态"
+            "多模态",
+            "世界模型"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案",
+          "title": "Soul、华为云、元汐联合打造AI硬件新方案",
           "original_title": "从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案",
           "url": "https://www.qbitai.com/2026/12/517305.html",
           "extra_url": "",
@@ -61,14 +64,15 @@
           "source": "量子位",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "给出AI走出手机的新方向",
+          "takeaway": "报道介绍三方联合推出从云端到终端的AI硬件方案，方向是让AI能力走出手机。具体模型、芯片与端云分工未在补充信息中展开，工程上可关注其端云协同与终端部署路径。",
           "tags": [
-            "国内动态"
+            "AI硬件",
+            "端云协同"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "AI Coding新基准！清华、北大、同济、UNSW、厦大、自动化所联合发布首个参数化三维资产生成评测榜单",
+          "title": "Param3DBench：面向编程智能体的参数化三维资产评测基准",
           "original_title": "AI Coding新基准！清华、北大、同济、UNSW、厦大、自动化所联合发布首个参数化三维资产生成评测榜单",
           "url": "https://www.qbitai.com/2026/12/517293.html",
           "extra_url": "",
@@ -76,14 +80,15 @@
           "source": "量子位",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "Param3DBench：面向编程智能体的参数化三维资产评测体系",
+          "takeaway": "清华、北大、同济等机构联合发布 Param3DBench，将参数化三维资产生成纳入 AI Coding 评测，考察编程智能体能否用代码构建可调参数的三维模型。对做 Agent 评测和三维工具链的团队来说，可作为补充基准参考；补充信息未给出任务规模和具体指标。",
           "tags": [
-            "国内动态"
+            "评测",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "腾讯混元/优图 发布/更新 Youtu-VL-A4B-Base",
+          "title": "腾讯混元/优图发布 Youtu-VL-A4B-Base 图文模型",
           "original_title": "tencent/Youtu-VL-A4B-Base",
           "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
           "extra_url": "",
@@ -91,31 +96,31 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-15",
           "metric": "♥ 94",
-          "takeaway": "腾讯混元/优图 在 Hugging Face 更新/发布模型 tencent/Youtu-VL-A4B-Base；任务类型：image-text-to-text；标签：transformers, safetensors, youtu_vl_moe, text-generation, image-text-to-text, conversational；社区热度：94 likes，近 30 天 940 次下载。",
+          "takeaway": "腾讯混元/优图在 Hugging Face 发布 Youtu-VL-A4B-Base，任务为图文到文本，标签显示为基于 MoE 的视觉语言模型；目前参数规模与评测结果尚未公开，工程上可先关注其多模态推理接入与复现成本。",
           "tags": [
-            "腾讯混元/优图",
-            "开源权重"
+            "多模态",
+            "模型发布"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "DeepSeek 发布/更新 DeepSeek-V4.1-Flash-1214",
+          "title": "DeepSeek 发布 V4.1-Flash-1214 图文模型",
           "original_title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
           "extra_url": "",
           "extra_label": "",
           "source": "DeepSeek",
           "date": "2026-12-14",
-          "metric": "♥ 3005",
-          "takeaway": "DeepSeek 在 Hugging Face 更新/发布模型 deepseek-ai/DeepSeek-V4.1-Flash-1214；任务类型：image-text-to-text；标签：transformers, safetensors, deepseek_v41, text-generation, image-text-to-text, conversational；社区热度：3005 likes，近 30 天 22018 次下载。",
+          "metric": "♥ 3007",
+          "takeaway": "DeepSeek 在 Hugging Face 上线 DeepSeek-V4.1-Flash-1214，模型卡标注为 image-text-to-text 的对话模型，即支持图文输入、文本输出。参数量、上下文长度与评测结果尚未公开，因此工程上暂时不宜据此做出选型结论。",
           "tags": [
             "DeepSeek",
-            "开源权重"
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "字节 Seed 发布/更新 Seed-OSS-36B-Instruct",
+          "title": "字节 Seed 开源对话模型 Seed-OSS-36B-Instruct",
           "original_title": "ByteDance-Seed/Seed-OSS-36B-Instruct",
           "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
           "extra_url": "",
@@ -123,15 +128,15 @@
           "source": "字节 Seed",
           "date": "2026-12-14",
           "metric": "♥ 505",
-          "takeaway": "字节 Seed 在 Hugging Face 更新/发布模型 ByteDance-Seed/Seed-OSS-36B-Instruct；任务类型：text-generation；标签：transformers, safetensors, seed_oss, text-generation, vllm, conversational；社区热度：505 likes，近 30 天 62725 次下载。",
+          "takeaway": "字节 Seed 在 Hugging Face 发布 36B 对话模型 Seed-OSS-36B-Instruct，模型卡标注 transformers、safetensors 与 vllm 支持，可直接接入现有推理栈；近 30 天下载约 6.3 万次。页面未披露架构与评测细节，选型需自行验证。",
           "tags": [
-            "字节",
-            "开源权重"
+            "开源",
+            "推理"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "通义千问 Qwen 发布/更新 Qwen4-35B-A3B-FP8",
+          "title": "Qwen 在 Hugging Face 发布 Qwen4-35B-A3B-FP8，MoE 图文模型以 FP8 权重上线",
           "original_title": "Qwen/Qwen4-35B-A3B-FP8",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
           "extra_url": "",
@@ -139,15 +144,15 @@
           "source": "通义千问 Qwen",
           "date": "2026-12-08",
           "metric": "♥ 1101",
-          "takeaway": "通义千问 Qwen 在 Hugging Face 更新/发布模型 Qwen/Qwen4-35B-A3B-FP8；任务类型：image-text-to-text；标签：transformers, safetensors, qwen4_moe, image-text-to-text, endpoints_compatible, fp8；社区热度：1101 likes，近 30 天 231550 次下载。",
+          "takeaway": "通义千问在 Hugging Face 上线 Qwen4-35B-A3B-FP8，标签显示为 qwen4_moe 架构的图文多模态模型，权重以 FP8 格式发布。工程上值得关注 MoE 加 FP8 对显存与推理成本的影响，但精度损失与部署需求仍需以官方模型卡为准。",
           "tags": [
-            "通义千问",
-            "开源权重"
+            "Qwen",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "月之暗面 Kimi 发布/更新 Kimi-K3",
+          "title": "Kimi-K3 在 Hugging Face 发布：支持图文输入",
           "original_title": "moonshotai/Kimi-K3",
           "url": "https://huggingface.co/moonshotai/Kimi-K3",
           "extra_url": "",
@@ -155,15 +160,15 @@
           "source": "月之暗面 Kimi",
           "date": "2026-12-01",
           "metric": "♥ 11944",
-          "takeaway": "月之暗面 Kimi 在 Hugging Face 更新/发布模型 moonshotai/Kimi-K3；任务类型：image-text-to-text；标签：transformers, safetensors, kimi_k3, feature-extraction, compressed-tensors, conversational；社区热度：11944 likes，近 30 天 362483 次下载。",
+          "takeaway": "月之暗面在 Hugging Face 发布 Kimi-K3，任务类型为 image-text-to-text，标签含 conversational 与 compressed-tensors，近 30 天下载约 36 万次。工程上可关注其图文对话接口与压缩权重的兼容性，具体参数和效果尚未披露。",
           "tags": [
-            "月之暗面",
-            "开源权重"
+            "Kimi",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "MiniMax 发布/更新 MiniMax-H3",
+          "title": "MiniMax 发布 MiniMax-H3 视频生成模型",
           "original_title": "MiniMaxAI/MiniMax-H3",
           "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
           "extra_url": "",
@@ -171,15 +176,15 @@
           "source": "MiniMax",
           "date": "2026-11-24",
           "metric": "♥ 7361",
-          "takeaway": "MiniMax 在 Hugging Face 更新/发布模型 MiniMaxAI/MiniMax-H3；任务类型：image-text-to-video；标签：minimax-h3, diffusers, safetensors, text-to-video, image-to-video, image-text-to-video；社区热度：7361 likes，近 30 天 6145931 次下载。",
+          "takeaway": "MiniMax-H3 上线 Hugging Face，任务为图生/文生视频，提供 diffusers、safetensors 权重；近 30 天下载约 614 万次，可作为视频生成基线，具体分辨率与许可需查模型卡。",
           "tags": [
             "MiniMax",
-            "开源权重"
+            "视频生成"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "智谱 GLM 发布/更新 GLM-5.3-Flash-BF16",
+          "title": "智谱 GLM-5.3-Flash-BF16 发布，支持图文输入",
           "original_title": "zai-org/GLM-5.3-Flash-BF16",
           "url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
           "extra_url": "",
@@ -187,15 +192,15 @@
           "source": "智谱 GLM",
           "date": "2026-10-15",
           "metric": "♥ 94",
-          "takeaway": "智谱 GLM 在 Hugging Face 更新/发布模型 zai-org/GLM-5.3-Flash-BF16；任务类型：image-text-to-text；标签：transformers, safetensors, glm5_next, image-text-to-text, conversational, en；社区热度：94 likes，近 30 天 61185 次下载。",
+          "takeaway": "智谱在 Hugging Face 发布 GLM-5.3-Flash-BF16，为图文转文本任务，BF16 权重、glm5_next 架构标签，近 30 天下载约 6.1 万次。参数规模未披露，接入前需核对模型卡。",
           "tags": [
-            "智谱",
-            "开源权重"
+            "GLM",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "阶跃星辰 发布/更新 Step-5-Preview-BF16",
+          "title": "阶跃星辰发布 Step-5-Preview-BF16",
           "original_title": "stepfun-ai/Step-5-Preview-BF16",
           "url": "https://huggingface.co/stepfun-ai/Step-5-Preview-BF16",
           "extra_url": "",
@@ -203,12 +208,12 @@
           "source": "阶跃星辰",
           "date": "2026-10-15",
           "metric": "♥ 55",
-          "takeaway": "阶跃星辰 在 Hugging Face 更新/发布模型 stepfun-ai/Step-5-Preview-BF16；标签：safetensors, step5_vl；社区热度：55 likes，近 30 天 12965 次下载。",
+          "takeaway": "阶跃星辰在 Hugging Face 发布 Step-5-Preview-BF16，标签含 safetensors 与 step5_vl；公开信息有限，参数规模、训练数据和评测尚未披露，工程上可先关注权重可用性与推理适配进展。",
           "tags": [
             "阶跃星辰",
-            "开源权重"
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         }
       ]
     },
@@ -250,7 +255,7 @@
           "llm_summarized": true
         },
         {
-          "title": "AI use is accelerating. So is the gap between companies.",
+          "title": "OpenAI 观察：企业 AI 使用加速，Agent 扩散，公司差距拉大",
           "original_title": "AI use is accelerating. So is the gap between companies.",
           "url": "https://openai.com/index/enterprise-ai-in-2027",
           "extra_url": "",
@@ -258,14 +263,15 @@
           "source": "OpenAI",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+          "takeaway": "OpenAI 发布企业 AI 使用观察：2026 年企业 AI 使用量增长逾一倍，Agent 在多个行业扩散，前沿公司与其余公司的差距同步拉大，并给出面向 2027 年 agentic enterprise 的准备建议。原文未披露统计口径与落地细节，宜作为趋势信号而非选型依据。",
           "tags": [
-            "海外前沿"
+            "Agent",
+            "企业落地"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "How Meesho lets AI clear low-risk pull requests",
+          "title": "OpenAI 介绍 Meesho 用 AI 清理低风险 PR 的方案",
           "original_title": "How Meesho lets AI clear low-risk pull requests",
           "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
           "extra_url": "",
@@ -273,11 +279,12 @@
           "source": "OpenAI",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+          "takeaway": "Meesho 基于 GPT‑6.1 Sol 与 Codex SDK 构建代码审查系统，自动处理低风险 pull request，只修复已证实的 bug，并把高风险改动交回人工复核。工程上值得参考的是按风险分流、AI 与人工职责边界清晰的设计思路。",
           "tags": [
-            "海外前沿"
+            "Agent",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
           "title": "DeepMind Lyria 4：音乐生成转向协同制作",
@@ -312,7 +319,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Gemini Decision 2: A frontier decision model",
+          "title": "DeepMind 发布 Gemini Decision 2 前沿决策模型",
           "original_title": "Gemini Decision 2: A frontier decision model",
           "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
           "extra_url": "",
@@ -320,11 +327,12 @@
           "source": "Google DeepMind",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "",
+          "takeaway": "Google DeepMind 公布 Gemini Decision 2，从命名看是面向决策任务的前沿模型，但目前仅有标题，参数、评测结果与开放方式均未披露。工程上可先关注它与 Agent 决策、工具调用链路的结合点，等细节公布后再评估接入价值。",
           "tags": [
-            "海外前沿"
+            "Gemini",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
           "title": "NVIDIA Kumo 表格语言预测模型：让 LLM 做表格上下文学习",
@@ -359,7 +367,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+          "title": "Hugging Face：构建鲁棒且领域适配的表格基础模型",
           "original_title": "Building Robust and Domain-Adapted Tabular Foundation Models",
           "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
           "extra_url": "",
@@ -367,14 +375,15 @@
           "source": "Hugging Face",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "",
+          "takeaway": "目前仅有标题，暂无更多细节。该文方向是表格数据的基础模型，重点在鲁棒性与领域适配；对工程实践而言，可以参考它在分布漂移、以及缺少标注数据的表格任务中如何迁移与调优，具体方法与结论需看原文确认。",
           "tags": [
-            "海外前沿"
+            "表格数据",
+            "基础模型"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+          "title": "Diffusers.js：在浏览器本地生成图像、视频与音乐",
           "original_title": "Introducing Diffusers.js: local image, video and music generation in your browser",
           "url": "https://huggingface.co/blog/diffusersjs",
           "extra_url": "",
@@ -382,11 +391,12 @@
           "source": "Hugging Face",
           "date": "2026-12-15",
           "metric": "",
-          "takeaway": "",
+          "takeaway": "Hugging Face 推出 Diffusers.js，让扩散模型在浏览器端本地完成图像、视频和音乐生成，无需把数据传到服务端。目前仅有标题信息，具体依赖的推理后端、模型范围与性能表现尚不明确。",
           "tags": [
-            "海外前沿"
+            "多模态",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
           "title": "Simon Willison 实测 GPT-6.3 Astra：2D/3D 动画与建模能力突出",
@@ -405,7 +415,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Easing power grid congestion",
+          "title": "DeepMind 发布 CANOS-PST/Switch 缓解电网拥堵",
           "original_title": "Easing power grid congestion",
           "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
           "extra_url": "",
@@ -413,14 +423,15 @@
           "source": "Google DeepMind",
           "date": "2026-12-11",
           "metric": "",
-          "takeaway": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+          "takeaway": "DeepMind 介绍 CANOS-PST 与 CANOS-Switch，可在毫秒级帮助电网运营商缓解拥堵。补充信息未披露算法与部署细节，工程上可关注实时调度对低延迟决策的要求。",
           "tags": [
-            "海外前沿"
+            "DeepMind",
+            "能源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+          "title": "dbshare.town 把 SQLite 数据库发布到 Bluesky",
           "original_title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
           "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
           "extra_url": "",
@@ -428,14 +439,15 @@
           "source": "Simon Willison",
           "date": "2026-12-09",
           "metric": "",
-          "takeaway": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images…",
+          "takeaway": "Alex Garcia 的 dbshare.town 基于 Bluesky 的 AT Protocol，把公开 SQLite 数据库文件存到个人 PDS，并借 Spaces 支持私有库，可直接用 Datasette Lite 打开。它展示了复用社交协议存储做数据分发的思路，对 SQLite 共享和轻量发布有参考价值。",
           "tags": [
-            "海外前沿"
+            "SQLite",
+            "Bluesky"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "A web app for running live transcription through Cohere Transcribe 2",
+          "title": "Cohere 开源 Transcribe 2 语音模型，Simon 做了个实时转录 Web 应用",
           "original_title": "A web app for running live transcription through Cohere Transcribe 2",
           "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
           "extra_url": "",
@@ -443,11 +455,12 @@
           "source": "Simon Willison",
           "date": "2026-12-07",
           "metric": "",
-          "takeaway": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help…",
+          "takeaway": "Cohere 以 Apache 2.0 开源 Transcribe 2 语音转文字模型，有 4.32GB 完整版和 933MB Nano 版，在 OpenASR 榜单表现不错。Simon Willison 用 Claude 远程搭了支持上传与实时录音的 Web 应用并开源代码，可作为本地部署语音模型的实操参考。",
           "tags": [
-            "海外前沿"
+            "语音识别",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         }
       ]
     },
@@ -489,7 +502,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Finding scientific opportunities for artificial intelligence",
+          "title": "AI Science Navigator：从文献中定位 AI 可切入的科研机会",
           "original_title": "Finding scientific opportunities for artificial intelligence",
           "url": "https://arxiv.org/abs/2612.23625",
           "extra_url": "https://github.com/Jeryi-Sun/ai-science-navigator",
@@ -497,14 +510,15 @@
           "source": "HF Daily Papers",
           "date": "2026-12-14",
           "metric": "▲ 16",
-          "takeaway": "Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI…",
+          "takeaway": "发布 AI Science Navigator，用文献检索找出 AI 可切入的科研空白：覆盖 24 个领域 2.4 万余条问题记录；5,261 条 AI 就绪但进展有限的记录中，47.2% 纳入全部科学方法后实有进展。工程参考是把任务特定证据注入规划流程；摘要未给出具体增益幅度。",
           "tags": [
-            "论文"
+            "论文",
+            "RAG"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+          "title": "分层策略学习用于灵巧操作：现状与未来",
           "original_title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
           "url": "https://arxiv.org/abs/2612.24999",
           "extra_url": "https://sage-physicalai.github.io/dexmanip_survey.github.io/",
@@ -512,27 +526,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-14",
           "metric": "▲ 12",
-          "takeaway": "Dexterous manipulation systems can be organized into task decision-making, motion generation, and contact execution layers, with contact execution and contact data emerging as the key bottleneck for…",
+          "takeaway": "这篇综述梳理灵巧操作中的分层策略学习，将系统拆为任务决策、动作生成与接触执行三层，并指出接触执行和接触数据是后续进展的关键瓶颈。对工程落地而言，分层拆解便于模块化设计，但接触层仍需重点投入。",
           "tags": [
             "论文",
-            "multi-fingered dexterous hands"
+            "机器人"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+          "title": "Anneal：单一世界模型统一输出手部姿态、相机轨迹与动作语言",
           "original_title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
           "url": "https://arxiv.org/abs/2612.24835",
           "extra_url": "https://anneal.dex-gem.com",
           "extra_label": "代码 / 项目页",
           "source": "HF Daily Papers",
           "date": "2026-12-14",
-          "metric": "▲ 7",
-          "takeaway": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with…",
+          "metric": "▲ 8",
+          "takeaway": "把冻结的 Cosmos 3 世界模型做参数高效适配，单次前向同时输出双手 3D 姿态、度量相机轨迹与动作语言，避免多模型串联的遮挡丢失与尺度漂移；单卡约 6.7 秒处理 16 秒片段。",
           "tags": [
-            "论文"
+            "论文",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
           "title": "360°-JEPA：潜空间预测适配冻结视觉编码器处理全景图",
@@ -542,7 +557,7 @@
           "extra_label": "",
           "source": "HF Daily Papers",
           "date": "2026-12-13",
-          "metric": "▲ 108",
+          "metric": "▲ 109",
           "takeaway": "论文用简单的潜空间预测目标，将冻结的预训练视觉编码器适配到 360° 全景图，在不增加推理成本的前提下提升几何与语义表现。工程上提示：无需重训大编码器，轻量预测目标即可扩展到新视角域。",
           "tags": [
             "论文",
@@ -574,7 +589,7 @@
           "extra_label": "代码 / 项目页",
           "source": "HF Daily Papers",
           "date": "2026-12-13",
-          "metric": "▲ 29",
+          "metric": "▲ 30",
           "takeaway": "针对科学与工业多模态理解，作者基于Qwen3.5-9B-Base构建9B模型，将数据筛选、指令合成、混合优化和token级信用分配整合为训练流水线，并以递归自提升、失败引导合成补足弱项。工程启发是数据配比与错误驱动构造同样关键。",
           "tags": [
             "论文",
@@ -583,7 +598,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Connecting the Dots: Turning Video Collections into Illustrated Learning Reports",
+          "title": "EVA：将视频合集整理为图文学习报告的多模态 Agent 框架",
           "original_title": "Connecting the Dots: Turning Video Collections into Illustrated Learning Reports",
           "url": "https://arxiv.org/abs/2612.21700",
           "extra_url": "https://github.com/chrisx599/EVA",
@@ -591,14 +606,15 @@
           "source": "HF Daily Papers",
           "date": "2026-12-13",
           "metric": "▲ 6",
-          "takeaway": "Video understanding systems answer questions about individual videos and retrieve evidence across large collections. Learning from educational collections requires coherent, illustrated resources…",
+          "takeaway": "EVA 用 Memorizer 把散落在多个视频中的概念、推导与例题整理成带来源链接的层级记忆与报告大纲，再由 Researcher 依据这些记忆写作，并回看原始片段和帧补足板书等视觉证据。工程上可参考其“记忆与大纲 + 写作与取证”的分工。",
           "tags": [
-            "论文"
+            "Agent",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+          "title": "Delta-Softmax：键选择性擦除的长上下文注意力",
           "original_title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
           "url": "https://arxiv.org/abs/2612.20844",
           "extra_url": "https://github.com/pgg3/delta-softmax",
@@ -606,44 +622,44 @@
           "source": "HF Daily Papers",
           "date": "2026-12-12",
           "metric": "▲ 8",
-          "takeaway": "Delta-Softmax Attention uses thresholded cosine erasure and page-aligned positional mechanisms to enable efficient long-context memory removal, improved test-time scaling, and frozen-model adaptation…",
+          "takeaway": "论文提出 Delta-Softmax Attention，以阈值化余弦擦除和页对齐位置机制，实现长上下文中的键选择性记忆移除，在几乎不增加参数的情况下支持常数内存扩展，并可用于冻结模型适配；工程上可关注其长上下文内存管理与免训练适配思路。",
           "tags": [
-            "论文",
-            "Delta-Softmax Attention"
+            "长上下文",
+            "论文"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
+          "title": "EE-VLA：为 VLA 模型增加轻量多视角视觉专家",
           "original_title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
           "url": "https://arxiv.org/abs/2612.15996",
           "extra_url": "",
           "extra_label": "",
           "source": "HF Daily Papers",
           "date": "2026-12-09",
-          "metric": "▲ 11",
-          "takeaway": "EE-VLA assigns lightweight visual experts to additional camera views, producing compact tokens for action generation and reducing computation while matching or improving robotic manipulation…",
+          "metric": "▲ 12",
+          "takeaway": "EE-VLA 为额外相机视角配备轻量视觉专家，仅输出紧凑 token 供动作生成，从而降低多视角 VLA 的计算开销，同时保持或提升机械臂操作表现。对多摄像头机器人策略的算力分配有参考价值；具体参数量与评测细节需阅读论文。",
           "tags": [
-            "论文",
-            "Vision-Language-Action (VLA) models"
+            "VLA",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+          "title": "面向富接触操作的分层视触觉世界动作模型：引入两级触觉反馈",
           "original_title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
           "url": "https://arxiv.org/abs/2612.13532",
           "extra_url": "https://github.com/bl9cksheep/touch-in-the-loop-code",
           "extra_label": "代码 / 项目页",
           "source": "HF Daily Papers",
           "date": "2026-12-07",
-          "metric": "▲ 25",
-          "takeaway": "A large-scale vision-tactile-language-action dataset and a hierarchical visuo-tactile world action model with tactile feedback at execution and prediction levels improve real-world manipulation…",
+          "metric": "▲ 26",
+          "takeaway": "论文发布大规模视觉-触觉-语言-动作数据集，并提出分层视触觉世界动作模型，在执行与预测两个层面引入触觉反馈，用于富接触操作。摘要称其在真机任务上提升了成功率、鲁棒性与泛化能力，但未给出具体参数与量化结果。",
           "tags": [
-            "论文",
-            "vision-tactile-language-action dataset"
+            "多模态",
+            "论文"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         }
       ]
     },
@@ -653,7 +669,7 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "microsoft/FreeHand：The bitter lesson, applied to agent harnesses: pre",
+          "title": "微软开源 FreeHand：Agent 只留一个 bash 工具",
           "original_title": "microsoft/FreeHand",
           "url": "https://github.com/microsoft/FreeHand",
           "extra_url": "",
@@ -661,15 +677,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-16",
           "metric": "★ 12.4k",
-          "takeaway": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+          "takeaway": "微软开源 Python 项目 FreeHand，把“苦涩教训”用于 Agent 执行框架：只保留一个 bash 工具、约 200 词提示词和由模型自管的上下文，并提供上下文、成本与时间计量。它提醒工程团队，预设工作流可能帮助弱模型却限制前沿模型，harness 应减少硬编码编排。",
           "tags": [
-            "开源新秀",
-            "Python"
+            "Agent",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "walidboulanouar/freefall：The #1 open-source alternative to OpenAI Skydive. ",
+          "title": "freefall：macOS 语音与屏幕 Agent，兼容任意模型",
           "original_title": "walidboulanouar/freefall",
           "url": "https://github.com/walidboulanouar/freefall",
           "extra_url": "",
@@ -677,15 +693,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-16",
           "metric": "★ 11.5k",
-          "takeaway": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+          "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
-            "开源新秀",
-            "Python"
+            "Agent",
+            "多模态"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "nexu-io/opengame：The Super Game Agent — ship your first $100K game ",
+          "title": "opengame：让编程 Agent 开发并发布小游戏的开源项目",
           "original_title": "nexu-io/opengame",
           "url": "https://github.com/nexu-io/opengame",
           "extra_url": "",
@@ -693,15 +709,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-16",
           "metric": "★ 7.0k",
-          "takeaway": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
+          "takeaway": "TypeScript 项目，宣称让 Claude Code、Codex、DeepSeek 等 20+ 编程 Agent 接入 Unity/Unreal 开发小游戏，并发布到 TapTap、微信、抖音等渠道。信息仅来自 README，功能完成度与可用性需自行核验。",
           "tags": [
-            "开源新秀",
-            "TypeScript"
+            "开源",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "gary23w/f-ck_data_brokers：f*ck_data_brokers.py is a free, open-source Python",
+          "title": "数据经纪商退出请求自动化脚本 f-ck_data_brokers",
           "original_title": "gary23w/f-ck_data_brokers",
           "url": "https://github.com/gary23w/f-ck_data_brokers",
           "extra_url": "",
@@ -709,15 +725,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-15",
           "metric": "★ 9.6k",
-          "takeaway": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+          "takeaway": "这是一个 Python 脚本，代替用户向数据经纪商批量发送退出（opt-out）与数据删除请求，将逐家填表、发邮件的流程自动化。工程上可参考其请求模板与流程组织方式；实际效果取决于各经纪商的响应，现有信息未披露覆盖名单与成功率。",
           "tags": [
-            "开源新秀",
-            "Python"
+            "开源",
+            "安全"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "INK-Q/agy-fast：Non-invasive MCP accelerator plugin for Google Ant",
+          "title": "INK-Q/agy-fast：非侵入式 MCP 加速插件",
           "original_title": "INK-Q/agy-fast",
           "url": "https://github.com/INK-Q/agy-fast",
           "extra_url": "",
@@ -725,15 +741,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-15",
           "metric": "★ 5.8k",
-          "takeaway": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
+          "takeaway": "该项目为 Google Antigravity 的 CLI/Desktop/IDE 提供非侵入式 MCP 加速插件，项目自述可在不改原生 UI 和 diff 的情况下，减少 34% LLM 轮次、31% token 配额和 40% 上传流量；可作为 MCP 侧降低交互与传输开销的参考。",
           "tags": [
-            "开源新秀",
-            "TypeScript"
+            "MCP",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "xikhar/papercraft：Agent skill to build games, interactive scenes, we",
+          "title": "papercraft：Agent 的纸艺风格网页与游戏生成技能",
           "original_title": "xikhar/papercraft",
           "url": "https://github.com/xikhar/papercraft",
           "extra_url": "",
@@ -741,15 +757,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-15",
           "metric": "★ 4.7k",
-          "takeaway": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+          "takeaway": "papercraft 是一个 Agent skill，用于生成手工立体纸艺风格的网页、游戏、交互动画与场景。它的工程参考点在于将特定视觉风格封装为 Agent 可调用的技能，具体用法和限制仍需查阅仓库文档。",
           "tags": [
-            "开源新秀",
-            "JavaScript"
+            "Agent",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "langchain-ai/langgraph 发布 cli==0.5.2",
+          "title": "LangGraph CLI 0.5.2：修补示例依赖，langgraph up 标记弃用",
           "original_title": "langchain-ai/langgraph cli==0.5.2",
           "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2",
           "extra_url": "https://github.com/langchain-ai/langgraph",
@@ -757,15 +773,15 @@
           "source": "GitHub Release",
           "date": "2026-12-15",
           "metric": "cli==0.5.2",
-          "takeaway": "Changes since cli==0.5.1 * release(cli): 0.5.2 (#10190) * fix(cli): patch minimatch in JavaScript examples (#10178) * chore(cli): add deprecation warning for`langgraph up` and billing notice (#10110)",
+          "takeaway": "LangGraph CLI 发布 0.5.2，属维护性更新：修补 JavaScript 示例中的 minimatch 依赖，并为 `langgraph up` 增加弃用警告和计费提示。依赖该命令的本地启动流程需提前评估迁移，JS 示例用户建议同步升级。",
           "tags": [
-            "版本发布",
-            "langgraph"
+            "LangGraph",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "anthropics/claude-code 发布 v2.1.348",
+          "title": "claude-code v2.1.348：UserPromptSubmit 钩子可接收图片与文档附件",
           "original_title": "anthropics/claude-code v2.1.348",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
           "extra_url": "https://github.com/anthropics/claude-code",
@@ -773,15 +789,15 @@
           "source": "GitHub Release",
           "date": "2026-12-15",
           "metric": "v2.1.348",
-          "takeaway": "## What's changed - Added `attachments` to the input of `UserPromptSubmit` hooks: the images and documents sent with the prompt, with a file path for each image - Added keys to select text and open…",
+          "takeaway": "该版本让 UserPromptSubmit 钩子的输入包含随提示发送的图片和文档及对应文件路径，并新增配置文件损坏时从最近可用备份恢复的开关与钩子失败时的 stderr 告警，便于在 CI 与自动化脚本中更稳定地接入钩子体系。",
           "tags": [
-            "版本发布",
-            "claude-code"
+            "工具链",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "wrong-nebula/sculta：A 1.2 MB pure-Rust 3D modeling engine for AI agent",
+          "title": "sculta：纯Rust 3D建模引擎，面向AI Agent并提供MCP",
           "original_title": "wrong-nebula/sculta",
           "url": "https://github.com/wrong-nebula/sculta",
           "extra_url": "",
@@ -789,15 +805,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-14",
           "metric": "★ 29.0k",
-          "takeaway": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+          "takeaway": "项目发布约 1.2 MB 的纯 Rust 3D 建模引擎，支持 B-rep、CLI 与 MCP server，定位为 headless Blender 的独立替代，便于 AI Agent 调用。对 Agent 工具链和轻量 3D 建模集成有参考价值。",
           "tags": [
-            "开源新秀",
-            "Rust"
+            "开源",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "EL4CTEO/fast-anything：Fix the 5% that's slow. Give it the command that f",
+          "title": "fast-anything：为 Agent 提供慢命令剖析与优化验证",
           "original_title": "EL4CTEO/fast-anything",
           "url": "https://github.com/EL4CTEO/fast-anything",
           "extra_url": "",
@@ -805,15 +821,15 @@
           "source": "GitHub 新秀",
           "date": "2026-12-13",
           "metric": "★ 7.7k",
-          "takeaway": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+          "takeaway": "输入一条「感觉慢」的命令，它先做性能剖析，再在私有副本中试改，用 diff、耗时与内存开销证明优化是否成立；提供 CLI、MCP server 和编码 Agent 插件。思路可参考：把性能排查做成可验证的 Agent 闭环。",
           "tags": [
-            "开源新秀",
-            "Rust"
+            "工具链",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "huggingface/transformers 发布 v5.27.1",
+          "title": "transformers v5.27.1 修复 Trainer 梯度泄漏与 position_ids 传递",
           "original_title": "huggingface/transformers v5.27.1",
           "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
           "extra_url": "https://github.com/huggingface/transformers",
@@ -821,15 +837,15 @@
           "source": "GitHub Release",
           "date": "2026-12-11",
           "metric": "v5.27.1",
-          "takeaway": "# Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: - Keep the Inkling 2 Loop message gates' down_proj out of quantization (#51740)…",
+          "takeaway": "transformers 发布 v5.27.1 补丁版，主要修复 Trainer 在 IterableDataset 配合梯度累积时的跨 epoch 梯度泄漏，并为 gpt-oss、OPT、XGLM 等模型补传 position_ids，同时调整 Inkling 2 的量化与实现细节。使用上述模型或该训练配置的项目建议升级后回归验证。",
           "tags": [
-            "版本发布",
-            "transformers"
+            "开源",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "vllm-project/vllm 发布 v0.35.0",
+          "title": "vLLM v0.35.0 发布：新增 Kimi K3.1 Pro、腾讯 HY4 等模型支持",
           "original_title": "vllm-project/vllm v0.35.0",
           "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
           "extra_url": "https://github.com/vllm-project/vllm",
@@ -837,15 +853,15 @@
           "source": "GitHub Release",
           "date": "2026-12-08",
           "metric": "v0.35.0",
-          "takeaway": "# v0.35.0 ## Highlights This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with…",
+          "takeaway": "vLLM v0.35.0 合入 1709 个提交，新增 Kimi K3.1 Pro、腾讯 HY4、Thinking Machines Inkling 2 等模型支持，覆盖 Blackwell、MI355X 等后端，并涉及多模态与投机解码。可参考其模型适配与多硬件部署的推进节奏。",
           "tags": [
-            "版本发布",
-            "vllm"
+            "vLLM",
+            "推理"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "open-webui/open-webui 发布 v0.14.0",
+          "title": "Open WebUI v0.14.0：团队共享与可编程自动化",
           "original_title": "open-webui/open-webui v0.14.0",
           "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.0",
           "extra_url": "https://github.com/open-webui/open-webui",
@@ -853,15 +869,15 @@
           "source": "GitHub Release",
           "date": "2026-12-07",
           "metric": "v0.14.0",
-          "takeaway": "### Added - **Sharing with teams.** Share a project folder, model or knowledge base with a team, then pin it on the team’s overview so members can find it. When an admin enables Teams and grants…",
+          "takeaway": "open-webui v0.14.0 新增团队共享：项目文件夹、模型和知识库可共享并置顶；同时加入可编程自动化，能定时检查变更、按条件调用模型，并支持 webhook 触发。对自托管 LLM 团队协作与自动化编排有参考价值。",
           "tags": [
-            "版本发布",
-            "open-webui"
+            "开源",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "ollama/ollama 发布 v0.40.22",
+          "title": "Ollama v0.40.22 加入 MLX 会话分页",
           "original_title": "ollama/ollama v0.40.22",
           "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
           "extra_url": "https://github.com/ollama/ollama",
@@ -869,15 +885,15 @@
           "source": "GitHub Release",
           "date": "2026-12-05",
           "metric": "v0.40.22",
-          "takeaway": "## Conversation paging Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was…",
+          "takeaway": "v0.40.22 为 MLX 运行时加入会话分页：不活跃会话落盘，模型卸载或重启后从最近 checkpoint 恢复，不用重跑 prompt，缓存 24 小时过期。另新增 DeepSeek V4.1 Flash。",
           "tags": [
-            "版本发布",
-            "ollama"
+            "工具链",
+            "DeepSeek"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "sgl-project/sglang 发布 v1.0.0",
+          "title": "SGLang 发布 v1.0.0：重整兼容规则并引入 Rust 服务栈",
           "original_title": "sgl-project/sglang v1.0.0",
           "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
           "extra_url": "https://github.com/sgl-project/sglang",
@@ -885,12 +901,12 @@
           "source": "GitHub Release",
           "date": "2026-12-04",
           "metric": "v1.0.0",
-          "takeaway": "# SGLang v1.0.0 SGLang 1.0 consolidates the capabilities developed through the 0.5 series and begins the 1.x line with clearer rules for compatibility and upgrades. **What changes when you upgrade**…",
+          "takeaway": "SGLang 发布 v1.0.0，将 0.5 系列能力收敛为 1.x 起点：不支持配置改为启动报错，废弃选项被移除，非法请求入口返回 4xx；sgl-router 0.1.0 取代旧网关，并新增实验性 Rust 前端。",
           "tags": [
-            "版本发布",
-            "sglang"
+            "SGLang",
+            "推理"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         }
       ]
     },
@@ -900,67 +916,71 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
-          "title": "We call upon Congress to protect open source and open-weight A.I.",
+          "title": "社区致信美国国会，呼吁保护开源与开放权重 AI",
           "original_title": "We call upon Congress to protect open source and open-weight A.I.",
           "url": "https://openintelligence.foundation/protect-open-models/",
           "extra_url": "https://news.ycombinator.com/item?id=50913048",
-          "extra_label": "HN 讨论（260 评）",
+          "extra_label": "HN 讨论（261 评）",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "metric": "▲ 749",
-          "takeaway": "Hacker News 热门讨论（749 赞 / 260 条评论）。",
+          "metric": "▲ 756",
+          "takeaway": "Open Intelligence Foundation 发布公开信，呼吁美国国会保护开源与开放权重 AI；该话题在 Hacker News 获 756 赞、261 条评论。对工程团队来说，开放权重模型的监管走向会直接影响自托管部署与模型选型，建议跟踪后续立法进展。",
           "tags": [
-            "HN 热议"
+            "开源",
+            "政策"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "OpenPilot 1.0",
+          "title": "comma.ai 发布 OpenPilot 1.0 正式版",
           "original_title": "OpenPilot 1.0",
           "url": "https://blog.comma.ai/openpilot1.0/",
           "extra_url": "https://news.ycombinator.com/item?id=50909348",
           "extra_label": "HN 讨论（303 评）",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "metric": "▲ 828",
-          "takeaway": "Hacker News 热门讨论（828 赞 / 303 条评论）。",
+          "metric": "▲ 830",
+          "takeaway": "开源辅助驾驶项目 OpenPilot 发布 1.0 版本，在 Hacker News 上获得 830 赞、303 条评论。该公告未披露具体参数与硬件兼容细节，因此值得关注的是社区对端侧感知、控制栈稳定性以及安全边界的实测反馈；这些反馈对评估开源 ADAS 在真实车况下的工程成熟度更有参考价值。",
           "tags": [
-            "HN 热议"
+            "开源",
+            "自动驾驶"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Ask HN: How do I stop getting dumber",
+          "title": "HN 热议：如何避免变笨，社区讨论认知退化与工具依赖",
           "original_title": "Ask HN: How do I stop getting dumber",
           "url": "https://news.ycombinator.com/item?id=50906074",
           "extra_url": "",
           "extra_label": "",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "metric": "▲ 608",
-          "takeaway": "Hacker News 热门讨论（608 赞 / 437 条评论）。",
+          "metric": "▲ 609",
+          "takeaway": "Hacker News 上一则开放式提问帖引发 438 条评论，讨论长期依赖搜索、社交媒体与 AI 工具后，注意力与深度思考能力下降的问题。帖中无具体产品与数据，多为个人经验分享，可作为讨论工具使用边界的参考，但不宜当作实证结论。",
           "tags": [
-            "HN 热议"
+            "社区热议",
+            "工具链"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Go Contributions in the LLM Era",
+          "title": "Go 官方博客谈 LLM 时代的代码贡献",
           "original_title": "Go Contributions in the LLM Era",
           "url": "https://go.dev/blog/llm-era",
           "extra_url": "https://news.ycombinator.com/item?id=50905666",
-          "extra_label": "HN 讨论（148 评）",
+          "extra_label": "HN 讨论（149 评）",
           "source": "Hacker News",
           "date": "2026-12-15",
           "metric": "▲ 419",
-          "takeaway": "Hacker News 热门讨论（419 赞 / 148 条评论）。",
+          "takeaway": "Go 官方博客发文讨论 LLM 时代的代码贡献，重点涉及 AI 辅助生成代码的评审与社区规范；对开源维护者制定相关流程有参考价值。",
           "tags": [
-            "HN 热议"
+            "LLM",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "DeepSeek-v4.1-Flash-1214",
+          "title": "DeepSeek-v4.1-Flash-1214 更新引发 HN 热议",
           "original_title": "DeepSeek-v4.1-Flash-1214",
           "url": "https://api-docs.deepseek.com/zh-cn/updates/",
           "extra_url": "https://news.ycombinator.com/item?id=50889013",
@@ -968,14 +988,15 @@
           "source": "Hacker News",
           "date": "2026-12-14",
           "metric": "▲ 2337",
-          "takeaway": "Hacker News 热门讨论（2337 赞 / 997 条评论）。",
+          "takeaway": "DeepSeek 在 API 文档更新页发布了 v4.1-Flash-1214，但 Hacker News 上的相关讨论获得 2337 赞、997 条评论。现有信息未给出参数规模、上下文长度或基准成绩，因此落地前需要查阅官方文档，确认能力边界、接口兼容性和计价方式。",
           "tags": [
-            "HN 热议"
+            "DeepSeek",
+            "模型发布"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "HashiCorp HCP Terraform is still down after the weekend",
+          "title": "HashiCorp HCP Terraform 周末故障后仍未恢复",
           "original_title": "HashiCorp HCP Terraform is still down after the weekend",
           "url": "https://status.hashicorp.com",
           "extra_url": "https://news.ycombinator.com/item?id=50889233",
@@ -983,14 +1004,15 @@
           "source": "Hacker News",
           "date": "2026-12-14",
           "metric": "▲ 716",
-          "takeaway": "Hacker News 热门讨论（716 赞 / 440 条评论）。",
+          "takeaway": "托管版 Terraform（HCP Terraform）在周末发生故障，截至讨论时仍未恢复，官方状态页仍在更新。HN 上的高热度讨论说明托管 IaC 控制面容易形成单点依赖，团队值得提前梳理状态后端、审批与发布链路的降级方案。",
           "tags": [
-            "HN 热议"
+            "基础设施",
+            "运维"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+          "title": "TableTop-Beamer：桌面桌游的氛围投影映射",
           "original_title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
           "url": "https://github.com/McFredward/TableTop-Beamer",
           "extra_url": "https://news.ycombinator.com/item?id=50867196",
@@ -998,14 +1020,15 @@
           "source": "Hacker News",
           "date": "2026-12-12",
           "metric": "▲ 416",
-          "takeaway": "Hacker News 热门讨论（416 赞 / 86 条评论）。",
+          "takeaway": "该项目在 Hacker News 获得 416 赞、86 条评论，主打用投影把动态光效投射并贴合到桌游棋盘表面，属于投影标定与图形对齐类 DIY 工具。具体实现、标定方式与硬件依赖从标题和链接中无法确认，不宜推断其技术细节。",
           "tags": [
-            "HN 热议"
+            "工具链",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+          "title": "HN 热议：Dario Amodei 与 TRACE Act 是否针对开源 LLM",
           "original_title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
           "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
           "extra_url": "https://news.ycombinator.com/item?id=50852005",
@@ -1013,14 +1036,15 @@
           "source": "Hacker News",
           "date": "2026-12-11",
           "metric": "▲ 2104",
-          "takeaway": "Hacker News 热门讨论（2104 赞 / 1023 条评论）。",
+          "takeaway": "Hacker News 上一篇文章称，Anthropic CEO Dario Amodei 意图借 TRACE Act 限制开源大模型，相关讨论获得 2100 余赞。它反映开源 LLM 社区对监管提案的警惕，但法案条款与各方实际立场仍需查原文核实。",
           "tags": [
-            "HN 热议"
+            "开源",
+            "安全"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+          "title": "HN 讨论：Claude 推理中被指使用自造语言，语言学家尝试解码",
           "original_title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
           "url": "https://twitter.com/echinaceous/status/2130878499208724658",
           "extra_url": "https://news.ycombinator.com/item?id=50847550",
@@ -1028,14 +1052,15 @@
           "source": "Hacker News",
           "date": "2026-12-11",
           "metric": "▲ 545",
-          "takeaway": "Hacker News 热门讨论（545 赞 / 298 条评论）。",
+          "takeaway": "Hacker News 上热议的一则观察称，Claude 的推理内容中出现类似自造语言的表达，一位语言学家尝试对其解码。讨论主要集中在思维链可解释性以及监控与审计的可靠性边界上；目前只有推文和讨论串，缺少可复现的实验细节。",
           "tags": [
-            "HN 热议"
+            "LLM",
+            "安全"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "Qwen-SVG",
+          "title": "Qwen 团队开源 Qwen-SVG，矢量图生成方向引发 HN 讨论",
           "original_title": "Qwen-SVG",
           "url": "https://github.com/QwenLM/Qwen-SVG",
           "extra_url": "https://news.ycombinator.com/item?id=50837516",
@@ -1043,14 +1068,15 @@
           "source": "Hacker News",
           "date": "2026-12-10",
           "metric": "▲ 767",
-          "takeaway": "Hacker News 热门讨论（767 赞 / 109 条评论）。",
+          "takeaway": "QwenLM 在 GitHub 发布 Qwen-SVG 项目，从命名看面向 SVG 矢量图生成，但仓库细节与模型规模未在补充信息中给出。它登上 HN 热门（767 赞、109 条评论），说明结构化图形生成正受到 LLM 应用侧关注，工程上可留意其后续的模型规格与生成质量评测。",
           "tags": [
-            "HN 热议"
+            "Qwen",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
-          "title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
+          "title": "DeepSeek 据报评估 2500 亿美元估值 IPO，或于 2 月初递交文件",
           "original_title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
           "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
           "extra_url": "https://news.ycombinator.com/item?id=50842707",
@@ -1058,11 +1084,12 @@
           "source": "Hacker News",
           "date": "2026-12-10",
           "metric": "▲ 350",
-          "takeaway": "Hacker News 热门讨论（350 赞 / 10 条评论）。",
+          "takeaway": "路透社援引消息人士称，DeepSeek 正评估约 2500 亿美元估值的 IPO，可能在 2 月初递交文件，公司未公开确认。这是资本层面的消息，未涉及模型或技术细节；对工程团队的参考价值在于，其后续开源权重发布节奏与 API 定价策略是否会因此调整。",
           "tags": [
-            "HN 热议"
+            "DeepSeek",
+            "开源"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         }
       ]
     }
