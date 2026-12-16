@@ -47,15 +47,12 @@ menu:
     - name: 热议
       url: /community/
       weight: 6
-    - name: 笔记
-      url: /posts/
-      weight: 7
     - name: 关于
       url: /about/
-      weight: 8
+      weight: 7
 
 params:
-  description: "zhliu 的 AI 工程雷达与笔记：每日早中晚追踪国内外大模型、论文、开源项目与技术热议，并记录个人工程实践。"
+  description: "zhliu 的 AI 工程雷达：每日早中晚自动追踪国内外大模型、论文、开源项目与技术热议，经 LLM 提炼工程要点。"
   author: "zhliu"
   images:
     - "site-icon.png"
@@ -75,4 +72,4 @@ params:
 
   homeInfoParams:
     Title: "AI 工程雷达"
-    Content: "你好，我是 zhliu。这里每日早中晚自动追踪国内外大模型、精选论文、开源项目与技术热议，由 LLM 提炼工程要点；也随缘记下我自己的实践笔记。"
+    Content: "你好，我是 zhliu。这里每日早中晚自动追踪国内大模型、海外前沿、精选论文、开源项目与社区热议，由 LLM 提炼克制的中文工程要点。"

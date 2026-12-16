@@ -8,7 +8,6 @@
   (dict "key" "opensource" "label" "开源雷达" "url" "/opensource/")
   (dict "key" "community" "label" "社区热议" "url" "/community/")
 -}}
-{{- $posts := where site.RegularPages "Section" "posts" -}}
 
 <section class="notes-hero" aria-labelledby="notes-heading">
   <div>
@@ -27,7 +26,6 @@
       {{- if and $sec $sec.items }}{{ $cnt = len $sec.items }}{{ end -}}
       <a href="#sec-{{ .key }}">{{ .label }} <span>{{ $cnt }}</span></a>
     {{- end }}
-    <a href="#sec-notes">我的笔记 <span>{{ len $posts }}</span></a>
   </div>
   {{- if and $radar $radar.updated_at }}
     <span class="radar-updated">更新于 {{ $radar.updated_at }} · 每日 08:00 / 13:00 / 20:00 自动同步</span>
@@ -57,31 +55,6 @@
       {{- end }}
     </section>
   {{- end }}
-
-  <section class="radar-module radar-notes-module" id="sec-notes" aria-labelledby="heading-notes">
-    <div class="radar-module-head">
-      <div>
-        <h2 id="heading-notes">我的笔记</h2>
-        <p class="radar-note">个人真实工程实践、踩坑与阶段复盘，随缘更新。</p>
-      </div>
-      <nav class="radar-notes-links" aria-label="笔记与订阅">
-        <a class="radar-more" href="{{ "/posts/" | relLangURL }}">全部笔记{{ partial "icon.html" "arrow-up-right" }}</a>
-        <a class="radar-more" href="{{ "index.xml" | relLangURL }}">{{ partial "icon.html" "rss" }}RSS</a>
-      </nav>
-    </div>
-    {{- range first 5 $posts }}
-      <a class="note-link" href="{{ .RelPermalink }}">
-        <span class="note-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-          {{- range .GetTerms "topics" }}<span>{{ .LinkTitle }}</span>{{ end }}
-        </span>
-        <span class="note-title">{{ .Title }}{{ if .Draft }}（草稿）{{ end }}<small>{{ .Summary | plainify | htmlUnescape }}</small></span>
-        {{ partial "icon.html" "arrow-up-right" }}
-      </a>
-    {{- else }}
-      <p class="notes-empty">暂无公开笔记。</p>
-    {{- end }}
-  </section>
 </div>
 
 {{- $wave := resources.Get "js/notes-wave.js" | minify | fingerprint }}

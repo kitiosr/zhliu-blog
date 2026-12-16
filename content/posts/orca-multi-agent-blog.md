@@ -2,7 +2,7 @@
 title: "一次真实的 Orca 协作：三位 AI Agent 怎么改我的博客"
 summary: "从一个无法用键盘横向滚动的代码块说起，记录 Codex、Antigravity 和 DeepSeek Harness 如何在同一个 Hugo 项目里拆任务、交付和做验收。"
 date: 2026-12-09
-draft: false
+draft: true
 topics: multi-agent
 categories:
   - 工程实战
