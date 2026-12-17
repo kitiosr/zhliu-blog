@@ -51,18 +51,34 @@ CHINA_HF_ORGS = [
     ("stepfun-ai", "阶跃星辰"),
 ]
 
-CHINA_KEYWORDS = (
+CHINA_MEDIA_FEEDS = [
+    ("量子位", "https://www.qbitai.com/feed", 5),
+    ("InfoQ 中文", "https://www.infoq.cn/feed", 4),
+    ("开源中国", "https://www.oschina.net/news/rss", 4),
+    ("雷峰网", "https://www.leiphone.com/feed", 4),
+]
+
+CHINA_BRAND_KEYWORDS = (
     "deepseek", "qwen", "千问", "通义", "智谱", "glm", "kimi", "月之暗面",
-    "minimax", "豆包", "字节", "seed", "混元", "腾讯", "阶跃", "step",
-    "文心", "百度", "阿里", "华为", "盘古", "讯飞", "星火", "商汤", "国产",
-    "大模型", "开源模型", "多模态", "agent", "智能体", "推理模型",
+    "minimax", "豆包", "seedance", "seedream", "bytedance", "字节", "混元",
+    "腾讯", "阶跃", "文心", "百度", "阿里", "商汤", "sensenova", "华为",
+    "盘古", "昇腾", "国产", "可灵", "kling", "即梦", "魔搭", "面壁",
+    "讯飞", "星火", "百川", "生数", "vidu", "海螺", "万相", "wan",
+)
+
+CHINA_AI_CONTEXT_KEYWORDS = (
+    "ai", "llm", "大模型", "模型", "多模态", "agent", "智能体", "推理",
+    "开源", "算力", "芯片", "生图", "视频", "语音", "attention", "moe", "mcp",
 )
 
 GLOBAL_RSS_FEEDS = [
-    ("OpenAI", "https://openai.com/news/rss.xml"),
-    ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
-    ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
-    ("Simon Willison", "https://simonwillison.net/atom/entries/"),
+    ("OpenAI", "https://openai.com/news/rss.xml", 3),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml", 3),
+    ("Hugging Face", "https://huggingface.co/blog/feed.xml", 3),
+    ("Simon Willison", "https://simonwillison.net/atom/entries/", 3),
+    ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/", 3),
+    ("Latent Space", "https://www.latent.space/feed", 2),
+    ("MIT Tech Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed", 2),
 ]
 
 HF_DAILY_PAPERS_URL = "https://huggingface.co/api/daily_papers?limit=25"
@@ -163,24 +179,51 @@ def clean_text(raw: str, max_len: int = 240) -> str:
     return text
 
 
-def parse_date(raw: str) -> str:
+TZ_CN = dt.timezone(dt.timedelta(hours=8))
+
+
+def parse_timestamp(raw: str) -> tuple[str, str]:
+    """Parse an RSS/Atom/ISO timestamp into Beijing Time (date YYYY-MM-DD, published_at YYYY-MM-DD HH:MM).
+    Clamps mislabeled future timestamps to current Beijing Time.
+    """
     if not raw:
-        return ""
+        return "", ""
     raw = raw.strip()
+    now_cn = dt.datetime.now(TZ_CN)
+    parsed_dt: dt.datetime | None = None
+
     iso_candidate = raw.replace("Z", "+00:00")
     try:
-        return dt.datetime.fromisoformat(iso_candidate).astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
+        parsed_dt = dt.datetime.fromisoformat(iso_candidate)
     except ValueError:
         pass
-    try:
-        parsed = email.utils.parsedate_to_datetime(raw)
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=dt.timezone.utc)
-        return parsed.astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
-    except (TypeError, ValueError):
-        pass
+
+    if parsed_dt is None:
+        try:
+            parsed_dt = email.utils.parsedate_to_datetime(raw)
+        except (TypeError, ValueError):
+            pass
+
+    if parsed_dt is not None:
+        if parsed_dt.tzinfo is None:
+            parsed_dt = parsed_dt.replace(tzinfo=TZ_CN)
+        else:
+            parsed_dt = parsed_dt.astimezone(TZ_CN)
+        # Some Chinese RSS feeds mislabel Beijing Time (+08:00) as GMT (+00:00)
+        if parsed_dt > now_cn + dt.timedelta(minutes=5):
+            shifted = parsed_dt - dt.timedelta(hours=8)
+            parsed_dt = shifted if shifted <= now_cn else now_cn
+        return parsed_dt.strftime("%Y-%m-%d"), parsed_dt.strftime("%Y-%m-%d %H:%M")
+
     match = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
-    return match.group(1) if match else ""
+    if match:
+        d = match.group(1)
+        return d, f"{d} 00:00"
+    return "", ""
+
+
+def parse_date(raw: str) -> str:
+    return parse_timestamp(raw)[0]
 
 
 def is_recent(date_str: str, max_days: int = MAX_AGE_DAYS) -> bool:
@@ -190,7 +233,7 @@ def is_recent(date_str: str, max_days: int = MAX_AGE_DAYS) -> bool:
         d = dt.date.fromisoformat(date_str)
     except ValueError:
         return False
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(TZ_CN).date()
     return (today - d).days <= max_days
 
 
@@ -248,11 +291,11 @@ def parse_rss_or_atom(source_name: str, feed_url: str, max_items: int = 5, max_d
         title = clean_text(child_text(node, "title"), max_len=200)
         if root_tag == "feed":
             url = extract_atom_link(node)
-            date_str = parse_date(child_text(node, "published", "updated"))
+            date_str, pub_at = parse_timestamp(child_text(node, "published", "updated"))
             summary = child_text(node, "summary", "content")
         else:
             url = child_text(node, "link")
-            date_str = parse_date(child_text(node, "pubDate", "date"))
+            date_str, pub_at = parse_timestamp(child_text(node, "pubDate", "date"))
             summary = child_text(node, "description", "encoded", "summary")
 
         if not title or not url or not is_recent(date_str, max_days=max_days):
@@ -268,6 +311,7 @@ def parse_rss_or_atom(source_name: str, feed_url: str, max_items: int = 5, max_d
                 "extra_label": "",
                 "source": source_name,
                 "date": date_str,
+                "published_at": pub_at,
                 "metric": "",
                 "raw_summary": cleaned,
                 "takeaway": clean_text(cleaned, max_len=200),
@@ -287,21 +331,27 @@ def fetch_china() -> list[dict]:
     items: list[dict] = []
 
     # 1a. Qwen 官方博客
-    for it in parse_rss_or_atom("通义千问 Qwen 博客", "https://qwenlm.github.io/blog/index.xml", max_items=4, max_days=90):
+    for it in parse_rss_or_atom("通义千问 Qwen 博客", "https://qwenlm.github.io/blog/index.xml", max_items=3, max_days=90):
         it["tags"] = ["Qwen", "官方博客"]
         items.append(it)
 
-    # 1b. 量子位 RSS（聚焦国内大模型与核心 AI 动态）
-    qbit_items = parse_rss_or_atom("量子位", "https://www.qbitai.com/feed", max_items=18, max_days=14)
-    kept_qbit = 0
-    for it in qbit_items:
-        haystack = (it["title"] + " " + it.get("raw_summary", "")).lower()
-        if any(kw in haystack for kw in CHINA_KEYWORDS):
-            it["tags"] = ["国内动态"]
-            items.append(it)
-            kept_qbit += 1
-            if kept_qbit >= 6:
-                break
+    # 1b. 国内高活跃科技/工程媒体 RSS（严格限定「国内品牌/国产」+「AI/大模型语境」，不混海外或非 AI 杂闻）
+    for src_name, feed_url, cap in CHINA_MEDIA_FEEDS:
+        raw_items = parse_rss_or_atom(src_name, feed_url, max_items=24, max_days=14)
+        kept = 0
+        for it in raw_items:
+            title_l = it["title"].lower()
+            haystack = title_l + " " + it.get("raw_summary", "").lower()
+            has_brand = any(kw in title_l for kw in CHINA_BRAND_KEYWORDS) or (
+                src_name == "量子位" and any(kw in haystack for kw in CHINA_BRAND_KEYWORDS)
+            )
+            has_ai = any(kw in haystack for kw in CHINA_AI_CONTEXT_KEYWORDS)
+            if has_brand and has_ai:
+                it["tags"] = ["国内动态"]
+                items.append(it)
+                kept += 1
+                if kept >= cap:
+                    break
 
     # 1c. Hugging Face 国内 8 家头部模型实验室最新开源权重
     for org, label in CHINA_HF_ORGS:
@@ -317,7 +367,7 @@ def fetch_china() -> list[dict]:
 
         for m in models:
             model_id = (m.get("id") or "").strip()
-            date_str = parse_date(m.get("lastModified") or m.get("createdAt") or "")
+            date_str, pub_at = parse_timestamp(m.get("lastModified") or m.get("createdAt") or "")
             if not model_id or not is_recent(date_str, max_days=75):
                 continue
             pipeline = (m.get("pipeline_tag") or "").strip()
@@ -343,6 +393,7 @@ def fetch_china() -> list[dict]:
                     "extra_label": "",
                     "source": label,
                     "date": date_str,
+                    "published_at": pub_at,
                     "metric": metric,
                     "raw_summary": raw_summary,
                     "takeaway": raw_summary,
@@ -360,8 +411,8 @@ def fetch_china() -> list[dict]:
 # ---------------------------------------------------------------------------
 def fetch_global() -> list[dict]:
     items: list[dict] = []
-    for name, url in GLOBAL_RSS_FEEDS:
-        for it in parse_rss_or_atom(name, url, max_items=4, max_days=MAX_AGE_DAYS):
+    for name, url, cap in GLOBAL_RSS_FEEDS:
+        for it in parse_rss_or_atom(name, url, max_items=cap, max_days=MAX_AGE_DAYS):
             it["tags"] = ["海外前沿"]
             items.append(it)
     return items
@@ -384,7 +435,7 @@ def fetch_papers() -> list[dict]:
         title = clean_text(entry.get("title") or paper.get("title") or "", max_len=200)
         if not paper_id or not title:
             continue
-        date_str = parse_date(
+        date_str, pub_at = parse_timestamp(
             entry.get("publishedAt")
             or paper.get("submittedOnDailyAt")
             or paper.get("publishedAt")
@@ -403,6 +454,7 @@ def fetch_papers() -> list[dict]:
                 "extra_label": "代码 / 项目页" if code_url else "",
                 "source": "HF Daily Papers",
                 "date": date_str,
+                "published_at": pub_at,
                 "metric": f"▲ {upvotes}" if upvotes > 0 else "",
                 "sort_score": upvotes,
                 "raw_summary": clean_text(raw_summary, max_len=900),
@@ -440,7 +492,7 @@ def fetch_opensource() -> list[dict]:
 
         tag = (rel.get("tag_name") or "").strip()
         html_url = (rel.get("html_url") or "").strip()
-        date_str = parse_date(rel.get("published_at") or rel.get("created_at") or "")
+        date_str, pub_at = parse_timestamp(rel.get("published_at") or rel.get("created_at") or "")
         if not tag or not html_url or not is_recent(date_str, max_days=30):
             continue
         body = clean_text(rel.get("body") or "", max_len=900)
@@ -454,6 +506,7 @@ def fetch_opensource() -> list[dict]:
                 "extra_label": "仓库主页",
                 "source": "GitHub Release",
                 "date": date_str,
+                "published_at": pub_at,
                 "metric": tag,
                 "raw_summary": f"开源项目 {repo} 发布版本 {tag}。更新说明：{body}",
                 "takeaway": clean_text(body, max_len=200) or f"{short_repo} 发布新版本 {tag}。",
@@ -474,7 +527,7 @@ def fetch_opensource() -> list[dict]:
             desc = clean_text(r.get("description") or "", max_len=500)
             stars = int(r.get("stargazers_count") or 0)
             lang = (r.get("language") or "").strip()
-            date_str = parse_date(r.get("pushed_at") or r.get("created_at") or "")
+            date_str, pub_at = parse_timestamp(r.get("pushed_at") or r.get("created_at") or "")
             if not full_name or not html_url:
                 continue
             items.append(
@@ -486,6 +539,7 @@ def fetch_opensource() -> list[dict]:
                     "extra_label": "",
                     "source": "GitHub 新秀",
                     "date": date_str,
+                    "published_at": pub_at,
                     "metric": f"★ {format_count(stars)}",
                     "sort_score": stars,
                     "raw_summary": f"近 30 天新建的 GitHub 开源项目 {full_name}（{stars} stars，语言：{lang or '未标注'}）：{desc}",
@@ -531,7 +585,7 @@ def fetch_community() -> list[dict]:
             hn_url = f"https://news.ycombinator.com/item?id={oid}"
             points = int(h.get("points") or 0)
             comments = int(h.get("num_comments") or 0)
-            date_str = parse_date(h.get("created_at") or "")
+            date_str, pub_at = parse_timestamp(h.get("created_at") or "")
             by_id[oid] = {
                 "title": title,
                 "original_title": title,
@@ -540,6 +594,7 @@ def fetch_community() -> list[dict]:
                 "extra_label": f"HN 讨论（{comments} 评）" if story_url != hn_url else "",
                 "source": "Hacker News",
                 "date": date_str,
+                "published_at": pub_at,
                 "metric": f"▲ {points}",
                 "sort_score": points,
                 "raw_summary": f"Hacker News 热门讨论（{points} 赞，{comments} 条评论），标题：{title}，链接：{story_url}",
@@ -660,7 +715,11 @@ def merge_section(
         prev = cached_by_url.get(key)
         if prev and prev.get("llm_summarized"):
             reused = dict(prev)
-            # Refresh dynamic fields like metric/extra_url if newly available
+            # Refresh dynamic fields like metric/extra_url/BJT date & published_at if newly available
+            if item.get("date"):
+                reused["date"] = item["date"]
+            if item.get("published_at"):
+                reused["published_at"] = item["published_at"]
             if item.get("metric"):
                 reused["metric"] = item["metric"]
             if item.get("extra_url") and not reused.get("extra_url"):
@@ -679,7 +738,10 @@ def merge_section(
 
     ordered = sorted(
         merged.values(),
-        key=lambda x: (x.get("date", ""), int(x.get("sort_score") or 0)),
+        key=lambda x: (
+            x.get("published_at") or f"{x.get('date', '')} 00:00",
+            int(x.get("sort_score") or 0),
+        ),
         reverse=True,
     )[:max_items]
 

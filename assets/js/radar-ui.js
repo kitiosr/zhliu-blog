@@ -245,17 +245,14 @@
   // -------------------------------------------------------------------------
   const countdownEl = document.getElementById("radar-countdown");
   if (countdownEl) {
-    const syncHours = [8, 13, 20];
+    // Matches off-peak cron: 08:17 / 13:17 / 20:17 BJT
+    const syncSeconds = [8 * 3600 + 17 * 60, 13 * 3600 + 17 * 60, 20 * 3600 + 17 * 60];
     function updateCountdown() {
-      // Shift UTC timestamp to UTC+8
       const nowUtc = Date.now();
       const bjt = new Date(nowUtc + 8 * 3600 * 1000);
-      const h = bjt.getUTCHours();
-      const m = bjt.getUTCMinutes();
-      const s = bjt.getUTCSeconds();
-      const curSec = h * 3600 + m * 60 + s;
-      let nextSec = syncHours.map((hr) => hr * 3600).find((t) => t > curSec);
-      if (nextSec === undefined) nextSec = syncHours[0] * 3600 + 86400;
+      const curSec = bjt.getUTCHours() * 3600 + bjt.getUTCMinutes() * 60 + bjt.getUTCSeconds();
+      let nextSec = syncSeconds.find((t) => t > curSec);
+      if (nextSec === undefined) nextSec = syncSeconds[0] + 86400;
       const diff = nextSec - curSec;
       const dh = String(Math.floor(diff / 3600)).padStart(2, "0");
       const dm = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");

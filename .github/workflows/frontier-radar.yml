@@ -2,8 +2,8 @@ name: Update AI Engineering Radar
 
 on:
   schedule:
-    # 每天北京时间 08:00、13:00、20:00（UTC 00:00、05:00、12:00）
-    - cron: "0 0,5,12 * * *"
+    # 每天北京时间 08:17、13:17、20:17（避开整点 :00 的 GitHub Actions 调度拥堵高峰）
+    - cron: "17 0,5,12 * * *"
   workflow_dispatch:
 
 permissions:
