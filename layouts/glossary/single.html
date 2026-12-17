@@ -1,0 +1,100 @@
+{{ define "main" }}
+{{- $g := site.Data.glossary -}}
+{{- $cats := cond (and $g $g.categories) $g.categories (slice) -}}
+{{- $terms := cond (and $g $g.terms) $g.terms (slice) -}}
+{{- $catMap := dict -}}
+{{- range $cats }}{{ $catMap = merge $catMap (dict .key .label) }}{{ end -}}
+{{- $secMap := dict "frontier" "china" "agent" "global" "context" "papers" "infra" "opensource" -}}
+{{- $hotCount := 0 -}}
+{{- range $terms }}{{ if .hot }}{{ $hotCount = add $hotCount 1 }}{{ end }}{{ end -}}
+
+<section class="notes-hero radar-hero" aria-labelledby="notes-heading">
+  <div>
+    <p class="eyebrow">{{ .Params.eyebrow | default "AI Glossary" }}</p>
+    <h1 id="notes-heading">{{ .Title }}</h1>
+    <p>{{ .Params.summary }}</p>
+  </div>
+  <canvas class="notes-wave" aria-hidden="true" data-topic="{{ .Params.plotStyle | default "ai-infra" }}"></canvas>
+</section>
+
+<div class="radar-toolbar glossary-toolbar" data-glossary-toolbar>
+  <div class="radar-filters" role="group" aria-label="按分类筛选术语">
+    <button type="button" class="filter-chip is-active" data-glossary-cat="all" aria-pressed="true">全部 <span>{{ len $terms }}</span></button>
+    <button type="button" class="filter-chip" data-glossary-cat="hot" aria-pressed="false">热门 <span>{{ $hotCount }}</span></button>
+    {{- range $cats }}
+      {{- $k := .key -}}
+      {{- $cnt := 0 -}}
+      {{- range $terms }}{{ if eq .category $k }}{{ $cnt = add $cnt 1 }}{{ end }}{{ end -}}
+      <button type="button" class="filter-chip" data-glossary-cat="{{ $k }}" data-section="{{ index $secMap $k | default "global" }}" aria-pressed="false">
+        <i class="sec-dot" aria-hidden="true"></i>{{ .label }} <span>{{ $cnt }}</span>
+      </button>
+    {{- end }}
+  </div>
+  <div class="radar-inline-search">
+    {{ partial "icon.html" "search" }}
+    <input type="search" id="glossary-search-input" placeholder="搜索术语或别名（JEPA、世界模型、MCP…）" aria-label="搜索 AI 术语" autocomplete="off">
+  </div>
+</div>
+
+<div class="glossary-meta-strip">
+  <span class="radar-updated">已收录 {{ len $terms }} 个高频术语 · 更新于 {{ $g.updated_at | default "" }} · 点击卡片右上角可复制直达链接发给同事</span>
+</div>
+
+<div class="glossary-grid" id="glossary-grid">
+  {{- range $terms }}
+    {{- $sec := index $secMap .category | default "global" -}}
+    {{- $catLabel := index $catMap .category | default .category -}}
+    {{- $blob := lower (printf "%s %s %s %s %s %s %s" .name .zh .en (delimit (.aliases | default (slice)) " ") .one_liner .mechanism (.examples | default "")) -}}
+    <article class="glossary-card spotlight-card" id="{{ .id }}" data-cat="{{ .category }}" data-hot="{{ if .hot }}true{{ else }}false{{ end }}" data-section="{{ $sec }}" data-glossary-search="{{ $blob }}">
+      <header class="glossary-card-head">
+        <div class="glossary-badges">
+          <span class="glossary-cat"><i class="sec-dot" aria-hidden="true"></i>{{ $catLabel }}</span>
+          {{- if .hot }}<span class="glossary-hot">热门</span>{{ end }}
+          {{- if .auto_added }}<span class="glossary-auto">雷达新词</span>{{ end }}
+        </div>
+        <button type="button" class="glossary-share" data-copy-anchor="{{ .id }}" title="复制该词条链接" aria-label="复制 {{ .name }} 词条链接">
+          {{ partial "icon.html" "copy" }}<span>#{{ .id }}</span>
+        </button>
+      </header>
+
+      <h2 class="glossary-title">
+        <span>{{ .name }}</span>
+        {{- if and .zh (ne .zh .name) }}<span class="glossary-zh">{{ .zh }}</span>{{ end }}
+      </h2>
+      {{- with .en }}<p class="glossary-en">{{ . }}</p>{{ end }}
+
+      <p class="glossary-oneliner"><strong>一句话</strong>{{ .one_liner }}</p>
+
+      <dl class="glossary-dl">
+        <div>
+          <dt>核心原理</dt>
+          <dd>{{ .mechanism | markdownify }}</dd>
+        </div>
+        {{- with .versus }}
+        <div>
+          <dt>别混淆</dt>
+          <dd>{{ . | markdownify }}</dd>
+        </div>
+        {{- end }}
+        {{- with .examples }}
+        <div>
+          <dt>典型代表</dt>
+          <dd>{{ . }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+
+      {{- with .aliases }}
+      <div class="glossary-aliases" aria-label="相关词">
+        {{- range . }}<span>{{ . }}</span>{{ end }}
+      </div>
+      {{- end }}
+    </article>
+  {{- end }}
+</div>
+
+<p class="radar-empty-filter" id="glossary-empty" hidden>没有找到匹配的术语，试试换个关键词（如 JEPA、世界模型、Agent、MoE）。</p>
+
+{{- $plot := resources.Get "js/topic-plot.js" | minify | fingerprint }}
+<script defer src="{{ $plot.RelPermalink }}" integrity="{{ $plot.Data.Integrity }}"></script>
+{{ end }}

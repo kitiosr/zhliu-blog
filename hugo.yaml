@@ -47,9 +47,12 @@ menu:
     - name: 热议
       url: /community/
       weight: 6
+    - name: 术语
+      url: /glossary/
+      weight: 7
     - name: 关于
       url: /about/
-      weight: 7
+      weight: 8
 
 params:
   description: "zhliu 的 AI 工程雷达：每日早中晚自动追踪国内外大模型、论文、开源项目与技术热议，经 LLM 提炼工程要点。"

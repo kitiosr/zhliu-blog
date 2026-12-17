@@ -24,6 +24,8 @@
       </a>
     {{- end }}
     <h2>站点</h2>
+    {{- $gTerms := cond (and site.Data.glossary site.Data.glossary.terms) (len site.Data.glossary.terms) 0 -}}
+    <a href="{{ "/glossary/" | relLangURL }}" {{ if eq $.RelPermalink ("/glossary/" | relLangURL) }}aria-current="page"{{ end }}>AI 术语科普 <span>{{ $gTerms }} 词</span></a>
     <a href="{{ "/search/" | relLangURL }}" {{ if eq $.RelPermalink ("/search/" | relLangURL) }}aria-current="page"{{ end }}>搜索全部情报{{ partial "icon.html" "chevron-right" }}</a>
     <a href="{{ "/about/" | relLangURL }}" {{ if eq $.RelPermalink ("/about/" | relLangURL) }}aria-current="page"{{ end }}>关于本站{{ partial "icon.html" "chevron-right" }}</a>
   </div>

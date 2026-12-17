@@ -29,4 +29,16 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- with site.Data.glossary -}}
+  {{- range .terms -}}
+    {{- $entries = $entries | append (dict
+      "title" (cond (and .zh (ne .zh .name)) (printf "%s（%s）" .name .zh) .name)
+      "summary" (.one_liner | default "")
+      "content" (printf "%s %s %s %s %s %s %s" .name .zh .en (delimit (.aliases | default (slice)) " ") .one_liner .mechanism (.versus | default ""))
+      "permalink" (printf "/glossary/#%s" .id | relLangURL)
+      "date" (.added_at | default "")
+      "topic" "术语科普"
+    ) -}}
+  {{- end -}}
+{{- end -}}
 {{- $entries | jsonify -}}

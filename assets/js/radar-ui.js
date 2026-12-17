@@ -9,6 +9,7 @@
     "论文速递": "papers",
     "开源雷达": "opensource",
     "社区热议": "community",
+    "术语科普": "papers",
   };
 
   function readList(key) {
@@ -346,6 +347,64 @@
       }
     }
   });
+
+  // -------------------------------------------------------------------------
+  // 6. Glossary Page: Category Filter, Instant Search & Copy Term Link
+  // -------------------------------------------------------------------------
+  const glossaryGrid = document.getElementById("glossary-grid");
+  if (glossaryGrid) {
+    const gCards = Array.from(glossaryGrid.querySelectorAll(".glossary-card"));
+    const gCatBtns = Array.from(document.querySelectorAll("[data-glossary-cat]"));
+    const gInput = document.getElementById("glossary-search-input");
+    const gEmpty = document.getElementById("glossary-empty");
+    let gCat = "all";
+
+    function applyGlossaryFilter() {
+      const q = (gInput?.value || "").trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      let visible = 0;
+      for (const card of gCards) {
+        let show = true;
+        if (gCat === "hot" && card.dataset.hot !== "true") show = false;
+        else if (gCat !== "all" && gCat !== "hot" && card.dataset.cat !== gCat) show = false;
+        if (show && tokens.length) {
+          const hay = card.dataset.glossarySearch || "";
+          if (!tokens.every((t) => hay.includes(t))) show = false;
+        }
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      if (gEmpty) gEmpty.hidden = visible > 0;
+    }
+
+    for (const btn of gCatBtns) {
+      btn.addEventListener("click", () => {
+        gCat = btn.dataset.glossaryCat || "all";
+        for (const b of gCatBtns) {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        }
+        applyGlossaryFilter();
+      });
+    }
+
+    gInput?.addEventListener("input", applyGlossaryFilter);
+
+    glossaryGrid.addEventListener("click", async (event) => {
+      const shareBtn = event.target.closest(".glossary-share[data-copy-anchor]");
+      if (!shareBtn) return;
+      const id = shareBtn.dataset.copyAnchor;
+      const shareUrl = `${window.location.origin}${window.location.pathname}#${id}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(`已复制词条链接 #${id}，可直接发给同事`);
+      } catch {
+        window.location.hash = id;
+        showToast(`已定位到词条 #${id}`);
+      }
+    });
+  }
 
   // -------------------------------------------------------------------------
   // Global Cmd+K / Ctrl+K / '/' Command Palette

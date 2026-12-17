@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT / "data" / "radar.json"
+GLOSSARY_PATH = ROOT / "data" / "glossary.json"
 LEGACY_FEED_PATH = ROOT / "data" / "frontier_feed.json"
 USER_AGENT = "zhliu-blog-ai-radar/2.0 (+https://zhliu.com/)"
 
@@ -811,6 +812,160 @@ def generate_briefing(
     return fallback
 
 
+GLOSSARY_DISCOVER_PROMPT = """你是「zhliu's AI 工程雷达」的术语词典编辑。请根据今日雷达动态，判断是否出现了一个**高频、通用、值得长期科普的 AI / Agent 技术术语或架构概念**（例如 Speculative Decoding、LoRA、RLAIF、Full-Duplex、Latent Reasoning、Prompt Caching、VLA 等）。
+
+严格规则：
+1. 绝不收录单一公司名、单一模型版本号或一次性新闻事件（例如“OpenAI”“GPT-6”“某产品发布”都不算术语）。
+2. 绝不与“已有词库列表”重复（包括中英文别名）。
+3. 如果今日动态里没有明显值得新增的通用技术术语，直接返回 {"skip": true}。
+
+若确实值得收录，严格输出单个 JSON 对象（不要 Markdown 代码块）：
+{
+  "id": "小写英文短横线 slug，如 speculative-decoding",
+  "name": "最常用简称或中文名（简短）",
+  "zh": "中文全称",
+  "en": "English Full Name",
+  "category": "frontier | agent | context | infra 四选一",
+  "aliases": ["2-4 个相关词或别名"],
+  "one_liner": "一句话说人话（30-55 字）",
+  "mechanism": "核心原理（70-130 字，平实准确）",
+  "versus": "对比与常见误区（50-100 字）",
+  "examples": "典型代表项目、模型或场景"
+}"""
+
+
+def maybe_expand_glossary(
+    sections_out: dict[str, dict],
+    api_key: str,
+    base_url: str,
+    model: str,
+) -> bool:
+    if not api_key or not GLOSSARY_PATH.exists():
+        return False
+    try:
+        doc = json.loads(GLOSSARY_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"[warn] Failed to read {GLOSSARY_PATH}: {exc}", file=sys.stderr)
+        return False
+
+    terms = doc.get("terms") or []
+    tz_cn = dt.timezone(dt.timedelta(hours=8))
+    today = dt.datetime.now(tz_cn).strftime("%Y-%m-%d")
+
+    # Guardrail: at most 1 auto-added term per day, cap total auto-added growth cleanly
+    if any(t.get("auto_added") and t.get("added_at") == today for t in terms):
+        return False
+    if len(terms) >= 80:
+        return False
+
+    existing_keys: set[str] = set()
+    existing_labels: list[str] = []
+    for t in terms:
+        existing_labels.append(f"{t.get('name', '')} ({t.get('zh', '')} / {t.get('en', '')})")
+        for field in (t.get("id"), t.get("name"), t.get("zh"), t.get("en")):
+            if field:
+                existing_keys.add(str(field).strip().lower())
+        for al in t.get("aliases") or []:
+            if al:
+                existing_keys.add(str(al).strip().lower())
+
+    headlines: list[str] = []
+    for sec_key in ("papers", "china", "global", "opensource", "community"):
+        for it in (sections_out.get(sec_key) or {}).get("items", [])[:4]:
+            headlines.append(f"- [{sec_key}] {it.get('title', '')} | {it.get('takeaway', '')}")
+
+    if not headlines:
+        return False
+
+    endpoint = base_url.rstrip("/") + "/chat/completions"
+    user_msg = (
+        "已有词库列表（禁止重复）：\n"
+        + "、".join(existing_labels)
+        + "\n\n今日最新雷达动态：\n"
+        + "\n".join(headlines)
+    )
+    body = json.dumps(
+        {
+            "model": model,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": GLOSSARY_DISCOVER_PROMPT},
+                {"role": "user", "content": user_msg},
+            ],
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        endpoint,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=35) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = data["choices"][0]["message"]["content"].strip()
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+        match = re.search(r"\{.*\}", content, flags=re.S)
+        parsed = json.loads(match.group(0) if match else content)
+        if parsed.get("skip"):
+            print("[glossary  ] No new general AI term needed today.")
+            return False
+
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(parsed.get("id") or "").strip().lower()).strip("-")
+        name = clean_text(str(parsed.get("name") or ""), max_len=40)
+        zh = clean_text(str(parsed.get("zh") or name), max_len=40)
+        en = clean_text(str(parsed.get("en") or ""), max_len=80)
+        cat = str(parsed.get("category") or "").strip()
+        one_liner = clean_text(str(parsed.get("one_liner") or ""), max_len=120)
+        mechanism = clean_text(str(parsed.get("mechanism") or ""), max_len=280)
+        versus = clean_text(str(parsed.get("versus") or ""), max_len=220)
+        examples = clean_text(str(parsed.get("examples") or ""), max_len=120)
+        aliases = [clean_text(str(a), max_len=32) for a in (parsed.get("aliases") or []) if str(a).strip()][:4]
+
+        if (
+            not slug
+            or not name
+            or cat not in ("frontier", "agent", "context", "infra")
+            or not one_liner
+            or not mechanism
+            or slug in existing_keys
+            or name.lower() in existing_keys
+            or zh.lower() in existing_keys
+        ):
+            print("[glossary  ] Skipped invalid or duplicate candidate.")
+            return False
+
+        new_term = {
+            "id": slug,
+            "name": name,
+            "zh": zh,
+            "en": en,
+            "category": cat,
+            "hot": True,
+            "auto_added": True,
+            "aliases": aliases,
+            "one_liner": one_liner,
+            "mechanism": mechanism,
+            "versus": versus,
+            "examples": examples,
+            "added_at": today,
+        }
+        terms.insert(0, new_term)
+        doc["terms"] = terms
+        doc["updated_at"] = today
+        GLOSSARY_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[glossary  ] Added new term: {name} (#{slug})")
+        return True
+    except Exception as exc:
+        print(f"[warn] Glossary discovery failed: {exc}", file=sys.stderr)
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch and distill AI engineering radar modules.")
     parser.add_argument("--dry-run", action="store_true", help="Print summary without writing file.")
@@ -885,6 +1040,7 @@ def main() -> int:
         f"Wrote {total_items} items across 5 modules to {OUTPUT_PATH} "
         f"(newly LLM-distilled: {total_newly_distilled}, total LLM-distilled: {total_distilled})."
     )
+    maybe_expand_glossary(sections_out, api_key, base_url, model)
     return 0
 
 

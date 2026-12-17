@@ -94,6 +94,32 @@
 
 <p class="radar-empty-filter" id="radar-empty-filter" hidden>当前筛选条件下没有匹配的条目，试试切换回「全部看板」或换个关键词。</p>
 
+{{- with site.Data.glossary -}}
+{{- with .terms -}}
+{{- $secMap := dict "frontier" "china" "agent" "global" "context" "papers" "infra" "opensource" -}}
+<section class="glossary-strip" aria-labelledby="glossary-strip-heading">
+  <div class="glossary-strip-head">
+    <div>
+      <h2 id="glossary-strip-heading">AI 热门术语速查</h2>
+      <p class="radar-note">刷到陌生缩写不用另搜，点开 10 秒看懂原理与对比。</p>
+    </div>
+    <a class="radar-more" href="{{ "/glossary/" | relLangURL }}">全部 {{ len . }} 个术语{{ partial "icon.html" "arrow-up-right" }}</a>
+  </div>
+  <div class="glossary-pills">
+    {{- range . }}
+      {{- if .hot }}
+      <a class="glossary-pill" href="{{ printf "/glossary/#%s" .id | relLangURL }}" data-section="{{ index $secMap .category | default "global" }}">
+        <i class="sec-dot" aria-hidden="true"></i>
+        <span>{{ .name }}</span>
+        {{- if and .zh (ne .zh .name) }}<small>{{ .zh }}</small>{{ end }}
+      </a>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end -}}
+{{- end -}}
+
 {{- $wave := resources.Get "js/notes-wave.js" | minify | fingerprint }}
 <script defer src="{{ $wave.RelPermalink }}" integrity="{{ $wave.Data.Integrity }}"></script>
 {{ end }}
