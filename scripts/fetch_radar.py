@@ -825,7 +825,7 @@ GLOSSARY_DISCOVER_PROMPT = """你是「zhliu's AI 工程雷达」的术语词典
   "name": "最常用简称或中文名（简短）",
   "zh": "中文全称",
   "en": "English Full Name",
-  "category": "frontier | agent | context | infra 四选一",
+  "category": "frontier | agent | guardrails | context | infra 五选一",
   "aliases": ["2-4 个相关词或别名"],
   "one_liner": "一句话说人话（30-55 字）",
   "mechanism": "核心原理（70-130 字，平实准确）",
@@ -930,7 +930,7 @@ def maybe_expand_glossary(
         if (
             not slug
             or not name
-            or cat not in ("frontier", "agent", "context", "infra")
+            or cat not in ("frontier", "agent", "guardrails", "context", "infra")
             or not one_liner
             or not mechanism
             or slug in existing_keys

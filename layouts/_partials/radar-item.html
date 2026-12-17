@@ -2,6 +2,32 @@
 {{- $sec := .section | default "global" -}}
 {{- $detailed := .detailed | default false -}}
 {{- $searchBlob := lower (printf "%s %s %s %s %s" $item.title ($item.original_title | default "") ($item.takeaway | default "") ($item.source | default "") (delimit ($item.tags | default (slice)) " ")) -}}
+{{- $matchBlob := lower (printf "%s %s %s %s" $item.title ($item.original_title | default "") ($item.takeaway | default "") (delimit ($item.tags | default (slice)) " ")) -}}
+{{- $matchedTerms := slice -}}
+{{- with site.Data.glossary -}}
+  {{- range .terms -}}
+    {{- if lt (len $matchedTerms) 2 -}}
+      {{- $hit := false -}}
+      {{- with .match -}}
+        {{- range (.zh | default (slice)) -}}
+          {{- if and (not $hit) (in $matchBlob (lower .)) }}{{ $hit = true }}{{ end -}}
+        {{- end -}}
+        {{- if not $hit -}}
+          {{- range (.ascii | default (slice)) -}}
+            {{- if not $hit -}}
+              {{- $esc := replace (replace (lower .) "." `\.`) "^" `\^` -}}
+              {{- $pat := printf `(?:^|[^a-z0-9])%s(?:$|[^a-z0-9])` $esc -}}
+              {{- if gt (len (findRE $pat $matchBlob 1)) 0 }}{{ $hit = true }}{{ end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $hit -}}
+        {{- $matchedTerms = $matchedTerms | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <li class="radar-item" data-section="{{ $sec }}" data-radar-url="{{ $item.url }}" data-radar-date="{{ $item.date }}" data-radar-search="{{ $searchBlob }}">
   <div class="radar-meta">
     {{- with $item.date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
@@ -23,7 +49,16 @@
   {{- with $item.takeaway }}
     <p class="radar-takeaway{{ if not $detailed }} is-compact{{ end }}">{{ . }}</p>
   {{- end }}
-  {{- with $item.extra_url }}
-    <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
+  {{- if or $item.extra_url (gt (len $matchedTerms) 0) }}
+  <div class="radar-foot">
+    {{- with $item.extra_url }}
+      <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
+    {{- end }}
+    {{- range $matchedTerms }}
+      <a class="radar-term-ref" href="{{ printf "/glossary/#%s" .id | relLangURL }}" title="查看「{{ .name }}」术语科普">
+        {{ partial "icon.html" "book-open" }}<span>{{ .name }}</span>
+      </a>
+    {{- end }}
+  </div>
   {{- end }}
 </li>

@@ -3,11 +3,12 @@
 {{- $cats := cond (and $g $g.categories) $g.categories (slice) -}}
 {{- $terms := cond (and $g $g.terms) $g.terms (slice) -}}
 {{- $blueprints := cond (and $g $g.blueprints) $g.blueprints (slice) -}}
+{{- $matrices := cond (and $g $g.matrices) $g.matrices (slice) -}}
 {{- $catMap := dict -}}
 {{- range $cats }}{{ $catMap = merge $catMap (dict .key .label) }}{{ end -}}
 {{- $termNameMap := dict -}}
 {{- $termSecMap := dict -}}
-{{- $secMap := dict "frontier" "china" "agent" "global" "context" "papers" "infra" "opensource" -}}
+{{- $secMap := dict "frontier" "china" "agent" "global" "guardrails" "community" "context" "papers" "infra" "opensource" -}}
 {{- $hotCount := 0 -}}
 {{- range $terms -}}
   {{- if .hot }}{{ $hotCount = add $hotCount 1 }}{{ end -}}
@@ -20,16 +21,21 @@
     <p class="eyebrow">{{ .Params.eyebrow | default "AI Glossary" }}</p>
     <h1 id="notes-heading">{{ .Title }}</h1>
     <p>{{ .Params.summary }}</p>
+    <nav class="glossary-quick-anchors" aria-label="本页区块跳转">
+      <a href="#blueprint-section">模型技术栈透视（{{ len $blueprints }}）</a>
+      <a href="#glossary-toolbar">术语词典（{{ len $terms }}）</a>
+      <a href="#decision-matrices">工程选型决策表（{{ len $matrices }}）</a>
+    </nav>
   </div>
   <canvas class="notes-wave" aria-hidden="true" data-topic="{{ .Params.plotStyle | default "ai-infra" }}"></canvas>
 </section>
 
 {{- if $blueprints }}
-<section class="blueprint-section" aria-labelledby="blueprint-heading">
+<section class="blueprint-section" id="blueprint-section" aria-labelledby="blueprint-heading">
   <div class="blueprint-head">
     <div>
       <h2 id="blueprint-heading">模型技术栈透视：从常见产品反推底层技术</h2>
-      <p class="radar-note">很多人只知道用 Seedance 生成视频、用 DeepSeek 写方案，点开一类模型看清它背后的 4 步工程链路，点击术语胶囊直达下方精讲。</p>
+      <p class="radar-note">选一类大家熟悉的 AI 产品或生产系统，4 步看清背后的工程链路；点击任意术语胶囊直达下方精讲。</p>
     </div>
   </div>
   <div class="blueprint-tabs" role="tablist" aria-label="按模型类型查看技术栈">
@@ -88,7 +94,7 @@
 </section>
 {{- end }}
 
-<div class="radar-toolbar glossary-toolbar" data-glossary-toolbar>
+<div class="radar-toolbar glossary-toolbar" id="glossary-toolbar" data-glossary-toolbar>
   <div class="radar-filters" role="group" aria-label="按分类筛选术语">
     <button type="button" class="filter-chip is-active" data-glossary-cat="all" aria-pressed="true">全部 <span>{{ len $terms }}</span></button>
     <button type="button" class="filter-chip" data-glossary-cat="hot" aria-pressed="false">热门 <span>{{ $hotCount }}</span></button>
@@ -103,7 +109,7 @@
   </div>
   <div class="radar-inline-search">
     {{ partial "icon.html" "search" }}
-    <input type="search" id="glossary-search-input" placeholder="搜索术语或别名（JEPA、Seedance、DiT、MCP…）" aria-label="搜索 AI 术语" autocomplete="off">
+    <input type="search" id="glossary-search-input" placeholder="搜索术语或别名（JEPA、Seedance、Sandbox、MCP…）" aria-label="搜索 AI 术语" autocomplete="off">
   </div>
 </div>
 
@@ -172,7 +178,62 @@
   {{- end }}
 </div>
 
-<p class="radar-empty-filter" id="glossary-empty" hidden>没有找到匹配的术语，试试换个关键词（如 JEPA、Seedance、DiT、Agent、MoE）。</p>
+<p class="radar-empty-filter" id="glossary-empty" hidden>没有找到匹配的术语，试试换个关键词（如 JEPA、Seedance、Sandbox、Agent、MoE）。</p>
+
+{{- if $matrices }}
+<section class="matrix-section" id="decision-matrices" aria-labelledby="matrix-heading">
+  <div class="blueprint-head">
+    <div>
+      <h2 id="matrix-heading">工程选型决策速查（一页纸对齐方案）</h2>
+      <p class="radar-note">技术评审或向上汇报时最常被问到的 3 类架构取舍，按复杂度、成本和风险边界一眼对齐。</p>
+    </div>
+  </div>
+  <div class="blueprint-tabs" role="tablist" aria-label="工程选型决策表">
+    {{- range $idx, $mx := $matrices }}
+    <button type="button"
+      class="blueprint-tab{{ if eq $idx 0 }} is-active{{ end }}"
+      role="tab"
+      id="mx-tab-{{ $mx.key }}"
+      aria-controls="mx-panel-{{ $mx.key }}"
+      aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+      data-matrix-tab="{{ $mx.key }}"
+      data-section="{{ $mx.section }}">
+      <i class="sec-dot" aria-hidden="true"></i>{{ $mx.label }}
+    </button>
+    {{- end }}
+  </div>
+
+  {{- range $idx, $mx := $matrices }}
+  <div class="matrix-panel"
+       id="mx-panel-{{ $mx.key }}"
+       role="tabpanel"
+       aria-labelledby="mx-tab-{{ $mx.key }}"
+       data-matrix-panel="{{ $mx.key }}"
+       data-section="{{ $mx.section }}"
+       {{ if ne $idx 0 }}hidden{{ end }}>
+    <p class="matrix-subtitle">{{ $mx.subtitle }}</p>
+    <div class="matrix-table-wrap" tabindex="0" aria-label="{{ $mx.label }}对比表">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            {{- range $mx.columns }}<th>{{ . }}</th>{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $mx.rows }}
+          <tr>
+            {{- range $ci, $cell := . }}
+              {{- if eq $ci 0 }}<th scope="row">{{ $cell }}</th>{{ else }}<td>{{ $cell }}</td>{{ end }}
+            {{- end }}
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
 
 {{- $plot := resources.Get "js/topic-plot.js" | minify | fingerprint }}
 <script defer src="{{ $plot.RelPermalink }}" integrity="{{ $plot.Data.Integrity }}"></script>

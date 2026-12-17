@@ -29,6 +29,18 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- range where site.RegularPages "Section" "weekly" -}}
+  {{- if not .Params.searchHidden -}}
+    {{- $entries = $entries | append (dict
+      "title" .Title
+      "summary" (.Summary | plainify | htmlUnescape)
+      "content" .Plain
+      "permalink" .RelPermalink
+      "date" (.Date.Format "2006.01.02")
+      "topic" "工程周报"
+    ) -}}
+  {{- end -}}
+{{- end -}}
 {{- with site.Data.glossary -}}
   {{- range .terms -}}
     {{- $entries = $entries | append (dict

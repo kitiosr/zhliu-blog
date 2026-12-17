@@ -550,7 +550,8 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
 .radar-empty-filter[hidden],
 .radar-new[hidden],
 .glossary-card[hidden],
-.blueprint-panel[hidden] {
+.blueprint-panel[hidden],
+.matrix-panel[hidden] {
   display: none !important;
 }
 .radar-panel.is-wide { grid-column: 1 / -1; }
@@ -692,15 +693,39 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.radar-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 7px;
+}
 .radar-code {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 5px;
   font-size: 12.5px;
   color: var(--sec-color, var(--accent));
 }
 .radar-code:hover { text-decoration: underline; text-underline-offset: 4px; }
+.radar-term-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--theme);
+  font: 500 11.5px/1.35 var(--mono);
+  color: var(--secondary);
+  transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+.radar-term-ref .icon { font-size: 12px; color: var(--sec-color, var(--accent)); }
+.radar-term-ref:hover, .radar-term-ref:focus-visible {
+  color: var(--sec-color, var(--accent));
+  border-color: var(--sec-color, var(--accent));
+  background: var(--selected);
+}
 .radar-empty-filter {
   margin-top: 24px;
   padding: 28px 20px;
@@ -938,9 +963,32 @@ body.cmdk-open { overflow: hidden; }
 .glossary-pill:hover small { color: inherit; opacity: 0.85; }
 
 /* Model Stack Blueprint Explorer (/glossary/ top) */
+.glossary-quick-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.glossary-quick-anchors a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--content);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.glossary-quick-anchors a:hover, .glossary-quick-anchors a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
 .blueprint-section {
   padding: 20px 0 8px;
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-height) + 12px);
 }
 .blueprint-head h2 {
   font-size: 17px;
@@ -1014,10 +1062,11 @@ body.cmdk-open { overflow: hidden; }
 }
 .blueprint-steps {
   list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 14px;
 }
 .blueprint-step {
   display: flex;
@@ -1248,6 +1297,119 @@ body.cmdk-open { overflow: hidden; }
   background: var(--theme);
   font: 400 11px/1.3 var(--mono);
   color: var(--secondary);
+}
+
+/* Engineering Decision Matrices (/glossary/ bottom) */
+.matrix-section {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+.matrix-panel {
+  margin-top: 14px;
+  padding: 18px 20px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--sec-color, var(--accent));
+  border-radius: 8px;
+}
+.matrix-subtitle {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--content);
+  margin-bottom: 14px;
+}
+.matrix-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--theme);
+}
+.matrix-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-align: left;
+}
+.matrix-table thead th {
+  padding: 11px 14px;
+  font: 600 12px/1.4 var(--mono);
+  color: var(--secondary);
+  background: var(--entry);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.matrix-table tbody th,
+.matrix-table tbody td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+.matrix-table tbody tr:first-child th,
+.matrix-table tbody tr:first-child td { border-top: 0; }
+.matrix-table tbody th {
+  font-weight: 600;
+  color: var(--sec-color, var(--accent));
+  white-space: nowrap;
+}
+.matrix-table tbody td { color: var(--content); }
+.matrix-table tbody tr:hover { background: color-mix(in srgb, var(--entry) 70%, transparent); }
+
+/* Weekly AI Engineering Digest (/weekly/) */
+.latest-weekly-link { text-decoration: none; }
+.weekly-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent) !important;
+  border-left: 0 !important;
+  font: 600 11.5px/1.4 var(--mono);
+}
+.weekly-article {
+  max-width: var(--main-width);
+  margin-inline: auto;
+}
+.weekly-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.weekly-breadcrumb > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--secondary);
+  min-height: 36px;
+}
+.weekly-breadcrumb > a:hover { color: var(--accent); }
+.weekly-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--secondary);
+}
+.weekly-lead {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--content);
 }
 .radar-notes-module .note-link .icon { align-self: start; margin-top: 6px; font-size: 20px; }
 .column-index { margin-top: 28px; }

@@ -10,6 +10,7 @@
     "开源雷达": "opensource",
     "社区热议": "community",
     "术语科普": "papers",
+    "工程周报": "china",
   };
 
   function readList(key) {
@@ -179,6 +180,26 @@
 
     filterInput?.addEventListener("input", applyBoardFilter);
   }
+
+  // Copy current page URL button (e.g., on weekly digest issue pages)
+  document.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-copy-page-url]");
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      btn.classList.add("is-copied");
+      const label = btn.querySelector("span:last-child");
+      const orig = label?.textContent || "";
+      if (label) label.textContent = "已复制链接";
+      showToast("已复制本周周报链接，可直接转发到飞书或微信群");
+      setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (label && orig) label.textContent = orig;
+      }, 2000);
+    } catch {
+      showToast("浏览器限制了剪贴板权限，请直接复制地址栏链接");
+    }
+  });
 
   // -------------------------------------------------------------------------
   // 1. Sticky Header Frosted Glass + Reading Progress Hairline
@@ -418,6 +439,23 @@
         }
         for (const p of bpPanels) {
           p.hidden = p.dataset.blueprintPanel !== key;
+        }
+      });
+    }
+
+    // Decision matrix tabs
+    const mxTabs = Array.from(document.querySelectorAll("[data-matrix-tab]"));
+    const mxPanels = Array.from(document.querySelectorAll("[data-matrix-panel]"));
+    for (const tab of mxTabs) {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.matrixTab;
+        for (const t of mxTabs) {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        }
+        for (const p of mxPanels) {
+          p.hidden = p.dataset.matrixPanel !== key;
         }
       });
     }

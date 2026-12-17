@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="post-single weekly-article">
+  <header class="post-header weekly-header">
+    <div class="weekly-breadcrumb">
+      <a href="{{ "/weekly/" | relLangURL }}">{{ partial "icon.html" "chevron-left" }}返回周报归档</a>
+      <button type="button" class="copy-brief-btn" data-copy-page-url title="复制本期周报链接，便于分享到飞书或微信群">
+        {{ partial "icon.html" "copy" }}{{ partial "icon.html" "check" }}<span>复制周报链接</span>
+      </button>
+    </div>
+    <div class="weekly-meta-row">
+      {{- with .Params.week }}<span class="weekly-badge">{{ . }}</span>{{ end }}
+      {{- with .Params.range }}<time>{{ . }}</time>{{ end }}
+      {{- with .Params.itemCount }}<span>基于本周 {{ . }} 条追踪动态整理</span>{{ end }}
+    </div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Params.summary }}
+      <p class="weekly-lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <div class="post-content md-content">
+    {{ .Content }}
+  </div>
+
+  <aside class="post-experiment" aria-labelledby="weekly-next-heading">
+    <p class="eyebrow">继续浏览</p>
+    <h2 id="weekly-next-heading">实时雷达与概念速查</h2>
+    <p class="post-experiment-prompt">想看最新动态或查周报里提到的专业术语，可直接进入实时看板或术语选型指南。</p>
+    <nav class="post-experiment-links" aria-label="延伸入口">
+      <a href="{{ site.Home.RelPermalink }}"><span>今日实时看板</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+      <a href="{{ "/glossary/" | relLangURL }}"><span>AI 术语与选型指南</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+      <a href="{{ "/weekly/" | relLangURL }}"><span>全部历史周报</span>{{ partial "icon.html" "arrow-up-right" }}</a>
+    </nav>
+  </aside>
+</article>
+{{ end }}

@@ -1,0 +1,58 @@
+name: Generate Weekly AI Digest
+
+on:
+  schedule:
+    # 每周日北京时间 21:00（UTC 13:00）自动生成本周 AI 工程周报
+    - cron: "0 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "如本周周报已存在，是否强制重新生成"
+        required: false
+        default: "true"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: true
+
+jobs:
+  generate-weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate weekly digest issue
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL }}
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 scripts/generate_weekly.py --force
+          else
+            python3 scripts/generate_weekly.py
+          fi
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet content/weekly/ && [ -z "$(git ls-files --others --exclude-standard content/weekly/)" ]; then
+            echo "No weekly digest changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/weekly/
+          git commit -m "Publish weekly AI digest ($(TZ=Asia/Shanghai date +'%Y-W%V'))"
+          git push origin main

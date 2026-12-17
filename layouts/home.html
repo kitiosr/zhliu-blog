@@ -32,6 +32,13 @@
       {{- if and $radar $radar.updated_at }}
         <span class="radar-updated">更新于 {{ $radar.updated_at }} · 共 {{ $total }} 条<span class="radar-countdown" id="radar-countdown" hidden></span></span>
       {{- end }}
+      {{- with first 1 (where site.RegularPages "Section" "weekly").ByDate.Reverse }}
+        {{- range . }}
+        <a class="copy-brief-btn latest-weekly-link" href="{{ .RelPermalink }}" title="阅读最新一期 AI 工程周报">
+          <span>{{ .Params.week | default "最新周报" }} 周报</span>{{ partial "icon.html" "arrow-up-right" }}
+        </a>
+        {{- end }}
+      {{- end }}
       <button type="button" class="copy-brief-btn" id="copy-brief-btn" title="复制今日 30 秒速览，便于转发到飞书或微信群">
         {{ partial "icon.html" "copy" }}{{ partial "icon.html" "check" }}<span>复制日报</span>
       </button>
@@ -96,7 +103,7 @@
 
 {{- with site.Data.glossary -}}
 {{- with .terms -}}
-{{- $secMap := dict "frontier" "china" "agent" "global" "context" "papers" "infra" "opensource" -}}
+{{- $secMap := dict "frontier" "china" "agent" "global" "guardrails" "community" "context" "papers" "infra" "opensource" -}}
 <section class="glossary-strip" aria-labelledby="glossary-strip-heading">
   <div class="glossary-strip-head">
     <div>
