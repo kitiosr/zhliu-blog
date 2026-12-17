@@ -58,7 +58,7 @@ params:
   description: "zhliu 的 AI 工程雷达：每日早中晚自动追踪国内外大模型、论文、开源项目与技术热议，经 LLM 提炼工程要点。"
   author: "zhliu"
   images:
-    - "site-icon.png"
+    - "og-cover.png"
   assets:
     favicon: "favicon.ico?v=20261216"
     favicon16x16: "favicon-16x16.png?v=20261216"

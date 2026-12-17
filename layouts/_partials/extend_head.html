@@ -1,2 +1,58 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg?v=20261216" | relURL }}">
 <link rel="preload" href="{{ "fonts/departure-mono/DepartureMono-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- if .IsHome -}}
+{{- $ws := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" site.Params.description
+  "inLanguage" "zh-CN"
+  "potentialAction" (dict
+    "@type" "SearchAction"
+    "target" (printf "%ssearch/?q={search_term_string}" site.Home.Permalink)
+    "query-input" "required name=search_term_string"
+  )
+-}}
+<script type="application/ld+json">{{ $ws | jsonify | safeJS }}</script>
+{{- else if eq .Type "glossary" -}}
+{{- $items := slice -}}
+{{- with site.Data.glossary -}}
+  {{- range .terms -}}
+    {{- $term := dict
+      "@type" "DefinedTerm"
+      "name" (cond (and .zh (ne .zh .name)) (printf "%s（%s）" .name .zh) .name)
+      "description" (printf "%s %s" .one_liner (.mechanism | plainify))
+      "url" (printf "%s#%s" $.Permalink .id)
+      "inDefinedTermSet" $.Permalink
+    -}}
+    {{- if .en }}{{ $term = merge $term (dict "alternateName" .en) }}{{ end -}}
+    {{- $items = $items | append $term -}}
+  {{- end -}}
+{{- end -}}
+{{- $gs := dict
+  "@context" "https://schema.org"
+  "@type" "DefinedTermSet"
+  "name" .Title
+  "description" .Params.summary
+  "url" .Permalink
+  "inLanguage" "zh-CN"
+  "hasDefinedTerm" $items
+-}}
+<script type="application/ld+json">{{ $gs | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "weekly") -}}
+{{- $art := dict
+  "@context" "https://schema.org"
+  "@type" "TechArticle"
+  "headline" .Title
+  "description" (.Summary | plainify | htmlUnescape)
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "url" .Permalink
+  "inLanguage" "zh-CN"
+  "author" (dict "@type" "Person" "name" (site.Params.author | default "zhliu") "url" site.Home.Permalink)
+  "publisher" (dict "@type" "Organization" "name" site.Title "logo" (dict "@type" "ImageObject" "url" ("site-icon.png" | absURL)))
+  "image" ("og-cover.png" | absURL)
+-}}
+<script type="application/ld+json">{{ $art | jsonify | safeJS }}</script>
+{{- end -}}
