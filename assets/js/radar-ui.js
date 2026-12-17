@@ -404,6 +404,57 @@
         showToast(`已定位到词条 #${id}`);
       }
     });
+
+    // Blueprint tabs & jump-to-term highlight linkage
+    const bpTabs = Array.from(document.querySelectorAll("[data-blueprint-tab]"));
+    const bpPanels = Array.from(document.querySelectorAll("[data-blueprint-panel]"));
+    for (const tab of bpTabs) {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.blueprintTab;
+        for (const t of bpTabs) {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        }
+        for (const p of bpPanels) {
+          p.hidden = p.dataset.blueprintPanel !== key;
+        }
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const jump = event.target.closest("[data-jump-term]");
+      if (!jump) return;
+      const id = jump.dataset.jumpTerm;
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      event.preventDefault();
+
+      // Ensure target card isn't hidden by an active category/search filter
+      if (target.hidden) {
+        gCat = "all";
+        for (const b of gCatBtns) {
+          const isAll = b.dataset.glossaryCat === "all";
+          b.classList.toggle("is-active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        }
+        if (gInput) gInput.value = "";
+        applyGlossaryFilter();
+      }
+
+      const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+      const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerH - 20);
+      window.scrollTo({
+        top,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+      history.replaceState(null, "", `#${id}`);
+
+      target.classList.remove("is-pulse");
+      void target.offsetWidth;
+      target.classList.add("is-pulse");
+      setTimeout(() => target.classList.remove("is-pulse"), 1500);
+    });
   }
 
   // -------------------------------------------------------------------------

@@ -30,12 +30,21 @@
       "en": "Joint Embedding Predictive Architecture",
       "category": "frontier",
       "hot": true,
-      "aliases": ["I-JEPA", "V-JEPA", "LeCun", "表征预测"],
+      "aliases": [
+        "I-JEPA",
+        "V-JEPA",
+        "LeCun",
+        "表征预测"
+      ],
       "one_liner": "不逐像素「画」出未来画面，而是在抽象语义空间里直接预测「接下来会发生什么」。",
       "mechanism": "由图灵奖得主 Yann LeCun 主导提出。传统生成式模型在预测视频下一帧时，不得不耗费大量算力去猜每一片树叶、每一粒噪点的像素细节；JEPA 先用编码器把画面压缩成高层抽象特征（Embedding），只预测缺失或未来区域的特征向量，过滤掉无关的低层噪声。",
       "versus": "对比自回归 / 扩散生成模型：生成模型擅长产出精美图像和视频，但容易在物理常识上「一本正经胡说」；JEPA 不追求像素还原，算力更省、表征更懂物理规律，被视作通往世界模型的核心路线之一。",
       "examples": "I-JEPA（图像）、V-JEPA / V-JEPA 2（视频）、360°-JEPA",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频 / 世界模型",
+        "多模态"
+      ]
     },
     {
       "id": "world-model",
@@ -44,12 +53,21 @@
       "en": "World Model",
       "category": "frontier",
       "hot": true,
-      "aliases": ["World Models", "物理模拟", "Genie", "具身智能"],
+      "aliases": [
+        "World Models",
+        "物理模拟",
+        "Genie",
+        "具身智能"
+      ],
       "one_liner": "在 AI 脑海里建一个可交互的「物理模拟器」，先推演动作后果，再做现实决策。",
       "mechanism": "大语言模型主要从文本统计规律学习知识，缺乏对三维空间、重力、碰撞和因果链的直觉。世界模型接收环境观察与动作指令，在内部预测环境状态随时间的演化，让 Agent 能够在「想象」里低成本试错、规划路线或控制机器人。",
       "versus": "对比普通视频生成模型：视频模型通常是一次性生成一段好看的录像；真正的世界模型强调「动作可控」与「状态一致」——你向左转、再向右转回来，屋里的桌子还在原位。",
       "examples": "Google DeepMind Genie 系列、李飞飞 World Labs、阿里 HappyOyster、V-JEPA 2",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频模型",
+        "具身 Agent"
+      ]
     },
     {
       "id": "multimodal",
@@ -58,12 +76,22 @@
       "en": "Multimodal LLM / VLM / Native Omni",
       "category": "frontier",
       "hot": true,
-      "aliases": ["VLM", "Omni", "视觉语言模型", "全双工语音"],
+      "aliases": [
+        "VLM",
+        "Omni",
+        "视觉语言模型",
+        "全双工语音"
+      ],
       "one_liner": "打破「只能读文字」的限制，让同一个模型同时看懂图片/视频、听懂声音并直接输出多种媒介。",
       "mechanism": "早期多模态靠「外挂编码器 + 对齐投影层」把视觉特征硬塞进语言模型；新一代原生多模态（Native Omni）在预训练阶段就把文本、图像、音频、视频统一编码进同一套 Token 空间，实现更低延迟的跨模态理解、全双工语音打断甚至原生出图。",
       "versus": "对比传统「ASR 语音转文字 → LLM → TTS 合成」级联管线：原生全模态能直接听懂语气、停顿、情绪与画面细节，响应延迟从几秒压到几百毫秒。",
       "examples": "Gemini 系列、GPT-4o / Omni、Qwen-VL / Qwen-Omni、腾讯 Youtu-VL",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频模型",
+        "语音模型",
+        "图片模型"
+      ]
     },
     {
       "id": "moe",
@@ -72,12 +100,20 @@
       "en": "Mixture of Experts",
       "category": "frontier",
       "hot": true,
-      "aliases": ["稀疏激活", "Router", "总参数与激活参数"],
+      "aliases": [
+        "稀疏激活",
+        "Router",
+        "总参数与激活参数"
+      ],
       "one_liner": "把一个超大模型拆成几十上百个「专科专家」，每次回答只唤醒最相关的两三个干活。",
       "mechanism": "传统稠密模型（Dense）每生成一个字都要把全部参数算一遍。MoE 在每一层里放了多个前馈网络（Expert）和一个轻量路由器（Router），按每个 Token 动态挑选 Top-K 个专家参与计算，因此可以拥有数千亿「总参数」的知识容量，却只付几百亿「激活参数」的推理成本。",
       "versus": "看模型规格时别只看总参数：比如 `Qwen-35B-A3B` 表示总参数 35B、每次仅激活 3B——显存占用看总参数，推理速度和成本看激活参数。",
       "examples": "DeepSeek-V3 / V4、Qwen-MoE 系列、Mixtral、Gemini",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本大模型",
+        "多模态"
+      ]
     },
     {
       "id": "test-time-compute",
@@ -86,12 +122,67 @@
       "en": "Test-Time Compute Scaling",
       "category": "frontier",
       "hot": true,
-      "aliases": ["推理模型", "CoT", "慢思考", "Reasoning Model"],
+      "aliases": [
+        "推理模型",
+        "CoT",
+        "慢思考",
+        "Reasoning Model"
+      ],
       "one_liner": "不止在训练时堆算力，在回答难题时也让模型多「打草稿、验算、反思」再交卷。",
       "mechanism": "过去提升模型能力主要靠扩大预训练数据和参数（Train-Time Scaling）。测试时计算把算力花在推理阶段：通过长思维链（Long CoT）、多路径搜索、自我纠错和验证器筛选，让模型在数学、编程、复杂规划任务上用「思考时间」换「更高准确率」。",
       "versus": "工程上不再追求一味拉满思考长度：简单分类/抽取任务开长思考只会白白增加首字延迟和 Token 账单，现代模型普遍提供可调节的 `reasoning_effort` / `enable_thinking` 开关。",
       "examples": "OpenAI o1 / o3、DeepSeek-R1、Claude Extended Thinking、Qwen3 Thinking",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本推理模型",
+        "AI 编程"
+      ]
+    },
+    {
+      "id": "dit",
+      "name": "DiT",
+      "zh": "扩散 Transformer",
+      "en": "Diffusion Transformer",
+      "category": "frontier",
+      "hot": true,
+      "aliases": [
+        "MMDiT",
+        "Sora 架构",
+        "Seedance 主干",
+        "去噪主干"
+      ],
+      "one_liner": "把大语言模型最擅长的 Transformer 搬进扩散模型里，取代老式 U-Net，成为新一代视频和生图模型的标准骨架。",
+      "mechanism": "早期 Stable Diffusion 用卷积网络 U-Net 去噪，参数做大后收益很快见顶。DiT 把图像或视频切成一个个时空 Patch（类似文字 Token），用标准 Transformer 层做全局注意力去噪，因此直接继承了 LLM 的 Scaling Law——堆算力和数据就能稳定换来更长时长、更复杂的镜头连贯性。",
+      "versus": "对比传统 U-Net 扩散模型：DiT 对长距离时空关系（比如人物转身再转回来、多镜头切换）的理解远强于局部卷积；目前几乎所有顶级视频/生图模型都已转向 DiT / MMDiT。",
+      "examples": "Seedance、Sora、可灵 Kling、Flux、Stable Diffusion 3、Wan（通义万相）",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频模型",
+        "图片模型"
+      ]
+    },
+    {
+      "id": "vae",
+      "name": "3D VAE",
+      "zh": "时空变分自编码器",
+      "en": "3D / Causal Variational Autoencoder",
+      "category": "frontier",
+      "hot": true,
+      "aliases": [
+        "Latent Space",
+        "潜空间压缩",
+        "视频压缩底座",
+        "Causal VAE"
+      ],
+      "one_liner": "视频模型的「无损感压缩机」：先把几十万像素的高清视频压成极小的潜空间表示，生成完再还原成画面。",
+      "mechanism": "直接对 1080p、24fps 的原始像素做生成，算力需求会爆炸。3D VAE（尤其是因果时空 VAE）同时在空间（宽×高）和时间（帧序列）三个维度把视频大幅压缩成紧凑的 Latent Token，让 DiT 只需在低维潜空间里运算，最后再由解码器把潜变量还原为高清流畅视频。",
+      "versus": "VAE 的上限直接决定画面天花板：如果 VAE 压缩时把人脸细节、小字或手指信息丢了，后面 DiT 再强也画不清晰——这也是为什么 Seedance、Sora 等模型都把自研高清时空 VAE 视为核心壁垒。",
+      "examples": "Seedance / Sora / Wan / CogVideoX 的时空 VAE、Flux 16-channel VAE",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频模型",
+        "图片模型"
+      ]
     },
     {
       "id": "diffusion-llm",
@@ -100,12 +191,42 @@
       "en": "Discrete Diffusion Language Model",
       "category": "frontier",
       "hot": false,
-      "aliases": ["dLLM", "非自回归", "并行解码"],
+      "aliases": [
+        "dLLM",
+        "非自回归",
+        "并行解码"
+      ],
       "one_liner": "不像 GPT 那样一个字一个字往外吐，而是像画图一样整段文字并行「去噪」成型。",
       "mechanism": "自回归模型受限于从左到右逐 Token 生成的串行瓶颈。扩散语言模型从一串掩码（Mask）开始，经多轮迭代同时预测并修正多个位置的词，理论上能大幅提升长文本与代码生成的吞吐速度，并更自然地支持中间填空和全局回改。",
       "versus": "对比传统自回归 LLM：扩散语言模型在生成速度上极具潜力，但在复杂逻辑连贯性、KV Cache 复用与成熟推理框架生态上仍在追赶阶段。",
       "examples": "Inception Mercury、Google Gemini Diffusion、LLaDA",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本大模型"
+      ]
+    },
+    {
+      "id": "audio-codec",
+      "name": "Audio Codec / RVQ",
+      "zh": "神经音频编解码与语音分词",
+      "en": "Neural Audio Codec & Residual Vector Quantization",
+      "category": "frontier",
+      "hot": false,
+      "aliases": [
+        "语音 Token",
+        "EnCodec",
+        "Mimi",
+        "音频分词器"
+      ],
+      "one_liner": "把连续的声波切成一串「音频版汉字（Token）」，让大模型能像读文字一样直接听懂并说出带情绪的声音。",
+      "mechanism": "传统语音系统只能先把声音转成文字，丢掉了语速、停顿、笑声和重音。神经音频编解码器利用多级残差向量量化（RVQ），把声波压缩成低码率离散 Token 序列——第一层常保留语义，后续层补齐音色和细节，使大模型可以直接端到端预测音频 Token 并实时流式解码播放。",
+      "versus": "对比「ASR + LLM + TTS」拼接方案：基于 Audio Codec 的原生语音模型延迟更低、能随时自然打断（全双工），还能听出用户语气是着急还是开玩笑。",
+      "examples": "Moshi (Mimi Codec)、Qwen-Omni、GPT-4o Realtime、CosyVoice / Fish Speech",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "语音模型",
+        "视频音画同步"
+      ]
     },
     {
       "id": "ai-agent",
@@ -114,12 +235,20 @@
       "en": "Autonomous AI Agent",
       "category": "agent",
       "hot": true,
-      "aliases": ["智能体", "Agent Loop", "Harness"],
+      "aliases": [
+        "智能体",
+        "Agent Loop",
+        "Harness"
+      ],
       "one_liner": "给大模型装上手脚（工具）、眼睛（环境反馈）和记事本（记忆），让它能围绕目标多步自主完成任务。",
       "mechanism": "本质上是一个由大模型驱动的「观察 → 规划 → 调用工具 → 读取结果 → 决定继续还是停止」的执行循环。真正决定生产级 Agent 好不好用的，往往不只是底层模型，还有外层的权限边界、超时幂等、止损规则和可观测性（常被称为 Agent Harness）。",
       "versus": "对比 Workflow（固定工作流）：Workflow 是人提前画好 if/else 流程图，确定性高；Agent 由模型根据现场反馈动态决定下一步，灵活但更需要验收与护栏。",
       "examples": "Claude Code、Codex、OpenHands、Devin",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "企业 Agent"
+      ]
     },
     {
       "id": "mcp",
@@ -128,12 +257,19 @@
       "en": "Model Context Protocol",
       "category": "agent",
       "hot": true,
-      "aliases": ["Model Context Protocol", "AI 的 USB-C"],
+      "aliases": [
+        "Model Context Protocol",
+        "AI 的 USB-C"
+      ],
       "one_liner": "AI 世界的「USB-C 接口」：把数据库、GitHub、飞书、本地文件等外部工具统一成一套标准插口。",
       "mechanism": "由 Anthropic 发起并迅速成为行业事实标准。以前每换一个 AI 应用就要重新写一遍 Slack、Jira、Postgres 的胶水代码（M × N 复杂度）；有了 MCP 后，工具方只需实现一个 MCP Server，任何支持 MCP 的客户端（IDE、桌面助手、Agent 框架）都能即插即用。",
       "versus": "对比 Function Calling：Function Calling 是「模型如何决定调一个函数」的底层能力；MCP 是「客户端与外部工具服务之间如何发现工具、传参、鉴权和通信」的标准化协议。",
       "examples": "GitHub MCP、Playwright MCP、Postgres MCP、飞书 / Notion MCP",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "企业 Agent"
+      ]
     },
     {
       "id": "agent-skills",
@@ -142,26 +278,20 @@
       "en": "Reusable Agent Skills (SKILL.md)",
       "category": "agent",
       "hot": true,
-      "aliases": ["SKILL.md", "SOP", "可复用工作流"],
+      "aliases": [
+        "SKILL.md",
+        "SOP",
+        "可复用工作流"
+      ],
       "one_liner": "把团队的「标准作业程序（SOP）」打包成一个轻量文件夹，让 Agent 按需加载并照章办事。",
       "mechanism": "通过一份结构化的 `SKILL.md`（外加可选脚本和参考文档），把某类高频任务的触发条件、检查步骤、边界约束和输出格式沉淀下来。Agent 启动时只读极短的技能摘要，真正命中任务时才按需加载全文，既省上下文 Token 又能跨项目复用经验。",
       "versus": "对比 MCP：MCP 负责提供「工具和手脚」（能查什么、能改什么）；Skills 负责提供「方法论和步骤」（按什么顺序查、什么时候该停下来问人）。两者互补。",
       "examples": "Anthropic Agent Skills 规范、代码审查 Skill、自动化发布 Skill",
-      "added_at": "2026-12-17"
-    },
-    {
-      "id": "tool-use",
-      "name": "Tool Use / Function Calling",
-      "zh": "工具调用 / 函数调用",
-      "en": "Tool Use & Structured Function Calling",
-      "category": "agent",
-      "hot": false,
-      "aliases": ["Function Calling", "JSON Schema", "外部能力接入"],
-      "one_liner": "让模型不再只输出聊天文本，而是能按严格参数格式发出「请帮我查订单 / 跑命令」的结构化请求。",
-      "mechanism": "开发者把可用工具的名称、用途和 JSON Schema 参数定义放进请求；模型判断需要外部信息或动作时，输出结构化的调用指令，由宿主程序真正执行代码并把返回结果喂回模型继续推理。",
-      "versus": "工程实践中最容易踩的坑是「工具参数过多过杂」：一次给模型塞 50 把工具，选错率和幻觉率会飙升，通常要精简工具面或分层按需暴露。",
-      "examples": "查天气/工单、执行 Bash、读写数据库、发邮件",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "企业 Agent"
+      ]
     },
     {
       "id": "multi-agent",
@@ -170,12 +300,21 @@
       "en": "Multi-Agent Systems",
       "category": "agent",
       "hot": true,
-      "aliases": ["Subagent", "Swarm", "Orchestration", "多代理"],
+      "aliases": [
+        "Subagent",
+        "Swarm",
+        "Orchestration",
+        "多代理"
+      ],
       "one_liner": "把一个复杂大活拆给多个角色不同的 Agent 并行分头干，再由协调者汇总验收。",
       "mechanism": "当单个 Agent 上下文被海量文件塞爆、或者需要「写代码」与「独立审查」视角隔离时，主协调者（Coordinator）会派生多个子 Agent（Worker）在独立上下文或独立 Git Worktree 中并行作业，最后通过明确契约合入并集成测试。",
       "versus": "不要为了酷炫而上多 Agent：如果单 Agent + 清晰工具链就能稳定解决，多 Agent 只会增加通信损耗、Token 成本和状态同步风险；它最适合「可并行拆解」或「需要上下文隔离」的大型任务。",
       "examples": "Claude Code Subagents / Swarms、LangGraph、CrewAI、AutoGen",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "复杂任务编排"
+      ]
     },
     {
       "id": "computer-use",
@@ -184,12 +323,41 @@
       "en": "Computer Use & GUI Agents",
       "category": "agent",
       "hot": true,
-      "aliases": ["CUA", "Browser Agent", "RPA 升级版"],
+      "aliases": [
+        "CUA",
+        "Browser Agent",
+        "RPA 升级版"
+      ],
       "one_liner": "像真人一样看屏幕截图、动鼠标、敲键盘，直接操作没有开放 API 的桌面软件和网页。",
       "mechanism": "依托多模态视觉理解能力，模型持续观察屏幕画面，定位按钮/输入框坐标并输出点击、滚动、输入等键鼠动作序列，打通传统企业 ERP、财务后台、浏览器审批等「无 API 孤岛」。",
       "versus": "对比传统 RPA：传统 RPA 依赖写死的 DOM 选择器或固定像素坐标，网页一改版就全挂；GUI Agent 能看懂界面语义自我适应，但速度更慢、需要更严格的沙箱与人工确认机制。",
       "examples": "Claude Computer Use、OpenAI Operator / CUA、UI-TARS、Browser Use",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "桌面 / 浏览器 Agent"
+      ]
+    },
+    {
+      "id": "tool-use",
+      "name": "Tool Use / Function Calling",
+      "zh": "工具调用 / 函数调用",
+      "en": "Tool Use & Structured Function Calling",
+      "category": "agent",
+      "hot": false,
+      "aliases": [
+        "Function Calling",
+        "JSON Schema",
+        "外部能力接入"
+      ],
+      "one_liner": "让模型不再只输出聊天文本，而是能按严格参数格式发出「请帮我查订单 / 跑命令」的结构化请求。",
+      "mechanism": "开发者把可用工具的名称、用途和 JSON Schema 参数定义放进请求；模型判断需要外部信息或动作时，输出结构化的调用指令，由宿主程序真正执行代码并把返回结果喂回模型继续推理。",
+      "versus": "工程实践中最容易踩的坑是「工具参数过多过杂」：一次给模型塞 50 把工具，选错率和幻觉率会飙升，通常要精简工具面或分层按需暴露。",
+      "examples": "查天气/工单、执行 Bash、读写数据库、发邮件",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本大模型",
+        "AI 编程"
+      ]
     },
     {
       "id": "react",
@@ -198,12 +366,19 @@
       "en": "Reasoning + Acting",
       "category": "agent",
       "hot": false,
-      "aliases": ["Thought-Action-Observation", "Agent 经典范式"],
+      "aliases": [
+        "Thought-Action-Observation",
+        "Agent 经典范式"
+      ],
       "one_liner": "现代 AI Agent 最经典的底层循环：先想一步（Reason），再做一步（Act），看完结果再想下一步。",
       "mechanism": "由普林斯顿与 Google 于 2022 年提出，把模型的内部思维链（Thought）与外部工具动作（Action）以及环境返回的观察结果（Observation）交错写进同一条轨迹，大幅减少了纯靠脑补导致的事实幻觉。",
       "versus": "对比 Plan-and-Execute（先全盘规划再执行）：ReAct 步步为营、容错率高，适合探索型任务；缺点是步数多了容易打转，必须配好最大步数与停止条件。",
       "examples": "几乎所有主流 Agent 框架的默认执行循环",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "企业 Agent"
+      ]
     },
     {
       "id": "a2a",
@@ -212,12 +387,18 @@
       "en": "Agent-to-Agent Protocol",
       "category": "agent",
       "hot": false,
-      "aliases": ["Agent Card", "跨组织 Agent 通信"],
+      "aliases": [
+        "Agent Card",
+        "跨组织 Agent 通信"
+      ],
       "one_liner": "如果说 MCP 是「Agent 连工具」，那 A2A 就是「一个公司的 Agent 怎么和另一个 Agent 派活协作」。",
       "mechanism": "由 Google 联合多家厂商推出的开放协议。每个 Agent 通过一份标准 `Agent Card` 声明自己擅长什么能力、支持什么鉴权和输入输出格式；其他 Agent 可以发现它、异步委派长耗时任务并流式接收进度与产物，而无需暴露彼此内部提示词或工具实现。",
       "versus": "对比 MCP：MCP 偏向垂直集成（Agent ↔ 数据源/工具），A2A 偏向水平协作（Agent ↔ Agent），两者在大型企业架构中通常配合使用。",
       "examples": "跨部门招聘/审批/客服 Agent 协作",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "跨系统 Agent"
+      ]
     },
     {
       "id": "context-engineering",
@@ -226,12 +407,20 @@
       "en": "Context Engineering",
       "category": "context",
       "hot": true,
-      "aliases": ["上下文管理", "Prompt Engineering 演进", "上下文压缩"],
+      "aliases": [
+        "上下文管理",
+        "Prompt Engineering 演进",
+        "上下文压缩"
+      ],
       "one_liner": "从「琢磨怎么写好一句话提示词」，升级为「系统化设计每一步送进模型窗口里的全部信息」。",
       "mechanism": "在真实 Agent 系统里，模型上下文里同时挤着系统指令、工具定义、RAG 检索片段、历史对话和长长的工具报错日志。上下文工程研究如何动态写入、按需筛选、适时压缩（Compaction）和隔离上下文，让模型在每一步都恰好看到「最相关且不互相打架的最小信息集」。",
       "versus": "对比 Prompt Engineering：提示词工程关注单轮对话里的措辞技巧；上下文工程是系统架构问题——决定在 100 轮 Agent 循环里什么该留、什么该摘要、什么该卸载到文件系统。",
       "examples": "Claude Code 自动 `/compact`、Manus 文件系统外置状态、动态工具加载",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "AI 编程",
+        "企业 Agent"
+      ]
     },
     {
       "id": "rag",
@@ -240,12 +429,20 @@
       "en": "Retrieval-Augmented Generation",
       "category": "context",
       "hot": true,
-      "aliases": ["知识库问答", "混合检索", "Rerank"],
+      "aliases": [
+        "知识库问答",
+        "混合检索",
+        "Rerank"
+      ],
       "one_liner": "让大模型「开卷考试」：先从企业文档库里翻出相关段落，再让模型照着原文回答。",
       "mechanism": "标准链路包含文档解析与切分（Chunking）、向量/关键词混合检索（Hybrid Search）、重排（Rerank）以及上下文拼接生成。相比微调模型权重，RAG 更新知识只需重新入库文档、无需重训模型，且更容易附带原文出处供人工核查。",
       "versus": "对比直接塞进长上下文：百万 Token 窗口虽然能整本塞进去，但延迟高、费用贵、海量文档（如全公司 10 万份 Wiki）依然放不下；生产环境主流是「RAG 粗筛 + 较大上下文精读」。",
       "examples": "企业内部知识库、客服制度问答、代码库语义检索",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "企业知识库",
+        "文本大模型"
+      ]
     },
     {
       "id": "agentic-rag",
@@ -254,12 +451,20 @@
       "en": "Agentic Retrieval-Augmented Generation",
       "category": "context",
       "hot": false,
-      "aliases": ["多跳检索", "自主搜索", "Deep Research"],
+      "aliases": [
+        "多跳检索",
+        "自主搜索",
+        "Deep Research"
+      ],
       "one_liner": "不再只查一次就硬答，而是让 Agent 像研究员一样自己改写关键词、查完不够再追查几轮。",
       "mechanism": "传统 RAG 是一次性的「问一句 → 检索 Top-5 → 生成」，遇到跨文档对比或歧义问法很容易漏关键信息。Agentic RAG 把检索、grep、读完整章节、查 SQL 都包装成工具，由模型自主评估「手头证据够不够」，不够就拆分子问题继续查。",
       "versus": "对比传统 RAG：复杂问题准确率显著更高，但响应时间更长、Token 消耗更大；适合深度研报、代码排障和复杂分析，不适合毫秒级简单 FAQ。",
       "examples": "OpenAI / Gemini Deep Research、Claude Code 的 Grep + Read 代码探索",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "深度研究",
+        "AI 编程"
+      ]
     },
     {
       "id": "embedding",
@@ -268,12 +473,20 @@
       "en": "Vector Embeddings",
       "category": "context",
       "hot": false,
-      "aliases": ["语义向量", "余弦相似度", "向量数据库"],
+      "aliases": [
+        "语义向量",
+        "余弦相似度",
+        "向量数据库"
+      ],
       "one_liner": "把一句话、一段代码或一张图翻译成一串「语义坐标」，意思越接近的内容在空间里离得越近。",
       "mechanism": "通过专门的 Embedding 模型把非结构化数据映射为高维浮点数数组（如 1024 维向量）。这样即使用户搜「电脑连不上投影」，也能通过向量距离匹配到文档里写的「会议室 HDMI 信号异常」，突破纯关键字精确匹配的局限。",
       "versus": "向量检索并非万能：对于精准型号、订单号、函数名、报错码（如 `ERR_CONNECTION_RESET`），传统关键词检索（BM25）远比纯向量准确，所以工程上普遍用「BM25 + 向量」混合检索。",
       "examples": "BGE、Qwen3-Embedding、OpenAI text-embedding-3、Milvus / Qdrant / pgvector",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "RAG 检索",
+        "多模态对齐"
+      ]
     },
     {
       "id": "agent-memory",
@@ -282,12 +495,20 @@
       "en": "Short-Term & Long-Term Agent Memory",
       "category": "context",
       "hot": false,
-      "aliases": ["长期记忆", "Episodic Memory", "Mem0"],
+      "aliases": [
+        "长期记忆",
+        "Episodic Memory",
+        "Mem0"
+      ],
       "one_liner": "解决大模型「关掉窗口就失忆」的问题，让它跨会话记住你的偏好、项目规范和历史踩坑。",
       "mechanism": "通常分为三层：工作记忆（当前对话窗口）、情节记忆（过往任务轨迹与纠错经验）和语义记忆（持久化的用户偏好、事实档案）。工程上核心难点不是「存进去」，而是「避免过时记忆污染当前决策」以及「精准召回与遗忘更新」。",
       "versus": "对比普通对话历史：把 100 天前的聊天记录全塞进上下文会拖垮推理且自相矛盾；好的记忆系统需要定期提炼、去重和版本覆盖。",
       "examples": "ChatGPT Memory、Claude `CLAUDE.md` / Auto Memory、Mem0、Letta",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "个人助手",
+        "AI 编程"
+      ]
     },
     {
       "id": "lost-in-the-middle",
@@ -296,12 +517,20 @@
       "en": "Lost in the Middle Phenomenon",
       "category": "context",
       "hot": false,
-      "aliases": ["有效上下文长度", "Needle in a Haystack", "上下文衰减"],
+      "aliases": [
+        "有效上下文长度",
+        "Needle in a Haystack",
+        "上下文衰减"
+      ],
       "one_liner": "模型号称支持百万上下文，不代表每个位置都同样靠谱——夹在超长文本正中间的关键信息最容易被漏看。",
       "mechanism": "斯坦福等机构研究发现，Transformer 注意力机制对输入开头和结尾的信息最为敏感，而当关键证据被埋在大量干扰段落中间时，准确率会出现明显的 U 型凹陷（尽管新一代模型在持续缓解，长输入下的注意力稀释依然存在）。",
       "versus": "工程启示：「标称上下文长度 ≠ 有效推理长度」。把最重要的约束和最高相关度片段放在提示词开头或末尾，比盲目把所有材料一股脑塞进去更有效。",
       "examples": "RULER 长上下文评测、RAG 重排后首尾放置策略",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "长文本",
+        "RAG 检索"
+      ]
     },
     {
       "id": "rlvr",
@@ -310,26 +539,21 @@
       "en": "Reinforcement Learning with Verifiable Rewards",
       "category": "infra",
       "hot": true,
-      "aliases": ["RLHF", "GRPO", "后训练", "强化学习"],
+      "aliases": [
+        "RLHF",
+        "GRPO",
+        "后训练",
+        "强化学习"
+      ],
       "one_liner": "不再靠人类主观打分教模型，而是用「代码能不能跑通、数学题算得对不对」这类客观裁判大规模训练模型。",
       "mechanism": "早期对齐靠 RLHF（人类偏好打分），成本高且容易学会「讨好人类但答错题」。RLVR 把单元测试、编译器、数学验证器直接当成奖励函数，配合 GRPO 等省显存算法（无需单独训练庞大的 Critic 模型），让模型通过海量自主试错涌现出反思、回溯与长链推理能力。",
       "versus": "对比监督微调（SFT）：SFT 是「照着标准答案抄作业」，容易死记硬背；RLVR 是「做题对答案自己悟出解题思路」，泛化能力强得多。",
       "examples": "DeepSeek-R1（GRPO）、OpenAI 推理模型、编程 Agent 强化学习环境",
-      "added_at": "2026-12-17"
-    },
-    {
-      "id": "distillation",
-      "name": "模型蒸馏",
-      "zh": "知识蒸馏",
-      "en": "Knowledge Distillation",
-      "category": "infra",
-      "hot": false,
-      "aliases": ["Teacher-Student", "小模型提效", "合成数据"],
-      "one_liner": "让一个超强的「老师大模型」批量做示范、写推理过程，专门用来把一个又快又便宜的「学生小模型」教聪明。",
-      "mechanism": "通过强模型生成高质量思维链、代码轨迹或输出概率分布（Logits），再用这些合成数据训练参数量小得多的学生模型。这样学生模型在特定领域（如数学、代码、工单抽取）能逼近大模型的表现，而部署成本和延迟只有零头。",
-      "versus": "在企业落地中，「强模型做数据飞轮 + 蒸馏小模型上线跑高频流量」是平衡效果与成本最经典的工程套路之一。",
-      "examples": "DeepSeek-R1-Distill 系列、各家 Flash / Mini / Lite 型号",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本推理模型",
+        "视频/多模态后训练"
+      ]
     },
     {
       "id": "kv-cache",
@@ -338,12 +562,64 @@
       "en": "KV Cache, Prefill & Decode Phases",
       "category": "infra",
       "hot": true,
-      "aliases": ["TTFT", "TPOT", "Prompt Caching", "显存瓶颈"],
+      "aliases": [
+        "TTFT",
+        "TPOT",
+        "Prompt Caching",
+        "显存瓶颈"
+      ],
       "one_liner": "决定大模型「为什么先等半天（首字延迟），然后开始刷刷往外吐字」的底层推理机制。",
       "mechanism": "LLM 推理分两步：① **Prefill（预填充）**：一次性并行读完你输入的全部提示词，决定首字时间（TTFT），吃计算；② **Decode（解码）**：逐字吐出回答，决定吐字速度（TPOT），吃显存带宽。为避免每吐一个字都重算前面所有词的注意力，引擎会把中间的 Key/Value 矩阵存进显存，这就是 **KV Cache**。",
       "versus": "工程上为什么各大 API 都力推 **Prompt Caching（前缀缓存）**？因为只要系统提示词和工具定义前缀保持完全不变，服务端就能直接复用现成的 KV Cache，首字速度和费用直接腰斩甚至降 90%。",
       "examples": "vLLM PagedAttention、SGLang RadixAttention、各家 API Prompt Caching",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本大模型",
+        "实时语音"
+      ]
+    },
+    {
+      "id": "flow-matching",
+      "name": "Flow Matching",
+      "zh": "流匹配生成",
+      "en": "Flow Matching / Rectified Flow",
+      "category": "infra",
+      "hot": true,
+      "aliases": [
+        "Rectified Flow",
+        "扩散升级版",
+        "少步高清生成"
+      ],
+      "one_liner": "新一代视频与图片模型的生成算法：把原本弯弯曲曲的「去噪折线」拉成一条直线，步数更少、出图出片更快更稳。",
+      "mechanism": "传统扩散模型（DDPM）从纯噪声走到清晰画面要走几十上百步弯曲轨迹，训练和采样都很慢。Flow Matching（常结合 Rectified Flow）直接学习从噪声分布指向真实数据分布的「直线速度场」，配合蒸馏后往往只需十几步甚至几步就能生成高动态、高一致性的画面。",
+      "versus": "对比传统 DDPM 扩散：两者视觉上都是「从噪声变清晰」，但 Flow Matching 训练目标更简洁、高分辨率下更稳定，已经成为 Seedance、Flux、SD3、即梦 Seedream 等现代视觉模型的主流标配。",
+      "examples": "Seedance、Flux.1、Stable Diffusion 3、即梦 Seedream、Wan 2.x",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "视频模型",
+        "图片模型"
+      ]
+    },
+    {
+      "id": "distillation",
+      "name": "模型蒸馏",
+      "zh": "知识蒸馏",
+      "en": "Knowledge Distillation",
+      "category": "infra",
+      "hot": false,
+      "aliases": [
+        "Teacher-Student",
+        "小模型提效",
+        "合成数据"
+      ],
+      "one_liner": "让一个超强的「老师大模型」批量做示范、写推理过程，专门用来把一个又快又便宜的「学生小模型」教聪明。",
+      "mechanism": "通过强模型生成高质量思维链、代码轨迹或输出概率分布（Logits），再用这些合成数据训练参数量小得多的学生模型。这样学生模型在特定领域（如数学、代码、工单抽取）能逼近大模型的表现，而部署成本和延迟只有零头。",
+      "versus": "在企业落地中，「强模型做数据飞轮 + 蒸馏小模型上线跑高频流量」是平衡效果与成本最经典的工程套路之一。",
+      "examples": "DeepSeek-R1-Distill 系列、各家 Flash / Mini / Lite 型号",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本 / 视频高速版"
+      ]
     },
     {
       "id": "quantization",
@@ -352,12 +628,275 @@
       "en": "Model Quantization",
       "category": "infra",
       "hot": false,
-      "aliases": ["FP8", "INT4", "AWQ", "GGUF", "端侧部署"],
+      "aliases": [
+        "FP8",
+        "INT4",
+        "AWQ",
+        "GGUF",
+        "端侧部署"
+      ],
       "one_liner": "给模型权重「高精度瘦身」：用更少的比特位存数字，换取显存减半、速度翻倍，同时尽量不掉智商。",
       "mechanism": "模型训练通常用 16 位浮点数（BF16/FP16），推理时把权重压缩到 8 位（FP8/INT8）甚至 4 位（INT4/NF4/GGUF），显存占用直接降到原来的 1/2 到 1/4，也让原本需要多张 H100 的模型能跑在单卡甚至个人 MacBook 上。",
       "versus": "实测经验：现代原生 FP8 量化几乎无损；INT4 在普通对话上观感接近，但在精细代码生成、数学计算和严格 JSON 遵循上可能会出现微妙退化，上线前务必拿真实业务样本做回归。",
       "examples": "FP8 原生推理、AWQ / GPTQ、llama.cpp GGUF（Q4_K_M / Q8_0）",
-      "added_at": "2026-12-17"
+      "added_at": "2026-12-17",
+      "used_in": [
+        "文本 / 图片 / 视频部署"
+      ]
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "zh": "低秩适配微调",
+      "en": "Low-Rank Adaptation",
+      "category": "infra",
+      "hot": false,
+      "aliases": [
+        "QLoRA",
+        "风格插件",
+        "轻量化微调",
+        "外挂权重"
+      ],
+      "one_liner": "不动原大模型庞大的主体权重，只在旁边外挂一对很小的「补丁矩阵」，花极少显存就能教会它新画风或专有技能。",
+      "mechanism": "全量微调一个大模型需要动辄几十张 GPU。LoRA 冻结原始权重，在关键线性层旁路引入两个低秩小矩阵（参数量往往不到原模型的 1%），训练完产出一个几十 MB 到几百 MB 的独立小文件，推理时可随时热插拔或合并进原模型。",
+      "versus": "在生图/视频圈，LoRA 常被用来固定某个人物 IP、特定画风或产品外观；在文本工程中，则常用于让小模型稳定遵循某套专有输出格式，但补充动态事实知识仍优先用 RAG。",
+      "examples": "Flux / SD 风格与人物 LoRA、Qwen / Llama 垂直领域 QLoRA 微调",
+      "added_at": "2026-12-17",
+      "used_in": [
+        "图片模型",
+        "垂直微调"
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "key": "video",
+      "label": "视频模型",
+      "section": "china",
+      "models": "Seedance（即梦） · Sora · 可灵 Kling · Veo · Wan",
+      "tagline": "很多人只知道输入文字或首帧就能出大片，其实一段 5–10 秒的连贯视频，背后是「压缩 → 时空生成 → 语义对齐 → 物理与加速」四层技术协同的结果。",
+      "steps": [
+        {
+          "stage": "01 时空压缩",
+          "title": "把高清视频压进低维潜空间",
+          "desc": "直接算原始像素算力会爆炸。像 Seedance 这类模型先用自研 3D 因果 VAE，在宽、高、时间轴三个维度把视频压成紧凑潜变量，生成完再解码还原成 1080p 画面。",
+          "terms": [
+            "vae"
+          ]
+        },
+        {
+          "stage": "02 主干生成",
+          "title": "DiT + Flow Matching 算出连贯运动",
+          "desc": "在潜空间里，用 DiT（扩散 Transformer）做全局时空注意力，再配合 Flow Matching（流匹配）走更直的去噪路径，才能撑住大幅度运镜、多镜头切换和人物一致性。",
+          "terms": [
+            "dit",
+            "flow-matching"
+          ]
+        },
+        {
+          "stage": "03 语义与音画",
+          "title": "听懂复杂提示词并联合生成声音",
+          "desc": "靠多模态大模型把中英文描述、参考图、首尾帧对齐到潜空间；支持原生音效/口型的视频模型还会把音频编码进同一套时空序列做音画同步。",
+          "terms": [
+            "multimodal",
+            "audio-codec"
+          ]
+        },
+        {
+          "stage": "04 物理与加速",
+          "title": "让动作讲物理、出片不用等太久",
+          "desc": "通过强化学习后训练（人类偏好 + 运动一致性奖励）与世界模型先验减少穿模变形，再用模型蒸馏和 FP8 量化把采样步数和生成时间压到可商用。",
+          "terms": [
+            "world-model",
+            "jepa",
+            "distillation",
+            "quantization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text",
+      "label": "文本与推理模型",
+      "section": "global",
+      "models": "DeepSeek-V3/R1 · Qwen · Claude · GPT · Gemini",
+      "tagline": "日常聊天、写方案和做复杂推理的文本大模型，背后核心是在「知识容量、推理深度、响应速度与调用成本」之间做架构和工程平衡。",
+      "steps": [
+        {
+          "stage": "01 稀疏架构",
+          "title": "MoE 做到大容量与低算力兼得",
+          "desc": "用混合专家架构（MoE）把总参数做到千亿级，但每个字只唤醒极少部分专家，兼顾知识广度与推理吞吐。",
+          "terms": [
+            "moe",
+            "diffusion-llm"
+          ]
+        },
+        {
+          "stage": "02 变聪明",
+          "title": "RLVR 后训练 + 慢思考（测试时计算）",
+          "desc": "用代码单测、数学对错等可验证奖励做大规模强化学习（RLVR/GRPO），让模型面对难题懂得先在思维链里拆解验算，再给最终答案。",
+          "terms": [
+            "rlvr",
+            "test-time-compute",
+            "distillation"
+          ]
+        },
+        {
+          "stage": "03 读得准",
+          "title": "长上下文 + 检索避免胡编",
+          "desc": "面对企业私有文档和超长输入，结合 Embedding 混合检索（RAG）与合理位置排布，缓解长文中间遗忘现象。",
+          "terms": [
+            "rag",
+            "embedding",
+            "lost-in-the-middle"
+          ]
+        },
+        {
+          "stage": "04 跑得快",
+          "title": "KV Cache、前缀缓存与 FP8 量化",
+          "desc": "拆分 Prefill（首字延迟）和 Decode（吐字速度）两阶段优化，配合 KV Cache 复用和 FP8/INT4 量化把 API 成本打下来。",
+          "terms": [
+            "kv-cache",
+            "quantization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "image",
+      "label": "图片生成模型",
+      "section": "papers",
+      "models": "Flux · 即梦 Seedream · Midjourney · Nano Banana / Imagen",
+      "tagline": "现代生图模型早已摆脱「手画歪、字乱码」的早期阶段，关键在于底层的视觉编码、语义理解与可控微调全面升级。",
+      "steps": [
+        {
+          "stage": "01 潜空间",
+          "title": "高通道 VAE 守住文字与细节锐度",
+          "desc": "高通道数 VAE 决定海报小字、皮肤纹理和材质光影会不会在压缩重建时糊掉。",
+          "terms": [
+            "vae"
+          ]
+        },
+        {
+          "stage": "02 扩散生成",
+          "title": "MMDiT + Flow Matching 提速提质",
+          "desc": "把文字 Token 和图像 Patch 放进同一套多模态 Transformer（MMDiT）双向交互，用 Flow Matching 少步收敛出图。",
+          "terms": [
+            "dit",
+            "flow-matching"
+          ]
+        },
+        {
+          "stage": "03 指令与改图",
+          "title": "原生多模态听懂多轮局部修改",
+          "desc": "结合原生多模态理解能力，直接看懂参考图和中文排版要求，支持「把杯子换成玻璃的、字体改小一点」这类精准编辑。",
+          "terms": [
+            "multimodal"
+          ]
+        },
+        {
+          "stage": "04 风格可控",
+          "title": "LoRA 外挂固定画风与角色 IP",
+          "desc": "通过轻量 LoRA 权重在不重训基座的前提下，低成本锁定品牌视觉风格、电商商品外观或固定角色形象。",
+          "terms": [
+            "lora",
+            "quantization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio",
+      "label": "实时语音模型",
+      "section": "opensource",
+      "models": "Qwen-Omni · 豆包实时语音 · GPT-4o Realtime · Moshi",
+      "tagline": "为什么新一代语音 AI 能像真人打电话一样随时插话、听出情绪，而不再是「说完等 3 秒再机械播报」？核心在端到端语音建模。",
+      "steps": [
+        {
+          "stage": "01 声波分词",
+          "title": "Audio Codec / RVQ 把声音变成 Token",
+          "desc": "不再只靠语音转文字丢失情绪，而是把声波实时压缩成保留语调、停顿、笑声的离散音频 Token。",
+          "terms": [
+            "audio-codec"
+          ]
+        },
+        {
+          "stage": "02 原生理解",
+          "title": "全模态统一模型直接听声辨意",
+          "desc": "在同一个原生多模态模型里直接处理音频、画面与文本，一句话说完就能同步决定语气、情绪和回复内容。",
+          "terms": [
+            "multimodal"
+          ]
+        },
+        {
+          "stage": "03 低延迟流式",
+          "title": "KV Cache + 量化压进 300ms 响应",
+          "desc": "边听边增量更新 KV Cache，结合小参数/MoE 激活和量化加速，把端到端首响压到接近人类对话节拍。",
+          "terms": [
+            "kv-cache",
+            "moe",
+            "quantization"
+          ]
+        },
+        {
+          "stage": "04 接外部能力",
+          "title": "边聊边调工具查业务数据",
+          "desc": "在语音对话过程中异步触发 Tool Use 或 MCP 工具查询日程、订单和知识库，兼顾自然交互与业务准确度。",
+          "terms": [
+            "tool-use",
+            "mcp"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "agent-app",
+      "label": "AI 编程与 Agent",
+      "section": "community",
+      "models": "Claude Code · Cursor · Codex · Manus · OpenHands",
+      "tagline": "能自己读仓库、改代码、跑测试、修 Bug 的 Agent，真正拉开差距的往往不只是底座模型，而是外层一整套工程编排体系。",
+      "steps": [
+        {
+          "stage": "01 执行循环",
+          "title": "ReAct 驱动「思考 → 动手 → 验结果」",
+          "desc": "围绕目标不断循环：先规划下一步，再调工具看真实报错或输出，根据现场证据修正，直到满足验收或触发止损。",
+          "terms": [
+            "ai-agent",
+            "react",
+            "test-time-compute"
+          ]
+        },
+        {
+          "stage": "02 上下文治理",
+          "title": "Context Engineering + 检索 + 记忆",
+          "desc": "几十轮循环里最怕上下文塞爆和跑偏，需要 Agentic RAG 精准读代码、自动压缩历史以及跨会话项目记忆。",
+          "terms": [
+            "context-engineering",
+            "agentic-rag",
+            "agent-memory"
+          ]
+        },
+        {
+          "stage": "03 工具与 SOP",
+          "title": "Tool Use + MCP + Agent Skills",
+          "desc": "用 Tool Use / MCP 接通终端、Git、数据库与飞书，再用 Skills 把团队规范和审查步骤封装成可复用指令。",
+          "terms": [
+            "tool-use",
+            "mcp",
+            "agent-skills"
+          ]
+        },
+        {
+          "stage": "04 并行与界面",
+          "title": "Multi-Agent 分工 + Computer Use",
+          "desc": "大需求拆给多智能体隔离并行做，没有 API 的老系统则交给 GUI Agent 看屏幕操作，再由主控统一验收。",
+          "terms": [
+            "multi-agent",
+            "computer-use",
+            "a2a"
+          ]
+        }
+      ]
     }
   ]
 }

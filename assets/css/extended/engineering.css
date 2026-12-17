@@ -549,7 +549,8 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
 .radar-item[hidden],
 .radar-empty-filter[hidden],
 .radar-new[hidden],
-.glossary-card[hidden] {
+.glossary-card[hidden],
+.blueprint-panel[hidden] {
   display: none !important;
 }
 .radar-panel.is-wide { grid-column: 1 / -1; }
@@ -936,6 +937,138 @@ body.cmdk-open { overflow: hidden; }
 }
 .glossary-pill:hover small { color: inherit; opacity: 0.85; }
 
+/* Model Stack Blueprint Explorer (/glossary/ top) */
+.blueprint-section {
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+.blueprint-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.blueprint-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.blueprint-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--content);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.blueprint-tab:hover {
+  border-color: var(--sec-color, var(--accent));
+  color: var(--sec-color, var(--accent));
+}
+.blueprint-tab.is-active {
+  background: var(--selected);
+  border-color: var(--sec-color, var(--accent));
+  color: var(--sec-color, var(--accent));
+}
+.blueprint-panel {
+  margin: 14px 0 16px;
+  padding: 18px 20px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--sec-color, var(--accent));
+  border-radius: 8px;
+}
+.blueprint-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.blueprint-models {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--primary);
+}
+.blueprint-models-label {
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sec-color, var(--accent)) 16%, transparent);
+  color: var(--sec-color, var(--accent));
+  font-weight: 600;
+}
+.blueprint-tagline {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--content);
+}
+.blueprint-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.blueprint-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 14px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.blueprint-stage {
+  font: 600 11px/1.3 var(--mono);
+  color: var(--sec-color, var(--accent));
+  letter-spacing: 0.03em;
+}
+.blueprint-step h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary);
+}
+.blueprint-step p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.blueprint-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.blueprint-term-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font: 500 11.5px/1.3 var(--mono);
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+.blueprint-term-chip:hover, .blueprint-term-chip:focus-visible {
+  border-color: var(--sec-color, var(--accent));
+  color: var(--sec-color, var(--accent));
+  background: var(--selected);
+}
+
 /* Glossary Dedicated Page (/glossary/) */
 .glossary-toolbar { padding: 18px 0 6px; }
 .glossary-meta-strip {
@@ -960,9 +1093,17 @@ body.cmdk-open { overflow: hidden; }
   scroll-margin-top: calc(var(--header-height) + 24px);
   transition: border-color 180ms, box-shadow 180ms;
 }
-.glossary-card:target {
+.glossary-card:target,
+.glossary-card.is-pulse {
   border-color: var(--sec-color, var(--accent));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sec-color, var(--accent)) 28%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sec-color, var(--accent)) 32%, transparent);
+}
+.glossary-card.is-pulse {
+  animation: term-pulse 1.2s ease-out;
+}
+@keyframes term-pulse {
+  0% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--sec-color, var(--accent)) 42%, transparent); }
+  100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sec-color, var(--accent)) 22%, transparent); }
 }
 .glossary-card-head {
   display: flex;
@@ -1069,13 +1210,36 @@ body.cmdk-open { overflow: hidden; }
   background: var(--code-bg);
   font: 12.5px var(--mono);
 }
+.glossary-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.glossary-used-in {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.used-in-label {
+  font: 500 11px/1.3 var(--mono);
+  color: var(--secondary);
+}
+.used-in-pill {
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sec-color, var(--accent)) 13%, transparent);
+  color: var(--sec-color, var(--accent));
+  font-weight: 500;
+}
 .glossary-aliases {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
 }
 .glossary-aliases span {
   padding: 2px 7px;
@@ -1310,6 +1474,7 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
   .radar-board { grid-template-columns: minmax(0, 1fr); }
   .radar-list.is-two-col { grid-template-columns: minmax(0, 1fr); }
   .glossary-grid { grid-template-columns: minmax(0, 1fr); }
+  .blueprint-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 675px) {
@@ -1376,6 +1541,8 @@ details.toc .inner { font-size: 15px; line-height: 1.9; }
   .radar-takeaway { font-size: 13px; }
   .footer-shortcuts { display: none; }
   .radar-toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+  .blueprint-steps { grid-template-columns: minmax(0, 1fr); }
+  .blueprint-panel { padding: 14px 14px 16px; }
 }
 
 @media (max-width: 360px) {

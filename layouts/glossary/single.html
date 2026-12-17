@@ -2,11 +2,18 @@
 {{- $g := site.Data.glossary -}}
 {{- $cats := cond (and $g $g.categories) $g.categories (slice) -}}
 {{- $terms := cond (and $g $g.terms) $g.terms (slice) -}}
+{{- $blueprints := cond (and $g $g.blueprints) $g.blueprints (slice) -}}
 {{- $catMap := dict -}}
 {{- range $cats }}{{ $catMap = merge $catMap (dict .key .label) }}{{ end -}}
+{{- $termNameMap := dict -}}
+{{- $termSecMap := dict -}}
 {{- $secMap := dict "frontier" "china" "agent" "global" "context" "papers" "infra" "opensource" -}}
 {{- $hotCount := 0 -}}
-{{- range $terms }}{{ if .hot }}{{ $hotCount = add $hotCount 1 }}{{ end }}{{ end -}}
+{{- range $terms -}}
+  {{- if .hot }}{{ $hotCount = add $hotCount 1 }}{{ end -}}
+  {{- $termNameMap = merge $termNameMap (dict .id .name) -}}
+  {{- $termSecMap = merge $termSecMap (dict .id (index $secMap .category | default "global")) -}}
+{{- end -}}
 
 <section class="notes-hero radar-hero" aria-labelledby="notes-heading">
   <div>
@@ -16,6 +23,70 @@
   </div>
   <canvas class="notes-wave" aria-hidden="true" data-topic="{{ .Params.plotStyle | default "ai-infra" }}"></canvas>
 </section>
+
+{{- if $blueprints }}
+<section class="blueprint-section" aria-labelledby="blueprint-heading">
+  <div class="blueprint-head">
+    <div>
+      <h2 id="blueprint-heading">模型技术栈透视：从常见产品反推底层技术</h2>
+      <p class="radar-note">很多人只知道用 Seedance 生成视频、用 DeepSeek 写方案，点开一类模型看清它背后的 4 步工程链路，点击术语胶囊直达下方精讲。</p>
+    </div>
+  </div>
+  <div class="blueprint-tabs" role="tablist" aria-label="按模型类型查看技术栈">
+    {{- range $idx, $bp := $blueprints }}
+    <button type="button"
+      class="blueprint-tab{{ if eq $idx 0 }} is-active{{ end }}"
+      role="tab"
+      id="bp-tab-{{ $bp.key }}"
+      aria-controls="bp-panel-{{ $bp.key }}"
+      aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+      data-blueprint-tab="{{ $bp.key }}"
+      data-section="{{ $bp.section }}">
+      <i class="sec-dot" aria-hidden="true"></i>{{ $bp.label }}
+    </button>
+    {{- end }}
+  </div>
+
+  {{- range $idx, $bp := $blueprints }}
+  <div class="blueprint-panel spotlight-card"
+       id="bp-panel-{{ $bp.key }}"
+       role="tabpanel"
+       aria-labelledby="bp-tab-{{ $bp.key }}"
+       data-blueprint-panel="{{ $bp.key }}"
+       data-section="{{ $bp.section }}"
+       {{ if ne $idx 0 }}hidden{{ end }}>
+    <div class="blueprint-intro">
+      <div class="blueprint-models">
+        <span class="blueprint-models-label">典型代表</span>
+        <span>{{ $bp.models }}</span>
+      </div>
+      <p class="blueprint-tagline">{{ $bp.tagline }}</p>
+    </div>
+    <ol class="blueprint-steps">
+      {{- range $bp.steps }}
+      <li class="blueprint-step">
+        <span class="blueprint-stage">{{ .stage }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .desc }}</p>
+        {{- with .terms }}
+        <div class="blueprint-terms">
+          {{- range . }}
+            {{- $tid := . -}}
+            {{- $tname := index $termNameMap $tid | default $tid -}}
+            {{- $tsec := index $termSecMap $tid | default "global" -}}
+            <a class="blueprint-term-chip" href="#{{ $tid }}" data-jump-term="{{ $tid }}" data-section="{{ $tsec }}">
+              <i class="sec-dot" aria-hidden="true"></i>{{ $tname }}
+            </a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
 
 <div class="radar-toolbar glossary-toolbar" data-glossary-toolbar>
   <div class="radar-filters" role="group" aria-label="按分类筛选术语">
@@ -32,7 +103,7 @@
   </div>
   <div class="radar-inline-search">
     {{ partial "icon.html" "search" }}
-    <input type="search" id="glossary-search-input" placeholder="搜索术语或别名（JEPA、世界模型、MCP…）" aria-label="搜索 AI 术语" autocomplete="off">
+    <input type="search" id="glossary-search-input" placeholder="搜索术语或别名（JEPA、Seedance、DiT、MCP…）" aria-label="搜索 AI 术语" autocomplete="off">
   </div>
 </div>
 
@@ -44,7 +115,7 @@
   {{- range $terms }}
     {{- $sec := index $secMap .category | default "global" -}}
     {{- $catLabel := index $catMap .category | default .category -}}
-    {{- $blob := lower (printf "%s %s %s %s %s %s %s" .name .zh .en (delimit (.aliases | default (slice)) " ") .one_liner .mechanism (.examples | default "")) -}}
+    {{- $blob := lower (printf "%s %s %s %s %s %s %s %s" .name .zh .en (delimit (.aliases | default (slice)) " ") (delimit (.used_in | default (slice)) " ") .one_liner .mechanism (.examples | default "")) -}}
     <article class="glossary-card spotlight-card" id="{{ .id }}" data-cat="{{ .category }}" data-hot="{{ if .hot }}true{{ else }}false{{ end }}" data-section="{{ $sec }}" data-glossary-search="{{ $blob }}">
       <header class="glossary-card-head">
         <div class="glossary-badges">
@@ -84,16 +155,24 @@
         {{- end }}
       </dl>
 
-      {{- with .aliases }}
-      <div class="glossary-aliases" aria-label="相关词">
-        {{- range . }}<span>{{ . }}</span>{{ end }}
-      </div>
-      {{- end }}
+      <footer class="glossary-card-foot">
+        {{- with .used_in }}
+        <div class="glossary-used-in">
+          <span class="used-in-label">常见于</span>
+          {{- range . }}<span class="used-in-pill">{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+        {{- with .aliases }}
+        <div class="glossary-aliases" aria-label="相关词">
+          {{- range . }}<span>{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </footer>
     </article>
   {{- end }}
 </div>
 
-<p class="radar-empty-filter" id="glossary-empty" hidden>没有找到匹配的术语，试试换个关键词（如 JEPA、世界模型、Agent、MoE）。</p>
+<p class="radar-empty-filter" id="glossary-empty" hidden>没有找到匹配的术语，试试换个关键词（如 JEPA、Seedance、DiT、Agent、MoE）。</p>
 
 {{- $plot := resources.Get "js/topic-plot.js" | minify | fingerprint }}
 <script defer src="{{ $plot.RelPermalink }}" integrity="{{ $plot.Data.Integrity }}"></script>
