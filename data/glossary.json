@@ -49,7 +49,7 @@
       "one_liner": "不让每个 token 都看全部历史，只按固定模式挑一部分连接，把长上下文的注意力开销从平方级压到近线性。",
       "mechanism": "标准注意力让每个 token 与全部历史两两计算，序列变长时开销按平方增长。稀疏注意力预先规定连接模式——只看最近窗口（滑动窗口）、按块分组（块稀疏）、或固定跨步与全局 token 采样——只对选中的 token 对做 QK 匹配与加权求和，其余位置直接省略或置零，复杂度降到接近线性。模式可静态固定，也可由训练学出。",
       "versus": "常见误区是把它当成纯粹“丢信息”的近似：多数实现靠局部窗口加少量全局 token 保住主干信息，代价是精确的长距离检索变弱。它和 KV Cache 优化也不同——稀疏注意力减少的是计算连接数，KV Cache 压缩减少的是显存占用与访存带宽，两者常叠加使用。",
-      "examples": "DeepSeek NSA / DSA、MiniMax 稀疏注意力架构、Longformer / BigBird、长视频 DiT 模型",
+      "examples": "Longformer / BigBird 的滑动窗口加全局 token；DeepSeek 稀疏注意力（DSA / NSA）用于长上下文推理降本提速；视频生成模型在百万级时空 token 序列上采用稀疏注意力维持画面细节一致性；MiniMax 重构 Attention 机制以大幅压低超长序列的显存与访存开销。",
       "match": {
         "ascii": [
           "sparse attention",

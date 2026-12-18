@@ -137,8 +137,8 @@ SYSTEM_PROMPT = """你是技术博客「zhliu's AI Blog」的编辑助手，负�
 
 严格输出一个 JSON 对象，不要包含 Markdown 代码块或任何额外文字：
 {
-  "title": "简明中文标题（保留 DeepSeek、Qwen、GLM、Kimi、LLM、Agent、RAG、MCP、vLLM 等专有词，不超过 36 字）",
-  "takeaway": "1-2 句中文工程提炼（55-110 字）：说清它发布了什么/解决什么问题，以及对工程实践的参考价值；信息不足时如实说明，绝不编造参数或结论。",
+  "title": "简明中文标题（保留 DeepSeek、Qwen、GLM、Kimi、LLM、Agent、RAG、MCP、vLLM 等专有词，不超过 38 字）",
+  "takeaway": "2-3 句高信息密度的中文工程提炼（90-165 字）：优先保留原文中的具体数字、参数规模、价格、延迟、开源协议或核心架构改动，讲清解决了什么问题及工程落地参考；原文未披露的指标如实说明，绝不编造。",
   "tags": ["1-2 个简短标签，如 DeepSeek、Qwen、开源、Agent、推理、多模态、评测、论文、工具链、安全"]
 }"""
 
@@ -665,8 +665,8 @@ def distill_with_llm(section_key: str, item: dict, api_key: str, base_url: str, 
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
         match = re.search(r"\{.*\}", content, flags=re.S)
         parsed = json.loads(match.group(0) if match else content)
-        title = clean_text(str(parsed.get("title") or ""), max_len=80)
-        takeaway = clean_text(str(parsed.get("takeaway") or ""), max_len=220)
+        title = clean_text(str(parsed.get("title") or ""), max_len=90)
+        takeaway = trim_sentence(str(parsed.get("takeaway") or ""), max_len=340)
         tags = [clean_text(str(t), max_len=16) for t in (parsed.get("tags") or []) if str(t).strip()][:2]
         if not title or not takeaway:
             return None
@@ -908,10 +908,10 @@ GLOSSARY_DISCOVER_PROMPT = """你是「zhliu's AI 工程雷达」的术语词典
   "category": "frontier | agent | guardrails | context | infra 五选一",
   "aliases": ["2-4 个简短相关词或别名，每项 2-16 字，不要拼长短语"],
   "used_in": ["1-2 个常见应用类别，如 文本大模型、视频模型、AI 编程、企业生产 Agent"],
-  "one_liner": "一句话说人话（30-60 字，以句号结尾）",
-  "mechanism": "核心原理（80-150 字，平实准确，以句号结尾）",
-  "versus": "对比与常见误区（60-120 字，以句号结尾）",
-  "examples": "简明列举 2-4 个代表模型或项目，用顿号分隔，不超过 55 字（不要写长句）"
+  "one_liner": "一句话说人话（35-65 字，以句号结尾）",
+  "mechanism": "核心原理（100-180 字，讲清机制与工程权衡，以句号结尾）",
+  "versus": "对比与常见误区（80-150 字，点出最容易混淆的概念，以句号结尾）",
+  "examples": "2-4 个具体代表案例（80-180 字），用分号隔开，每项写清「模型/项目 + 怎么用或解决了什么问题」，以句号结尾"
 }"""
 
 
@@ -1002,12 +1002,12 @@ def maybe_expand_glossary(
         zh = trim_sentence(str(parsed.get("zh") or name), max_len=40)
         en = trim_sentence(str(parsed.get("en") or ""), max_len=80)
         cat = str(parsed.get("category") or "").strip()
-        one_liner = trim_sentence(str(parsed.get("one_liner") or ""), max_len=140)
-        mechanism = trim_sentence(str(parsed.get("mechanism") or ""), max_len=360)
-        versus = trim_sentence(str(parsed.get("versus") or ""), max_len=280)
-        examples = trim_sentence(str(parsed.get("examples") or ""), max_len=160)
+        one_liner = trim_sentence(str(parsed.get("one_liner") or ""), max_len=180)
+        mechanism = trim_sentence(str(parsed.get("mechanism") or ""), max_len=480)
+        versus = trim_sentence(str(parsed.get("versus") or ""), max_len=360)
+        examples = trim_sentence(str(parsed.get("examples") or ""), max_len=360)
         raw_aliases = [re.sub(r"\s+", " ", str(a)).strip() for a in (parsed.get("aliases") or []) if str(a).strip()]
-        aliases = [a for a in raw_aliases if len(a) <= 26][:4]
+        aliases = [a for a in raw_aliases if len(a) <= 28][:4]
         used_in = [re.sub(r"\s+", " ", str(u)).strip() for u in (parsed.get("used_in") or []) if str(u).strip() and len(str(u).strip()) <= 18][:3]
 
         # Build safe auto-link match rules for the newly discovered term
