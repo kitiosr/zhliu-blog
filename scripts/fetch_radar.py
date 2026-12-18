@@ -182,6 +182,24 @@ def clean_text(raw: str, max_len: int = 240) -> str:
 TZ_CN = dt.timezone(dt.timedelta(hours=8))
 
 
+def trim_sentence(raw: str, max_len: int) -> str:
+    """Clean text and, if over max_len, trim cleanly at a sentence/clause boundary without awkward mid-word ellipsis."""
+    if not raw:
+        return ""
+    text = html.unescape(raw)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= max_len:
+        return text
+    window = text[:max_len]
+    for sep in ("。", "！", "？", "；", "、", "; ", ". "):
+        idx = window.rfind(sep)
+        if idx >= int(max_len * 0.45):
+            keep_sep = sep in ("。", "！", "？")
+            return window[: idx + (len(sep) if keep_sep else 0)].rstrip("；、,; ")
+    return clean_text(text, max_len=max_len)
+
+
 def parse_timestamp(raw: str) -> tuple[str, str]:
     """Parse an RSS/Atom/ISO timestamp into Beijing Time (date YYYY-MM-DD, published_at YYYY-MM-DD HH:MM).
     Clamps mislabeled future timestamps to current Beijing Time.
@@ -884,15 +902,16 @@ GLOSSARY_DISCOVER_PROMPT = """你是「zhliu's AI 工程雷达」的术语词典
 若确实值得收录，严格输出单个 JSON 对象（不要 Markdown 代码块）：
 {
   "id": "小写英文短横线 slug，如 speculative-decoding",
-  "name": "最常用简称或中文名（简短）",
+  "name": "最常用简称或中文名（简短，不超过 18 字）",
   "zh": "中文全称",
   "en": "English Full Name",
   "category": "frontier | agent | guardrails | context | infra 五选一",
-  "aliases": ["2-4 个相关词或别名"],
-  "one_liner": "一句话说人话（30-55 字）",
-  "mechanism": "核心原理（70-130 字，平实准确）",
-  "versus": "对比与常见误区（50-100 字）",
-  "examples": "典型代表项目、模型或场景"
+  "aliases": ["2-4 个简短相关词或别名，每项 2-16 字，不要拼长短语"],
+  "used_in": ["1-2 个常见应用类别，如 文本大模型、视频模型、AI 编程、企业生产 Agent"],
+  "one_liner": "一句话说人话（30-60 字，以句号结尾）",
+  "mechanism": "核心原理（80-150 字，平实准确，以句号结尾）",
+  "versus": "对比与常见误区（60-120 字，以句号结尾）",
+  "examples": "简明列举 2-4 个代表模型或项目，用顿号分隔，不超过 55 字（不要写长句）"
 }"""
 
 
@@ -979,15 +998,32 @@ def maybe_expand_glossary(
             return False
 
         slug = re.sub(r"[^a-z0-9-]+", "-", str(parsed.get("id") or "").strip().lower()).strip("-")
-        name = clean_text(str(parsed.get("name") or ""), max_len=40)
-        zh = clean_text(str(parsed.get("zh") or name), max_len=40)
-        en = clean_text(str(parsed.get("en") or ""), max_len=80)
+        name = trim_sentence(str(parsed.get("name") or ""), max_len=40)
+        zh = trim_sentence(str(parsed.get("zh") or name), max_len=40)
+        en = trim_sentence(str(parsed.get("en") or ""), max_len=80)
         cat = str(parsed.get("category") or "").strip()
-        one_liner = clean_text(str(parsed.get("one_liner") or ""), max_len=120)
-        mechanism = clean_text(str(parsed.get("mechanism") or ""), max_len=280)
-        versus = clean_text(str(parsed.get("versus") or ""), max_len=220)
-        examples = clean_text(str(parsed.get("examples") or ""), max_len=120)
-        aliases = [clean_text(str(a), max_len=32) for a in (parsed.get("aliases") or []) if str(a).strip()][:4]
+        one_liner = trim_sentence(str(parsed.get("one_liner") or ""), max_len=140)
+        mechanism = trim_sentence(str(parsed.get("mechanism") or ""), max_len=360)
+        versus = trim_sentence(str(parsed.get("versus") or ""), max_len=280)
+        examples = trim_sentence(str(parsed.get("examples") or ""), max_len=160)
+        raw_aliases = [re.sub(r"\s+", " ", str(a)).strip() for a in (parsed.get("aliases") or []) if str(a).strip()]
+        aliases = [a for a in raw_aliases if len(a) <= 26][:4]
+        used_in = [re.sub(r"\s+", " ", str(u)).strip() for u in (parsed.get("used_in") or []) if str(u).strip() and len(str(u).strip()) <= 18][:3]
+
+        # Build safe auto-link match rules for the newly discovered term
+        ascii_pats: list[str] = []
+        zh_pats: list[str] = []
+        for cand in (name, zh, en):
+            c = cand.strip()
+            if not c:
+                continue
+            if re.search(r"[\u4e00-\u9fff]", c) and len(c) >= 2:
+                if c not in zh_pats:
+                    zh_pats.append(c)
+            elif re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+\-]{2,30}", c):
+                cl = c.lower()
+                if cl not in ascii_pats:
+                    ascii_pats.append(cl)
 
         if (
             not slug
@@ -1011,10 +1047,12 @@ def maybe_expand_glossary(
             "hot": True,
             "auto_added": True,
             "aliases": aliases,
+            "used_in": used_in,
             "one_liner": one_liner,
             "mechanism": mechanism,
             "versus": versus,
             "examples": examples,
+            "match": {"ascii": ascii_pats[:3], "zh": zh_pats[:2]},
             "added_at": today,
         }
         terms.insert(0, new_term)
