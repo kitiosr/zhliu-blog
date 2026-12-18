@@ -32,9 +32,12 @@
   <div class="radar-meta">
     {{- with $item.date }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
     <span class="radar-source">{{ $item.source }}</span>
-    {{- range first 2 ($item.tags | default (slice)) }}<span class="radar-tag">{{ . }}</span>{{ end }}
+    {{- range first 2 ($item.tags | default (slice)) }}<button type="button" class="radar-tag" data-quick-filter="{{ . }}" title="按「{{ . }}」筛选">{{ . }}</button>{{ end }}
     <span class="radar-new" hidden>NEW</span>
     {{- with $item.metric }}<span class="radar-votes">{{ . }}</span>{{ end }}
+    <button type="button" class="radar-copy" aria-label="复制该条动态摘要与链接" title="复制摘要与链接（便于发群聊）" data-copy-item>
+      {{ partial "icon.html" "copy" }}
+    </button>
     <button type="button" class="radar-bookmark" aria-label="收藏该条目" aria-pressed="false" title="收藏 / 稍后读" data-bookmark-url="{{ $item.url }}">
       {{ partial "icon.html" "bookmark" }}
     </button>
@@ -55,7 +58,7 @@
       <a class="radar-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.extra_label | default "查看详情" }}{{ partial "icon.html" "arrow-up-right" }}</a>
     {{- end }}
     {{- range $matchedTerms }}
-      <a class="radar-term-ref" href="{{ printf "/glossary/#%s" .id | relLangURL }}" title="查看「{{ .name }}」术语科普">
+      <a class="radar-term-ref" href="{{ printf "/glossary/#%s" .id | relLangURL }}" data-glossary-pop="{{ .id }}" title="点击原地速查「{{ .name }}」">
         {{ partial "icon.html" "book-open" }}<span>{{ .name }}</span>
       </a>
     {{- end }}

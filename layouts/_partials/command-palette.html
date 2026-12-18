@@ -15,3 +15,46 @@
     </div>
   </div>
 </div>
+
+{{- if or .IsHome (eq .Type "radar") -}}
+{{- with site.Data.glossary -}}
+{{- $quickMap := dict -}}
+{{- $catLabel := dict -}}
+{{- range .categories }}{{ $catLabel = merge $catLabel (dict .key .label) }}{{ end -}}
+{{- $secMap := dict "frontier" "china" "agent" "global" "guardrails" "community" "context" "papers" "infra" "opensource" -}}
+{{- range .terms -}}
+  {{- $quickMap = merge $quickMap (dict .id (dict
+    "id" .id
+    "name" .name
+    "zh" .zh
+    "en" .en
+    "cat" (index $catLabel .category | default .category)
+    "sec" (index $secMap .category | default "global")
+    "one_liner" .one_liner
+    "versus" (.versus | default "")
+    "url" (printf "/glossary/#%s" .id | relLangURL)
+  )) -}}
+{{- end -}}
+<script type="application/json" id="glossary-quick-data">{{ $quickMap | jsonify | safeJS }}</script>
+<div class="term-popover" id="term-popover" role="dialog" aria-label="术语快速科普" hidden></div>
+{{- end -}}
+{{- end -}}
+
+<div class="cmdk-backdrop" id="shortcuts-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+  <div class="cmdk-dialog shortcuts-dialog">
+    <div class="shortcuts-head">
+      <h2 id="shortcuts-title">键盘快捷键</h2>
+      <button type="button" class="cmdk-close" data-close-shortcuts aria-label="关闭快捷键帮助">ESC</button>
+    </div>
+    <dl class="shortcuts-list">
+      <div><dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>打开全站快捷搜索（覆盖情报、术语与周报）</dd></div>
+      <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>向下 / 向上漫游雷达条目</dd></div>
+      <div><dt><kbd>o</kbd></dt><dd>新标签打开当前高亮条目原文</dd></div>
+      <div><dt><kbd>s</kbd></dt><dd>收藏 / 取消收藏当前高亮条目</dd></div>
+      <div><dt><kbd>c</kbd></dt><dd>复制当前高亮条目摘要与链接（适合发群聊）</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>一键切换深色 / 浅色主题</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>打开 / 关闭此快捷键面板</dd></div>
+      <div><dt><kbd>ESC</kbd></dt><dd>关闭弹窗或取消当前条目高亮</dd></div>
+    </dl>
+  </div>
+</div>

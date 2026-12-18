@@ -65,6 +65,7 @@
     <button type="button" class="filter-chip is-active" data-filter-mode="all" aria-pressed="true">全部看板</button>
     <button type="button" class="filter-chip" data-filter-mode="unread" aria-pressed="false">未读 <span data-count="unread"></span></button>
     <button type="button" class="filter-chip" data-filter-mode="saved" aria-pressed="false">已收藏 <span data-count="saved">0</span></button>
+    <button type="button" class="filter-chip filter-action" id="mark-all-read-btn" title="把当前看板全部条目标记为已读，下次同步只看新增" hidden>全部标已读</button>
   </div>
   <div class="radar-inline-search">
     {{ partial "icon.html" "search" }}

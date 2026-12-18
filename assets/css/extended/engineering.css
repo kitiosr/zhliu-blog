@@ -547,7 +547,9 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
 .radar-new[hidden],
 .glossary-card[hidden],
 .blueprint-panel[hidden],
-.matrix-panel[hidden] {
+.matrix-panel[hidden],
+.filter-action[hidden],
+.term-popover[hidden] {
   display: none !important;
 }
 .radar-panel.is-wide { grid-column: 1 / -1; }
@@ -620,7 +622,13 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
   border-radius: var(--radius);
   background: var(--theme);
   color: var(--secondary);
-  font-size: 11px;
+  font: 400 11px/1.35 var(--mono);
+  cursor: pointer;
+}
+.radar-tag:hover, .radar-tag:focus-visible {
+  color: var(--sec-color, var(--accent));
+  border-color: var(--sec-color, var(--accent));
+  background: var(--selected);
 }
 .radar-new {
   padding: 1px 5px;
@@ -632,18 +640,29 @@ a:hover, button:hover, a[aria-current], .wordmark-cursor { color: var(--accent);
   letter-spacing: 0.04em;
 }
 .radar-votes { margin-left: auto; color: var(--secondary); }
+.radar-copy,
 .radar-bookmark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 26px;
   height: 26px;
-  margin-left: auto;
   border-radius: var(--radius);
   color: var(--secondary);
   cursor: pointer;
 }
-.radar-votes + .radar-bookmark { margin-left: 2px; }
+.radar-copy {
+  margin-left: auto;
+  opacity: 0.55;
+  transition: opacity 150ms, color 150ms, background-color 150ms;
+}
+.radar-item:hover .radar-copy,
+.radar-item:focus-within .radar-copy,
+.radar-copy.is-copied { opacity: 1; }
+.radar-votes + .radar-copy { margin-left: 2px; }
+.radar-copy .icon { font-size: 13.5px; }
+.radar-copy:hover, .radar-copy.is-copied { color: var(--sec-color, var(--accent)); background: var(--selected); }
+.radar-bookmark { margin-left: 0; }
 .radar-bookmark:hover { color: var(--sec-color, var(--accent)); background: var(--selected); }
 .radar-item.is-saved .radar-bookmark { color: var(--sec-color, var(--accent)); }
 .radar-item.is-saved .radar-bookmark svg path { fill: currentColor; }
@@ -887,6 +906,9 @@ body.cmdk-open { overflow: hidden; }
   right: 20px;
   bottom: 22px;
   z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 15px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -899,6 +921,162 @@ body.cmdk-open { overflow: hidden; }
   transform: translateY(8px);
   transition: opacity 180ms ease, transform 180ms ease;
 }
+.toast-undo {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--selected);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.toast-undo:hover { opacity: 0.85; }
+.footer-shortcuts-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.footer-shortcuts-btn:hover { color: var(--accent); }
+.filter-action {
+  color: var(--secondary);
+  border-style: dashed;
+}
+
+/* Inline Glossary Quick-Lookup Popover */
+.term-popover {
+  position: fixed;
+  z-index: 950;
+  width: min(370px, calc(100vw - 24px));
+  padding: 14px 16px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--sec-color, var(--accent));
+  background: color-mix(in srgb, var(--theme) 94%, var(--entry));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.term-popover.is-open { opacity: 1; transform: translateY(0); }
+.term-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.term-pop-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11.5px/1.3 var(--mono);
+  color: var(--sec-color, var(--accent));
+}
+.term-pop-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.term-pop-close:hover { color: var(--primary); background: var(--entry); }
+.term-pop-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.35;
+}
+.term-pop-en {
+  margin-top: -5px;
+  font: 400 11.5px/1.35 var(--mono);
+  color: var(--secondary);
+}
+.term-pop-one {
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--entry);
+  border-left: 2px solid var(--sec-color, var(--accent));
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--primary);
+}
+.term-pop-vs {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--content);
+}
+.term-pop-vs strong { color: var(--secondary); font-weight: 600; }
+.term-pop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.term-pop-actions a {
+  color: var(--sec-color, var(--accent));
+  font-weight: 500;
+}
+.term-pop-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.term-pop-actions button {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.term-pop-actions button:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Shortcuts Cheat-Sheet Modal */
+.shortcuts-dialog { max-width: 460px; }
+.shortcuts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.shortcuts-head h2 { font-size: 15px; font-weight: 600; color: var(--primary); }
+.shortcuts-list {
+  display: grid;
+  padding: 10px 16px 14px;
+  gap: 8px;
+}
+.shortcuts-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  font-size: 13px;
+}
+.shortcuts-list > div:last-child { border-bottom: 0; }
+.shortcuts-list dt {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--primary);
+  white-space: nowrap;
+}
+.shortcuts-list dt kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--entry);
+}
+.shortcuts-list dd { margin: 0; color: var(--content); text-align: right; }
 .radar-toast.is-visible {
   opacity: 1;
   transform: translateY(0);

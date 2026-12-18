@@ -39,15 +39,38 @@
   const emptyFilter = document.getElementById("radar-empty-filter");
   const unreadCountEl = document.querySelector('[data-count="unread"]');
   const savedCountEl = document.querySelector('[data-count="saved"]');
+  const markAllReadBtn = document.getElementById("mark-all-read-btn");
   const toastEl = document.getElementById("radar-toast");
+  const SECTION_LABELS = {
+    china: "国内大模型",
+    global: "海外前沿",
+    papers: "论文速递",
+    opensource: "开源雷达",
+    community: "社区热议",
+  };
 
   let activeMode = "all";
   let toastTimer = null;
   let kbdIndex = -1;
 
-  function showToast(message) {
+  function showToast(message, undoFn = null) {
     if (!toastEl) return;
-    toastEl.textContent = message;
+    toastEl.replaceChildren();
+    const msgSpan = document.createElement("span");
+    msgSpan.textContent = message;
+    toastEl.append(msgSpan);
+    if (typeof undoFn === "function") {
+      const undoBtn = document.createElement("button");
+      undoBtn.type = "button";
+      undoBtn.className = "toast-undo";
+      undoBtn.textContent = "撤销";
+      undoBtn.addEventListener("click", () => {
+        undoFn();
+        toastEl.classList.remove("is-visible");
+        toastEl.hidden = true;
+      });
+      toastEl.append(undoBtn);
+    }
     toastEl.hidden = false;
     toastEl.classList.add("is-visible");
     clearTimeout(toastTimer);
@@ -56,7 +79,7 @@
       toastTimer = setTimeout(() => {
         toastEl.hidden = true;
       }, 220);
-    }, 2200);
+    }, undoFn ? 4200 : 2200);
   }
 
   // Show NEW badge for returning visitors when items are newer than their previous visit date
@@ -96,6 +119,7 @@
 
     if (unreadCountEl) unreadCountEl.textContent = String(unread);
     if (savedCountEl) savedCountEl.textContent = String(saved);
+    if (markAllReadBtn) markAllReadBtn.hidden = unread === 0;
   }
 
   function applyBoardFilter() {
@@ -140,7 +164,45 @@
       }, 2500);
     }
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", async (event) => {
+      const copyItemBtn = event.target.closest(".radar-copy[data-copy-item]");
+      if (copyItemBtn) {
+        const card = copyItemBtn.closest(".radar-item");
+        if (!card) return;
+        const secLabel = SECTION_LABELS[card.dataset.section] || "AI 工程雷达";
+        const title = (card.querySelector(".radar-title")?.textContent || "").trim();
+        const takeaway = (card.querySelector(".radar-takeaway")?.textContent || "").trim();
+        const url = card.dataset.radarUrl || "";
+        const lines = [`【${secLabel}】${title}`];
+        if (takeaway) lines.push(`要点：${takeaway}`);
+        if (url) lines.push(`原文：${url}`);
+        lines.push("（via https://zhliu.com/ AI 工程雷达）");
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          copyItemBtn.classList.add("is-copied");
+          showToast("已复制条目摘要与链接，可直接发群聊");
+          setTimeout(() => copyItemBtn.classList.remove("is-copied"), 1600);
+        } catch {
+          showToast("浏览器限制了剪贴板权限");
+        }
+        return;
+      }
+
+      const quickTag = event.target.closest("[data-quick-filter]");
+      if (quickTag) {
+        const tag = (quickTag.dataset.quickFilter || "").trim();
+        if (!tag) return;
+        if (filterInput) {
+          const nextVal = filterInput.value.trim().toLowerCase() === tag.toLowerCase() ? "" : tag;
+          filterInput.value = nextVal;
+          applyBoardFilter();
+          showToast(nextVal ? `已按「${tag}」筛选看板` : "已清除标签筛选");
+        } else {
+          openCmdk(tag);
+        }
+        return;
+      }
+
       const bookmarkBtn = event.target.closest(".radar-bookmark[data-bookmark-url]");
       if (bookmarkBtn) {
         const url = bookmarkBtn.dataset.bookmarkUrl;
@@ -178,7 +240,193 @@
       });
     }
 
+    markAllReadBtn?.addEventListener("click", () => {
+      const prevSnapshot = Array.from(readSet);
+      let newlyMarked = 0;
+      for (const el of items) {
+        const u = el.dataset.radarUrl;
+        if (u && !readSet.has(u)) {
+          readSet.add(u);
+          newlyMarked++;
+        }
+      }
+      if (!newlyMarked) return;
+      writeList(READ_KEY, readSet);
+      syncItemStates();
+      applyBoardFilter();
+      showToast(`已将当前 ${newlyMarked} 条标为已读`, () => {
+        readSet.clear();
+        prevSnapshot.forEach((u) => readSet.add(u));
+        writeList(READ_KEY, readSet);
+        syncItemStates();
+        applyBoardFilter();
+      });
+    });
+
     filterInput?.addEventListener("input", applyBoardFilter);
+  }
+
+  // -------------------------------------------------------------------------
+  // 0b. Inline Glossary Quick-Lookup Popover (on radar pages)
+  // -------------------------------------------------------------------------
+  const popEl = document.getElementById("term-popover");
+  const quickDataEl = document.getElementById("glossary-quick-data");
+  let quickTermsMap = null;
+  let activePopTrigger = null;
+
+  function getQuickTerms() {
+    if (quickTermsMap) return quickTermsMap;
+    if (!quickDataEl) return {};
+    try {
+      quickTermsMap = JSON.parse(quickDataEl.textContent || "{}");
+    } catch {
+      quickTermsMap = {};
+    }
+    return quickTermsMap;
+  }
+
+  function closePopover() {
+    if (!popEl || popEl.hidden) return;
+    popEl.hidden = true;
+    popEl.classList.remove("is-open");
+    activePopTrigger = null;
+  }
+
+  function openPopover(termId, trigger) {
+    if (!popEl) return false;
+    const term = getQuickTerms()[termId];
+    if (!term) return false;
+
+    if (!popEl.hidden && activePopTrigger === trigger) {
+      closePopover();
+      return true;
+    }
+
+    popEl.replaceChildren();
+    popEl.dataset.section = term.sec || "global";
+
+    const head = document.createElement("div");
+    head.className = "term-pop-head";
+    const cat = document.createElement("span");
+    cat.className = "term-pop-cat";
+    const dot = document.createElement("i");
+    dot.className = "sec-dot";
+    dot.setAttribute("aria-hidden", "true");
+    cat.append(dot, term.cat || "术语科普");
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "term-pop-close";
+    closeBtn.setAttribute("aria-label", "关闭科普浮卡");
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", closePopover);
+    head.append(cat, closeBtn);
+
+    const title = document.createElement("div");
+    title.className = "term-pop-title";
+    title.textContent = term.zh && term.zh !== term.name ? `${term.name} · ${term.zh}` : term.name;
+
+    const one = document.createElement("p");
+    one.className = "term-pop-one";
+    one.textContent = term.one_liner || "";
+
+    popEl.append(head, title);
+    if (term.en) {
+      const en = document.createElement("div");
+      en.className = "term-pop-en";
+      en.textContent = term.en;
+      popEl.append(en);
+    }
+    popEl.append(one);
+
+    if (term.versus) {
+      const vs = document.createElement("p");
+      vs.className = "term-pop-vs";
+      const strong = document.createElement("strong");
+      strong.textContent = "别混淆：";
+      vs.append(strong, term.versus);
+      popEl.append(vs);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "term-pop-actions";
+    const fullLink = document.createElement("a");
+    fullLink.href = term.url || `/glossary/#${term.id}`;
+    fullLink.textContent = "查看完整原理与技术栈 ↗";
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "复制词条链接";
+    copyBtn.addEventListener("click", async () => {
+      const fullUrl = new URL(fullLink.getAttribute("href"), window.location.origin).toString();
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        showToast(`已复制「${term.name}」科普链接`);
+      } catch {}
+    });
+    actions.append(fullLink, copyBtn);
+    popEl.append(actions);
+
+    popEl.hidden = false;
+    activePopTrigger = trigger;
+
+    // Position smartly inside viewport bounds
+    const tRect = trigger.getBoundingClientRect();
+    const pRect = popEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = tRect.left;
+    if (left + pRect.width > vw - 12) left = vw - pRect.width - 12;
+    if (left < 12) left = 12;
+
+    let top = tRect.bottom + 8;
+    if (top + pRect.height > vh - 12 && tRect.top - pRect.height - 8 > 12) {
+      top = tRect.top - pRect.height - 8;
+    } else if (top + pRect.height > vh - 12) {
+      top = Math.max(12, vh - pRect.height - 12);
+    }
+
+    popEl.style.left = `${Math.round(left)}px`;
+    popEl.style.top = `${Math.round(top)}px`;
+    popEl.classList.add("is-open");
+    return true;
+  }
+
+  if (popEl) {
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-glossary-pop]");
+      if (trigger) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (openPopover(trigger.dataset.glossaryPop, trigger)) {
+          event.preventDefault();
+        }
+        return;
+      }
+      if (!popEl.hidden && !popEl.contains(event.target)) {
+        closePopover();
+      }
+    });
+    window.addEventListener("resize", closePopover, { passive: true });
+    window.addEventListener("scroll", closePopover, { passive: true });
+  }
+
+  // -------------------------------------------------------------------------
+  // 0c. Keyboard Shortcuts Cheat-Sheet Modal ('?')
+  // -------------------------------------------------------------------------
+  const shortcutsModal = document.getElementById("shortcuts-modal");
+  function toggleShortcuts(forceState) {
+    if (!shortcutsModal) return;
+    const shouldOpen = typeof forceState === "boolean" ? forceState : shortcutsModal.hidden;
+    shortcutsModal.hidden = !shouldOpen;
+    document.body.classList.toggle("cmdk-open", shouldOpen);
+  }
+  if (shortcutsModal) {
+    for (const btn of document.querySelectorAll("[data-open-shortcuts]")) {
+      btn.addEventListener("click", () => toggleShortcuts(true));
+    }
+    shortcutsModal.addEventListener("click", (event) => {
+      if (event.target === shortcutsModal || event.target.closest("[data-close-shortcuts]")) {
+        toggleShortcuts(false);
+      }
+    });
   }
 
   // Copy current page URL button (e.g., on weekly digest issue pages)
@@ -338,6 +586,37 @@
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
     const modalEl = document.getElementById("cmdk-modal");
     if (modalEl && !modalEl.hidden) return;
+    if (event.key === "Escape") {
+      if (popEl && !popEl.hidden) {
+        event.preventDefault();
+        closePopover();
+        return;
+      }
+      if (shortcutsModal && !shortcutsModal.hidden) {
+        event.preventDefault();
+        toggleShortcuts(false);
+        return;
+      }
+    }
+
+    if (event.key === "?") {
+      event.preventDefault();
+      toggleShortcuts();
+      return;
+    }
+
+    if (event.key === "t") {
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        event.preventDefault();
+        toggle.click();
+        const isDark = document.documentElement.dataset.theme === "dark";
+        showToast(isDark ? "已切换至深色模式" : "已切换至浅色模式");
+      }
+      return;
+    }
+
+    if (shortcutsModal && !shortcutsModal.hidden) return;
     if (!items.length) return;
 
     if (event.key === "j") {
@@ -359,6 +638,13 @@
     } else if (event.key === "s" && kbdIndex >= 0) {
       const target = visibleRadarItems()[kbdIndex];
       const btn = target?.querySelector(".radar-bookmark");
+      if (btn) {
+        event.preventDefault();
+        btn.click();
+      }
+    } else if (event.key === "c" && kbdIndex >= 0) {
+      const target = visibleRadarItems()[kbdIndex];
+      const btn = target?.querySelector(".radar-copy");
       if (btn) {
         event.preventDefault();
         btn.click();
@@ -620,15 +906,17 @@
     });
   }
 
-  async function openCmdk() {
+  async function openCmdk(prefill = "") {
     if (!modal.hidden) return;
+    closePopover();
+    toggleShortcuts(false);
     lastFocused = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("cmdk-open");
-    cmdkInput.value = "";
+    cmdkInput.value = prefill;
     cmdkInput.focus();
     const data = await ensureIndex();
-    renderCmdk(data, "");
+    renderCmdk(data, prefill);
   }
 
   function closeCmdk() {
