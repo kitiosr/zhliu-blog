@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 13:12",
+  "updated_at": "2026-12-19 18:47",
   "llm_enabled": true,
   "briefing": [
     {
@@ -7,26 +7,26 @@
       "section_title": "国内大模型",
       "source": "量子位",
       "date": "2026-12-18",
-      "headline": "MiniMax 推出金融 AI 评测基准，40 位专家共建",
-      "detail": "定位高难度专业考卷，未披露题量与评分维度，接入前需核验领域覆盖度及与真实任务的差距。",
+      "headline": "MiniMax 推出金融 AI 评测基准，40 位专家共建高难题库",
+      "detail": "定位金融专业真实难点而非通用能力测试；题量、评分维度与参评成绩均未披露，接入前需先评估其领域覆盖度。",
       "url": "https://www.qbitai.com/2026/12/517972.html"
     },
     {
       "section": "global",
       "section_title": "海外前沿",
-      "source": "TechCrunch AI",
+      "source": "Latent Space",
       "date": "2026-12-19",
-      "headline": "EFF 要求 Google 开放搜索 AI 摘要关闭开关",
-      "detail": "并发布免费扩展移除摘要；AI 输出可关闭、可移除正成为搜索产品的合规议题。",
-      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+      "headline": "OpenAI、Google 三天连发实时双工模型，语音转向双向流",
+      "detail": "语音交互从回合制进入持续流式，单位小时成本被类比为低于最低工资；参数、延迟与许可未披露，落地需实测。",
+      "url": "https://latent.space/p/ainews-gpt-live-1-2/"
     },
     {
       "section": "opensource",
       "section_title": "开源雷达",
       "source": "GitHub Release",
       "date": "2026-12-19",
-      "headline": "MCP Python SDK v2.4.0 增加 OAuth 与 Skills 支持",
-      "detail": "客户端可自动获取与刷新令牌，服务端可在工具外发布 Agent Skills；停止支持 Python 3.10，升级需评估行为变更。",
+      "headline": "MCP Python SDK v2.4.0 增加 OAuth 客户端与 Skills 支持",
+      "detail": "Client 传 auth 即自动获取并刷新令牌，服务端可在工具之外发布 Agent Skills；该版停止支持 Python 3.10，含行为变更。",
       "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
     }
   ],
@@ -62,7 +62,7 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-18",
           "published_at": "2026-12-18 19:44",
-          "metric": "♥ 17",
+          "metric": "♥ 18",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 tencent/Qwen4-35B-A3B-DSpine2-b8，标签含 qwen3、dspine2、speculative-decoding、draft-model，即面向 Qwen 系 MoE（35B 总参、A3B 激活）的投机解码草稿模型，用于降低推理延迟。当前社区热度偏低（15 likes、近 30 天 14 次下载），原文未披露接受率、加速比与显存开销，接入前需自行压测。",
           "tags": [
             "Qwen",
@@ -266,7 +266,7 @@
           "source": "月之暗面 Kimi",
           "date": "2026-12-17",
           "published_at": "2026-12-17 14:50",
-          "metric": "♥ 2399",
+          "metric": "♥ 2404",
           "takeaway": "Kimi-K3.1-Pro 已上线 Hugging Face，任务类型为 image-text-to-text，标签里包含 compressed-tensors，提示可能提供量化压缩权重，便于部署；官方模型卡没有披露参数量和评测结果，近 30 天 17 万次下载可以作为观察实际使用热度的参考。",
           "tags": [
             "Kimi",
@@ -298,6 +298,23 @@
       "eyebrow": "Global Frontier",
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
+        {
+          "title": "OpenAI、Google、Thinking Machines 三天内连发实时双工交互模型",
+          "original_title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Latent Space",
+          "date": "2026-12-19",
+          "published_at": "2026-12-19 14:17",
+          "metric": "",
+          "takeaway": "Latent Space 的 AINews 汇总称，OpenAI、Google 与 Thinking Machines 在三天内接连发布实时双工（live duplex）交互模型，把语音交互从回合制推向持续双向流式；标题以「低于最低工资」类比其单位小时交互成本。原文未披露参数量、端到端延迟、定价与开源许可，落地前需自行核实。",
+          "tags": [
+            "多模态",
+            "推理"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "a16z 合伙人 Martin Casado：不必恐惧「AI 安全末日」",
           "original_title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
@@ -438,12 +455,12 @@
           "title": "OpenAI 发布 GPT-Live-1.2：ChatGPT 与 API 支持全双工视频",
           "original_title": "Introducing GPT-Live-1.2 with full-duplex video",
           "url": "https://openai.com/index/introducing-gpt-live-1-2",
-          "extra_url": "",
-          "extra_label": "",
+          "extra_url": "https://news.ycombinator.com/item?id=50953208",
+          "extra_label": "HN 讨论（191 评）",
           "source": "OpenAI",
           "date": "2026-12-18",
           "published_at": "2026-12-18 16:00",
-          "metric": "",
+          "metric": "▲ 421",
           "takeaway": "GPT-Live-1.2 在 ChatGPT 和 OpenAI API 中引入全双工视频：模型可在持续接收你共享画面与语音的同时实时输出回应，交互从看、听、说轮流进行变为并发进行。官方未披露模型规模、端到端延迟、价格与速率限制。工程落地需重点关注视频帧与音频的流式并发上传、会话状态管理以及实时推理的成本与并发控制。",
           "tags": [
             "OpenAI",
@@ -533,23 +550,6 @@
           "tags": [
             "Qwen",
             "Agent"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "OpenAI 推出 ChatGPT 营销插件：从调研到广告与视频素材",
-          "original_title": "Market beyond your means",
-          "url": "https://openai.com/index/market-beyond-your-means",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "OpenAI",
-          "date": "2026-12-18",
-          "published_at": "2026-12-18 08:00",
-          "metric": "",
-          "takeaway": "OpenAI 推出 ChatGPT 营销插件，把客户调研输入转为 campaign brief、品牌一致的邮件、广告和视频素材。原文未披露模型版本、价格、延迟、可用地区及 API 或开源协议；工程上可视为把多模态内容生成封装进 ChatGPT 工作流的插件化尝试，落地需关注品牌约束与人工审核。",
-          "tags": [
-            "OpenAI",
-            "工具链"
           ],
           "llm_summarized": true
         }
@@ -671,7 +671,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 17:40",
-          "metric": "▲ 72",
+          "metric": "▲ 75",
           "takeaway": "该基准基于物理仿真，覆盖 12 个场景、5 个领域、48 个任务（L1–L4）；它沿指令抽象度与机器人控制两个维度分别设置两级，共形成 96 个变体。High-Level 赛道使用双视角、离散导航、位姿交互与能量预算，用于隔离并考察认知决策；Native 赛道通过统一接口提供 base、关节、夹爪与传感器控制，并覆盖 5 个仿真机器人。评测包含 10 种配置与 20 名人类对照，具体分数未披露。",
           "tags": [
             "Agent",
@@ -688,7 +688,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 15:24",
-          "metric": "▲ 3",
+          "metric": "▲ 5",
           "takeaway": "A²-JEPA 针对 JEPA 世界模型的目标条件规划泛化问题，把“动作激励”与“动作推断”结合：前者主动激发动作后果，后者从观测中反推动作，使模型在超出专家示范分布的目标上仍能规划。原文未披露模型规模、基准成绩与开源协议，工程上可关注其将动作动力学学习与规划耦合的思路。",
           "tags": [
             "世界模型",
@@ -790,7 +790,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-16",
           "published_at": "2026-12-16 12:25",
-          "metric": "▲ 19",
+          "metric": "▲ 20",
           "takeaway": "SceneCompiler 是一个免训练框架，用于回答单目视频中的空间问题：它先按问题挑选少量包含目标物体及其周边信息的帧，把这些帧编译成简化的可执行3D场景，再从能暴露被问空间关系的视角渲染给 VLM。它不处理整段视频，从而避免大量冗余帧消耗 token；评测覆盖 GPT、Gemini、Qwen 三类骨干，但原文未披露具体的 token 削减比例与准确率数字。",
           "tags": [
             "多模态",
@@ -837,7 +837,7 @@
             "Agent"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-19 13:09"
+          "published_at": "2026-12-19 18:42"
         },
         {
           "title": "fast-anything：为 Agent 提供慢命令剖析与优化验证",
@@ -881,7 +881,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-19",
-          "metric": "★ 10.7k",
+          "metric": "★ 10.8k",
           "takeaway": "这是一个 Python 脚本，代替用户向数据经纪商批量发送退出（opt-out）与数据删除请求，将逐家填表、发邮件的流程自动化。工程上可参考其请求模板与流程组织方式；实际效果取决于各经纪商的响应，现有信息未披露覆盖名单与成功率。",
           "tags": [
             "开源",
@@ -949,7 +949,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-18",
-          "metric": "★ 31.2k",
+          "metric": "★ 32.1k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -1085,6 +1085,23 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "Anthropic 扩展 AI 研究安全防护，HN 热议研究自由边界",
+          "original_title": "Expanding our safeguards on AI research",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "extra_url": "https://news.ycombinator.com/item?id=50960304",
+          "extra_label": "HN 讨论（561 评）",
+          "source": "Hacker News",
+          "date": "2026-12-19",
+          "published_at": "2026-12-19 09:45",
+          "metric": "▲ 533",
+          "takeaway": "Anthropic 发布新公告，称将扩展 AI 研究安全防护；该话题在 Hacker News 获 533 赞、561 条评论，争论集中研究自由与风险管控的边界。现有信息未披露具体阈值、审查流程与生效时间。工程团队需留意研究用途的访问与发布审查，可能影响开源权重、评测复现与跨机构协作。",
+          "tags": [
+            "安全",
+            "Anthropic"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Anthropic 形式验证 Rattle 解析器被指出存在三个 bug",
           "original_title": "Three bugs in Anthropic's verified Rattle parser",
           "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
@@ -1093,7 +1110,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 07:17",
-          "metric": "▲ 382",
+          "metric": "▲ 479",
           "takeaway": "技术博客 modulovalue 发文称，Anthropic 经形式验证的 Rattle 解析器中存在三个 bug，该话题在 Hacker News 获得 382 赞、90 条评论。讨论集中在“已验证”通常只覆盖规范内的性质，规范未覆盖的边界条件和实现细节仍可能出错；这说明验证范围与实际使用场景存在差距，工程上需额外把关。补充信息未披露具体触发条件、影响版本与修复状态，采用前建议先核实原文。",
           "tags": [
             "解析器",
@@ -1110,7 +1127,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 03:57",
-          "metric": "▲ 253",
+          "metric": "▲ 311",
           "takeaway": "该项目在单张 RTX 3090（24GB 显存）上运行标称 95B 参数的 Mistral 5 Nano，实测吞吐 107.9 tok/s，代码托管于 GitHub 仓库 chonk.cpp。原文未披露量化位宽、显存占用、上下文长度与批大小，也未说明是否依赖 MoE 稀疏激活或分层卸载，因此单卡跑 95B 的可行性仍需可复现的实测数据佐证；HN 上 82 条评论多集中在数字的可验证性上。",
           "tags": [
             "推理",
@@ -1127,7 +1144,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 00:15",
-          "metric": "▲ 611",
+          "metric": "▲ 675",
           "takeaway": "Anthropic 在 GitHub 上发布的 Rattle 项目进入 Hacker News 热门讨论，获 611 赞、371 条评论，评论数与点赞数的比例偏高，说明争议或细节讨论较多。现有信息未披露其具体功能定位、架构设计、性能数据与开源协议，暂时无法判断工程可用性；建议直接阅读仓库 README、示例与 issue 区，再评估是否接入现有工具链。",
           "tags": [
             "Anthropic",
@@ -1144,7 +1161,7 @@
           "source": "OpenAI",
           "date": "2026-12-19",
           "published_at": "2026-12-19 00:04",
-          "metric": "▲ 421",
+          "metric": "▲ 442",
           "takeaway": "GPT-Live-1.2 在 ChatGPT 和 OpenAI API 中引入全双工视频：模型可在持续接收你共享画面与语音的同时实时输出回应，交互从看、听、说轮流进行变为并发进行。官方未披露模型规模、端到端延迟、价格与速率限制。工程落地需重点关注视频帧与音频的流式并发上传、会话状态管理以及实时推理的成本与并发控制。",
           "tags": [
             "OpenAI",
@@ -1178,7 +1195,7 @@
           "source": "Hacker News",
           "date": "2026-12-18",
           "published_at": "2026-12-18 01:05",
-          "metric": "▲ 665",
+          "metric": "▲ 670",
           "takeaway": "Anthropic 上线 Claude Conjectures 页面，讨论让 Claude 参与提出研究猜想，而不是只做解题；该话题在 HN 获 543 赞、317 条评论。争论集中在如何判断猜想是否真正新颖，以及验证成本由谁承担；原文未披露模型版本、命中率、形式化验证比例等具体指标。工程上可参考的做法是把猜想生成与证明检查器、人工评审拆成两段流水线，先做可自动验证的过滤。",
           "tags": [
             "Claude",
@@ -1195,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-18",
           "published_at": "2026-12-18 00:45",
-          "metric": "▲ 456",
+          "metric": "▲ 458",
           "takeaway": "有开发者称，其整个 GCP 项目因疑似违反 Gemini 使用条款被 Google 暂停，受影响范围不只是相关 API 或单个账号权限；作者在博客记录了事件经过。Hacker News 上该帖获 421 赞、188 条评论，讨论集中在云厂商账号级别的封禁会牵连同一项目下的其他服务、申诉渠道是否可用，以及生产环境单一云依赖的风险。原文未披露具体违规条款、停用时长和恢复结果。",
           "tags": [
             "GCP",
@@ -1262,7 +1279,7 @@
           "extra_label": "HN 讨论（249 评）",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "metric": "▲ 555",
+          "metric": "▲ 556",
           "takeaway": "Hacker News 上的一则讨论提到，Allstate 表示其系统几乎持续受到 AI 工具发起的攻击，但现有信息只有标题和链接，缺少攻击方式、规模等细节。工程上可关注面向自动化攻击的流量识别、限流与风控策略。",
           "tags": [
             "安全",
@@ -1321,23 +1338,6 @@
           ],
           "llm_summarized": true,
           "published_at": "2026-12-16 03:14"
-        },
-        {
-          "title": "Anthropic 与 OpenAI 的 Go SDK 让二进制增大 75 MB",
-          "original_title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-          "url": "https://jo3-l.dev/posts/chonky-sdk/",
-          "extra_url": "https://news.ycombinator.com/item?id=50906767",
-          "extra_label": "HN 讨论（127 评）",
-          "source": "Hacker News",
-          "date": "2026-12-16",
-          "metric": "▲ 251",
-          "takeaway": "有开发者实测在 Go 项目中同时引入 Anthropic 与 OpenAI 官方 SDK 后，二进制体积增加约 75 MB；HN 讨论集中在依赖树膨胀、构建裁剪以及容器镜像与冷启动成本。接入多家 LLM 时，值得先量化依赖体积。",
-          "tags": [
-            "工具链",
-            "LLM"
-          ],
-          "llm_summarized": true,
-          "published_at": "2026-12-16 00:19"
         }
       ]
     }
