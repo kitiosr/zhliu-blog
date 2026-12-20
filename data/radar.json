@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-20 12:59",
+  "updated_at": "2026-12-20 18:50",
   "llm_enabled": true,
   "briefing": [
     {
       "section": "china",
       "section_title": "国内大模型",
-      "source": "量子位",
-      "date": "2026-12-18",
-      "headline": "MiniMax 发布金融 AI 评测基准，40 位专家共建",
-      "detail": "定位高难度领域考卷，但题量、评分维度与参评成绩均未披露，采用前需核实其覆盖度与通用基准的差异。",
-      "url": "https://www.qbitai.com/2026/12/517972.html"
+      "source": "智谱 GLM",
+      "date": "2026-12-20",
+      "headline": "智谱 GLM 发布 SCAIL-2，姿态驱动图生视频角色动画",
+      "detail": "HF 模型卡标注扩散路线，近 30 天下载 15656 次；参数、分辨率与协议未披露，接入前需核对显存与商用条款。",
+      "url": "https://huggingface.co/zai-org/SCAIL-2"
     },
     {
       "section": "global",
       "section_title": "海外前沿",
       "source": "Latent Space",
       "date": "2026-12-19",
-      "headline": "OpenAI、Google 三天内连发实时双工交互模型",
-      "detail": "语音交互由回合制转向持续双向流式；参数量、端到端延迟与定价未公开，接入前需自行压测核实。",
+      "headline": "海外 OpenAI、Google 等三天连发实时双工语音交互模型",
+      "detail": "语音交互从回合制推向持续双向流式，单位小时成本被压低；参数量、延迟、定价与许可均未披露，落地前需核实。",
       "url": "https://latent.space/p/ainews-gpt-live-1-2/"
     },
     {
-      "section": "papers",
-      "section_title": "论文速递",
-      "source": "HF Daily Papers",
-      "date": "2026-12-17",
-      "headline": "JoDD 用线性链 CRF 头改进离散扩散联合采样",
-      "detail": "在冻结主干上加小型 CRF 头，对缺失 token 做全词表精确归一化与边缘化，缓解低步数下质量骤降；原文未披露实测指标。",
-      "url": "https://arxiv.org/abs/2612.29437"
+      "section": "opensource",
+      "section_title": "开源雷达",
+      "source": "GitHub 新秀",
+      "date": "2026-12-20",
+      "headline": "DeskDive 开源低延迟 Rust 桌面采集工具，三端支持 DeepSeek 与 MCP",
+      "detail": "Rust 实现，体积约 10–14 MB，宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS；协议与测速方法未披露，需自行验证。",
+      "url": "https://github.com/lymvista/DeskDive"
     }
   ],
   "sections": {
@@ -36,6 +36,23 @@
       "eyebrow": "China LLM",
       "description": "追踪 DeepSeek、Qwen、智谱 GLM、Kimi、MiniMax、字节 Seed、腾讯等国内头部模型与开源动态。",
       "items": [
+        {
+          "title": "智谱 GLM 发布 SCAIL-2：姿态驱动的图生视频角色动画模型",
+          "original_title": "zai-org/SCAIL-2",
+          "url": "https://huggingface.co/zai-org/SCAIL-2",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "智谱 GLM",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 14:21",
+          "metric": "♥ 369",
+          "takeaway": "智谱 GLM 在 Hugging Face 发布 zai-org/SCAIL-2，任务类型为 image-to-video，面向姿态驱动的角色动画生成，模型卡标注的技术路线是扩散模型。社区侧已有 369 likes、近 30 天 15656 次下载。参数规模、分辨率与开源协议原文未披露，接入前需自行核对显存占用与商用条款。",
+          "tags": [
+            "GLM",
+            "多模态"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "MiniMax 发布金融 AI 评测基准，40 位专家共同构建",
           "original_title": "刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创",
@@ -62,7 +79,7 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-18",
           "published_at": "2026-12-18 19:44",
-          "metric": "♥ 22",
+          "metric": "♥ 23",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 tencent/Qwen4-35B-A3B-DSpine2-b8，标签含 qwen3、dspine2、speculative-decoding、draft-model，即面向 Qwen 系 MoE（35B 总参、A3B 激活）的投机解码草稿模型，用于降低推理延迟。当前社区热度偏低（15 likes、近 30 天 14 次下载），原文未披露接受率、加速比与显存开销，接入前需自行压测。",
           "tags": [
             "Qwen",
@@ -266,28 +283,11 @@
           "source": "月之暗面 Kimi",
           "date": "2026-12-17",
           "published_at": "2026-12-17 14:50",
-          "metric": "♥ 2435",
+          "metric": "♥ 2440",
           "takeaway": "Kimi-K3.1-Pro 已上线 Hugging Face，任务类型为 image-text-to-text，标签里包含 compressed-tensors，提示可能提供量化压缩权重，便于部署；官方模型卡没有披露参数量和评测结果，近 30 天 17 万次下载可以作为观察实际使用热度的参考。",
           "tags": [
             "Kimi",
             "多模态"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HappyWan上线一周，阿里MaaS ARR突破300亿元",
-          "original_title": "HappyWan上线一周，阿里MaaS ARR突破300亿元",
-          "url": "https://www.leiphone.com/category/industrynews/gKIBgb1VhqqeBW8c.html",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "雷峰网",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17 14:18",
-          "metric": "",
-          "takeaway": "雷峰网称，HappyWan上线一周后阿里MaaS ARR达300亿元，视频模型单日收入一周增250%；其支持45秒视频与多素材参考，API每秒0.3元起，已有40多家平台接入。工程上可关注视频API定价与集成生态对MaaS收入的拉动，数据待官方披露。",
-          "tags": [
-            "视频生成",
-            "MaaS"
           ],
           "llm_summarized": true
         }
@@ -603,7 +603,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 21:51",
-          "metric": "▲ 8",
+          "metric": "▲ 9",
           "takeaway": "论文提出 Flint 基准，用 283 个沉浸式 3D 物理谜题评测具身流体智能：Agent 仅凭第一人称视觉、无特权信息，需从场景布局与外观推断目标，并操作机关完成任务。原文报告前沿模型成功率从 Claude Opus 4.8 的 25.6% 升至 Gemini 4 Neon 的 98.1%；未披露延迟、成本与开源协议。",
           "tags": [
             "评测",
@@ -823,6 +823,23 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
+          "title": "DeskDive：Rust 桌面采集工具，支持 DeepSeek 与 MCP",
+          "original_title": "lymvista/DeskDive",
+          "url": "https://github.com/lymvista/DeskDive",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 18:39",
+          "metric": "★ 4.2k",
+          "takeaway": "DeskDive 是近 30 天新建的 Rust 项目，已获 4225 stars，体积约 10–14 MB，定位为 OpenAI Skydive 的开源替代；宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS 三端。模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型，并以 stdio MCP 形式暴露能力，便于接入 Agent 工具链。原文未披露开源协议与延迟测试方法，落地前需自行验证。",
+          "tags": [
+            "开源",
+            "MCP"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "opengame：让编程 Agent 开发并发布小游戏的开源项目",
           "original_title": "nexu-io/opengame",
           "url": "https://github.com/nexu-io/opengame",
@@ -837,7 +854,7 @@
             "Agent"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-20 12:55"
+          "published_at": "2026-12-20 16:30"
         },
         {
           "title": "papercraft：Agent skill 生成立体纸艺风格的游戏与交互网页",
@@ -848,7 +865,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-20",
           "published_at": "2026-12-20 11:04",
-          "metric": "★ 4.9k",
+          "metric": "★ 5.0k",
           "takeaway": "项目近 30 天新建，已获 4938 stars，用 JavaScript 实现，形态是一个 Agent skill：由 Agent 调用后生成游戏、交互场景、网页与动画，输出统一为手工立体贺卡（pop-up papercraft）风格。它的价值在于把强风格化的前端产物封装成可复用的 Agent 能力，而不是做通用代码生成；原文未披露依赖的具体模型、生成质量的评测结果与开源协议，实际采用前需自行验证。",
           "tags": [
             "Agent",
@@ -983,7 +1000,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-18",
-          "metric": "★ 34.2k",
+          "metric": "★ 34.9k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -1059,23 +1076,6 @@
             "Agent"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Open WebUI v0.14.1：新增可保存 Artifacts 与共享画布",
-          "original_title": "open-webui/open-webui v0.14.1",
-          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.1",
-          "extra_url": "https://github.com/open-webui/open-webui",
-          "extra_label": "仓库主页",
-          "source": "GitHub Release",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17 17:10",
-          "metric": "v0.14.1",
-          "takeaway": "该版本新增可保存的 Artifacts，支持附到其他会话、恢复历史版本并共享数据；同时加入多人共享画布，可协作绘制图表、评论并导出 PNG 或 JSON Canvas，还支持让助手生成流程图。",
-          "tags": [
-            "开源",
-            "工具链"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -1085,6 +1085,23 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "HN 热议：第三方站点称 DeepSeek v4.1 Flash 达 812 token/s",
+          "original_title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "extra_url": "https://news.ycombinator.com/item?id=50972876",
+          "extra_label": "HN 讨论（181 评）",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 10:44",
+          "metric": "▲ 423",
+          "takeaway": "第三方比价站 compute.cheap 的页面在 HN 获 423 赞、181 条评论，宣称提供「最便宜/最快」的 DeepSeek v4.1 1214 Flash，速度 812 token/s。该型号无官方对应发布，页面未披露上下文长度、量化精度、测速口径、价格与授权，讨论多集中在 uncensored 合规与测速方法。建议用自有负载复测吞吐与输出质量后再判断。",
+          "tags": [
+            "DeepSeek",
+            "推理"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "HN 热议：Opus 5.5 拒绝任何“生物学相关”代码",
           "original_title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
           "url": "https://news.ycombinator.com/item?id=50968353",
@@ -1093,7 +1110,7 @@
           "source": "Hacker News",
           "date": "2026-12-20",
           "published_at": "2026-12-20 02:29",
-          "metric": "▲ 1248",
+          "metric": "▲ 1495",
           "takeaway": "Hacker News 讨论中用户称 Opus 5.5 拒绝处理任何“与生物学沾边”的代码，帖子获 1248 赞、407 条评论。原文未披露具体拒答率、触发条件或官方回应；工程上需为生物信息、计算生物等正常研发任务预留模型路由与人工复核，避免安全策略误伤。",
           "tags": [
             "LLM",
@@ -1110,7 +1127,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 22:06",
-          "metric": "▲ 2187",
+          "metric": "▲ 2472",
           "takeaway": "Hacker News 上由一条推文引发的讨论获得 618 赞、221 条评论，核心观点认为 Anthropic 正成为科研自由的威胁之一，指向模型厂商对研究用途的访问限制与使用条款。原帖与讨论未披露具体政策条款、模型版本或量化指标；从工程视角看，依赖闭源 API 的科研工作流应预留可替代模型，并加入合规审查环节。",
           "tags": [
             "Anthropic",
@@ -1144,7 +1161,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 11:07",
-          "metric": "▲ 407",
+          "metric": "▲ 416",
           "takeaway": "该帖是 HN 上的开放式提问，讨论非核心研究团队如何为开源模型做贡献；评论集中在数据整理与清洗、评测集与 bad case 反馈、推理框架适配与本地量化、文档维护和复现 issue 等低成本切入点。帖子本身未披露模型规模、benchmark 数值或工具链版本，内容以经验性建议为主。工程落地参考是把“贡献”拆成可交付的小任务，并与社区的 issue/PR 流程对齐。",
           "tags": [
             "开源",
@@ -1161,7 +1178,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 09:45",
-          "metric": "▲ 769",
+          "metric": "▲ 783",
           "takeaway": "Anthropic 发布新公告，称将扩展 AI 研究安全防护；该话题在 Hacker News 获 533 赞、561 条评论，争论集中研究自由与风险管控的边界。现有信息未披露具体阈值、审查流程与生效时间。工程团队需留意研究用途的访问与发布审查，可能影响开源权重、评测复现与跨机构协作。",
           "tags": [
             "安全",
@@ -1178,7 +1195,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 07:17",
-          "metric": "▲ 567",
+          "metric": "▲ 572",
           "takeaway": "技术博客 modulovalue 发文称，Anthropic 经形式验证的 Rattle 解析器中存在三个 bug，该话题在 Hacker News 获得 382 赞、90 条评论。讨论集中在“已验证”通常只覆盖规范内的性质，规范未覆盖的边界条件和实现细节仍可能出错；这说明验证范围与实际使用场景存在差距，工程上需额外把关。补充信息未披露具体触发条件、影响版本与修复状态，采用前建议先核实原文。",
           "tags": [
             "解析器",
@@ -1195,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 03:57",
-          "metric": "▲ 413",
+          "metric": "▲ 414",
           "takeaway": "该项目在单张 RTX 3090（24GB 显存）上运行标称 95B 参数的 Mistral 5 Nano，实测吞吐 107.9 tok/s，代码托管于 GitHub 仓库 chonk.cpp。原文未披露量化位宽、显存占用、上下文长度与批大小，也未说明是否依赖 MoE 稀疏激活或分层卸载，因此单卡跑 95B 的可行性仍需可复现的实测数据佐证；HN 上 82 条评论多集中在数字的可验证性上。",
           "tags": [
             "推理",
@@ -1212,7 +1229,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 00:15",
-          "metric": "▲ 799",
+          "metric": "▲ 804",
           "takeaway": "Anthropic 在 GitHub 上发布的 Rattle 项目进入 Hacker News 热门讨论，获 611 赞、371 条评论，评论数与点赞数的比例偏高，说明争议或细节讨论较多。现有信息未披露其具体功能定位、架构设计、性能数据与开源协议，暂时无法判断工程可用性；建议直接阅读仓库 README、示例与 issue 区，再评估是否接入现有工具链。",
           "tags": [
             "Anthropic",
@@ -1314,28 +1331,11 @@
           "source": "Hacker News",
           "date": "2026-12-17",
           "published_at": "2026-12-17 07:02",
-          "metric": "▲ 508",
+          "metric": "▲ 509",
           "takeaway": "80 岁开发者的 Show HN 项目 WisdomTable 登上热门，从命名与讨论看，可能是用 LLM 组织多视角对话的「智慧圆桌」类应用；技术栈未公开，参考价值在于非专业背景开发者借助现成模型落地产品，以及对话产品的交互设计思路。",
           "tags": [
             "Agent",
             "工具链"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "DeepSeek V4.1 Flash 在自建编码基准上超过 Sonnet 5.5",
-          "original_title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
-          "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
-          "extra_url": "https://news.ycombinator.com/item?id=50922254",
-          "extra_label": "HN 讨论（99 评）",
-          "source": "Hacker News",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17 00:53",
-          "metric": "▲ 238",
-          "takeaway": "Hacker News 上引发 238 赞、99 条评论的讨论，指向 requesty.ai 的自建编码基准：其称 DeepSeek V4.1 Flash 在该基准上超过 Claude Sonnet 5.5 与 GPT-6 Astra。原文未披露参数规模、价格、延迟与测试集构成，且属单一平台自建评测，横向排名需独立复现后再采信。",
-          "tags": [
-            "DeepSeek",
-            "评测"
           ],
           "llm_summarized": true
         }
