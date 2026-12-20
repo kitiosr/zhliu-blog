@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 01:04",
+  "updated_at": "2026-12-20 12:59",
   "llm_enabled": true,
   "briefing": [
     {
@@ -7,8 +7,8 @@
       "section_title": "国内大模型",
       "source": "量子位",
       "date": "2026-12-18",
-      "headline": "MiniMax 联合 40 位专家推出金融 AI 评测基准",
-      "detail": "该基准定位专业高难题，不做通用能力刷分；题量、评分维度与参评成绩均未披露，接入前需核验领域覆盖度。",
+      "headline": "MiniMax 发布金融 AI 评测基准，40 位专家共建",
+      "detail": "定位高难度领域考卷，但题量、评分维度与参评成绩均未披露，采用前需核实其覆盖度与通用基准的差异。",
       "url": "https://www.qbitai.com/2026/12/517972.html"
     },
     {
@@ -16,8 +16,8 @@
       "section_title": "海外前沿",
       "source": "Latent Space",
       "date": "2026-12-19",
-      "headline": "三天内，OpenAI、Google、Thinking Machines 连发实时双工模型",
-      "detail": "语音交互从回合制转向持续双向流式，成本被压到极低；参数量、端到端延迟与定价未公开，落地需自测。",
+      "headline": "OpenAI、Google 三天内连发实时双工交互模型",
+      "detail": "语音交互由回合制转向持续双向流式；参数量、端到端延迟与定价未公开，接入前需自行压测核实。",
       "url": "https://latent.space/p/ainews-gpt-live-1-2/"
     },
     {
@@ -25,9 +25,9 @@
       "section_title": "论文速递",
       "source": "HF Daily Papers",
       "date": "2026-12-17",
-      "headline": "Proposer/Solver 自进化闭环会把共同错误固化下来",
-      "detail": "在 POPE 与 HallusionBench 的七个检查点上，一致错误占错误多数答案的 14.5%–76.7%，需接地课程筛选可信信号。",
-      "url": "https://arxiv.org/abs/2612.29446"
+      "headline": "JoDD 用线性链 CRF 头改进离散扩散联合采样",
+      "detail": "在冻结主干上加小型 CRF 头，对缺失 token 做全词表精确归一化与边缘化，缓解低步数下质量骤降；原文未披露实测指标。",
+      "url": "https://arxiv.org/abs/2612.29437"
     }
   ],
   "sections": {
@@ -62,7 +62,7 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-18",
           "published_at": "2026-12-18 19:44",
-          "metric": "♥ 19",
+          "metric": "♥ 22",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 tencent/Qwen4-35B-A3B-DSpine2-b8，标签含 qwen3、dspine2、speculative-decoding、draft-model，即面向 Qwen 系 MoE（35B 总参、A3B 激活）的投机解码草稿模型，用于降低推理延迟。当前社区热度偏低（15 likes、近 30 天 14 次下载），原文未披露接受率、加速比与显存开销，接入前需自行压测。",
           "tags": [
             "Qwen",
@@ -266,7 +266,7 @@
           "source": "月之暗面 Kimi",
           "date": "2026-12-17",
           "published_at": "2026-12-17 14:50",
-          "metric": "♥ 2406",
+          "metric": "♥ 2435",
           "takeaway": "Kimi-K3.1-Pro 已上线 Hugging Face，任务类型为 image-text-to-text，标签里包含 compressed-tensors，提示可能提供量化压缩权重，便于部署；官方模型卡没有披露参数量和评测结果，近 30 天 17 万次下载可以作为观察实际使用热度的参考。",
           "tags": [
             "Kimi",
@@ -298,6 +298,40 @@
       "eyebrow": "Global Frontier",
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
+        {
+          "title": "FAA 举报人称 AI 工具 SMART 系统仓促上线，空管人员困惑沮丧",
+          "original_title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "TechCrunch AI",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 04:43",
+          "metric": "",
+          "takeaway": "美国联邦航空管理局（FAA）一名空管人员以举报人身份表示，AI 工具 SMART 系统的“仓促整合”让同事“困惑且沮丧”，这说明培训与流程配套不足。原文未披露该系统的具体功能、部署范围、错误率或任何安全指标，也未给出时间线与改进计划。对高风险调度类场景，上线前应明确人机分工、试点范围与回滚路径。",
+          "tags": [
+            "安全",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Anthropic 研究限制引争议：安全边界还是竞争壁垒？",
+          "original_title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "TechCrunch AI",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 04:05",
+          "metric": "",
+          "takeaway": "TechCrunch 讨论 Anthropic 对 AI 研究的限制措施，质疑其究竟出于安全还是为压制竞争对手；Anthropic 回应称“预期这一做法不受欢迎”。原文未披露限制的具体范围、适用对象、生效时间及对开放研究或 API 条款的影响，工程团队应关注后续政策细节与合规成本。",
+          "tags": [
+            "Anthropic",
+            "安全"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "OpenAI、Google、Thinking Machines 三天内连发实时双工交互模型",
           "original_title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
@@ -460,7 +494,7 @@
           "source": "OpenAI",
           "date": "2026-12-18",
           "published_at": "2026-12-18 16:00",
-          "metric": "▲ 442",
+          "metric": "▲ 462",
           "takeaway": "GPT-Live-1.2 在 ChatGPT 和 OpenAI API 中引入全双工视频：模型可在持续接收你共享画面与语音的同时实时输出回应，交互从看、听、说轮流进行变为并发进行。官方未披露模型规模、端到端延迟、价格与速率限制。工程落地需重点关注视频帧与音频的流式并发上传、会话状态管理以及实时推理的成本与并发控制。",
           "tags": [
             "OpenAI",
@@ -516,40 +550,6 @@
           "tags": [
             "推理",
             "实时"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "印度深科技融资遇冷：2026 年获首轮投资的初创数量下降 53%",
-          "original_title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-          "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-18",
-          "published_at": "2026-12-18 09:02",
-          "metric": "",
-          "takeaway": "TechCrunch 报道印度深科技的产业雄心与本土 VC 的风险偏好存在错配：Copperhead 融资受阻，2026 年拿到首轮投资的印度深科技初创数量同比下降 53%。原文未披露具体轮次金额、估值与技术指标，属资本生态层面的观察而非技术进展。工程视角的参考是：长周期硬件与底层技术项目依赖耐心资本，融资窗口收窄时需提前压缩现金流与产品落地节奏。",
-          "tags": [
-            "深科技",
-            "创投"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Qwen4 单一 LoRA 适配器：覆盖各推理档位的 Agentic 编码",
-          "original_title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Hugging Face",
-          "date": "2026-12-18",
-          "published_at": "2026-12-18 08:00",
-          "metric": "",
-          "takeaway": "Hugging Face 发布面向 Qwen4 的 harness 适配器：用单个 LoRA 覆盖不同推理档位下的 Agentic 编码任务，减少按档位维护多套适配器的成本，简化部署与切换。原文仅给出标题，未披露参数量、训练数据、覆盖档位数、延迟与开源协议，落地前需查模型卡与实测。",
-          "tags": [
-            "Qwen",
-            "Agent"
           ],
           "llm_summarized": true
         }
@@ -671,7 +671,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 17:40",
-          "metric": "▲ 80",
+          "metric": "▲ 83",
           "takeaway": "该基准基于物理仿真，覆盖 12 个场景、5 个领域、48 个任务（L1–L4）；它沿指令抽象度与机器人控制两个维度分别设置两级，共形成 96 个变体。High-Level 赛道使用双视角、离散导航、位姿交互与能量预算，用于隔离并考察认知决策；Native 赛道通过统一接口提供 base、关节、夹爪与传感器控制，并覆盖 5 个仿真机器人。评测包含 10 种配置与 20 名人类对照，具体分数未披露。",
           "tags": [
             "Agent",
@@ -688,7 +688,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 15:24",
-          "metric": "▲ 6",
+          "metric": "▲ 7",
           "takeaway": "A²-JEPA 针对 JEPA 世界模型的目标条件规划泛化问题，把“动作激励”与“动作推断”结合：前者主动激发动作后果，后者从观测中反推动作，使模型在超出专家示范分布的目标上仍能规划。原文未披露模型规模、基准成绩与开源协议，工程上可关注其将动作动力学学习与规划耦合的思路。",
           "tags": [
             "世界模型",
@@ -705,7 +705,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 12:52",
-          "metric": "▲ 11",
+          "metric": "▲ 12",
           "takeaway": "论文在本地类网页语料中，让 35B 参数搜索 Agent 通过策略引导的任务合成自生成问题，并结合异步强化学习训练。核心是用自产任务缓解长程搜索训练数据稀缺，从而提升多步检索准确率并取得较强基准结果；原文未披露具体基准分数、语料规模与开源协议。",
           "tags": [
             "Agent",
@@ -756,7 +756,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-17",
           "published_at": "2026-12-17 03:00",
-          "metric": "▲ 10",
+          "metric": "▲ 11",
           "takeaway": "OctoPhys针对多事件并发视频生成中的物理不合理问题，提出正交解耦思路：先把同时发生的独立事件分离，再分别对齐合理动力学。原文未披露模型规模、训练数据、评测指标与开源协议；工程落地时需评估解耦模块接入现有视频扩散模型的成本及并发事件一致性。",
           "tags": [
             "论文",
@@ -790,7 +790,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-16",
           "published_at": "2026-12-16 12:25",
-          "metric": "▲ 20",
+          "metric": "▲ 21",
           "takeaway": "SceneCompiler 是一个免训练框架，用于回答单目视频中的空间问题：它先按问题挑选少量包含目标物体及其周边信息的帧，把这些帧编译成简化的可执行3D场景，再从能暴露被问空间关系的视角渲染给 VLM。它不处理整段视频，从而避免大量冗余帧消耗 token；评测覆盖 GPT、Gemini、Qwen 三类骨干，但原文未披露具体的 token 削减比例与准确率数字。",
           "tags": [
             "多模态",
@@ -837,7 +837,24 @@
             "Agent"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-20 01:00"
+          "published_at": "2026-12-20 12:55"
+        },
+        {
+          "title": "papercraft：Agent skill 生成立体纸艺风格的游戏与交互网页",
+          "original_title": "xikhar/papercraft",
+          "url": "https://github.com/xikhar/papercraft",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 11:04",
+          "metric": "★ 4.9k",
+          "takeaway": "项目近 30 天新建，已获 4938 stars，用 JavaScript 实现，形态是一个 Agent skill：由 Agent 调用后生成游戏、交互场景、网页与动画，输出统一为手工立体贺卡（pop-up papercraft）风格。它的价值在于把强风格化的前端产物封装成可复用的 Agent 能力，而不是做通用代码生成；原文未披露依赖的具体模型、生成质量的评测结果与开源协议，实际采用前需自行验证。",
+          "tags": [
+            "Agent",
+            "工具链"
+          ],
+          "llm_summarized": true
         },
         {
           "title": "数据经纪商退出请求自动化脚本 f-ck_data_brokers",
@@ -846,15 +863,32 @@
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-19",
-          "metric": "★ 10.8k",
+          "date": "2026-12-20",
+          "metric": "★ 10.9k",
           "takeaway": "这是一个 Python 脚本，代替用户向数据经纪商批量发送退出（opt-out）与数据删除请求，将逐家填表、发邮件的流程自动化。工程上可参考其请求模板与流程组织方式；实际效果取决于各经纪商的响应，现有信息未披露覆盖名单与成功率。",
           "tags": [
             "开源",
             "安全"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-19 23:47"
+          "published_at": "2026-12-20 09:09"
+        },
+        {
+          "title": "Ollama：mlxrunner 支持 NemoChonk 与草稿式解码",
+          "original_title": "ollama/ollama v0.40.25",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "extra_url": "https://github.com/ollama/ollama",
+          "extra_label": "仓库主页",
+          "source": "GitHub Release",
+          "date": "2026-12-19",
+          "published_at": "2026-12-19 17:09",
+          "metric": "v0.40.25",
+          "takeaway": "v0.40.25 主要围绕 mlxrunner 后端：新增单次验证后预起草下一块的草稿式解码，支持带量化主干导入的 NemoChonk（Mistral 5），llama.cpp 升级至 b13494，新增 muse-glimmer-1.5 模型条目，无头 Linux 登录不再拉起浏览器。说明未给出性能数据。",
+          "tags": [
+            "Ollama",
+            "推理"
+          ],
+          "llm_summarized": true
         },
         {
           "title": "fast-anything：为 Agent 提供慢命令剖析与优化验证",
@@ -864,7 +898,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-19",
-          "metric": "★ 7.9k",
+          "metric": "★ 8.0k",
           "takeaway": "输入一条「感觉慢」的命令，它先做性能剖析，再在私有副本中试改，用 diff、耗时与内存开销证明优化是否成立；提供 CLI、MCP server 和编码 Agent 插件。思路可参考：把性能排查做成可验证的 Agent 闭环。",
           "tags": [
             "工具链",
@@ -949,7 +983,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-18",
-          "metric": "★ 33.1k",
+          "metric": "★ 34.2k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -1042,40 +1076,6 @@
             "工具链"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Popost：用 AI Agent 把社交链接转成可编辑项目",
-          "original_title": "PopostAI/popost",
-          "url": "https://github.com/PopostAI/popost",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17 14:17",
-          "metric": "★ 4.5k",
-          "takeaway": "Popost 近 30 天获 4458 stars，可将 TikTok、Instagram、YouTube 等 10+ 平台链接转为可编辑视频/图文项目，内置 200+ 模板，兼容 Codex、Claude Code 等 20+ Agent，支持本地免费运行。可参考其多平台解析与Agent 编排；开源协议与生成质量未披露。",
-          "tags": [
-            "开源",
-            "Agent"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Claude Code v2.1.351：bug 修复与可靠性改进",
-          "original_title": "anthropics/claude-code v2.1.351",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
-          "extra_url": "https://github.com/anthropics/claude-code",
-          "extra_label": "仓库主页",
-          "source": "GitHub Release",
-          "date": "2026-12-17",
-          "metric": "v2.1.351",
-          "takeaway": "anthropics/claude-code 发布 v2.1.351，更新说明仅提到 bug 修复与可靠性改进，未列出具体条目，暂无法判断对现有工作流的具体影响；建议升级后观察稳定性与回归情况。",
-          "tags": [
-            "工具链",
-            "Agent"
-          ],
-          "llm_summarized": true,
-          "published_at": "2026-12-17 07:15"
         }
       ]
     },
@@ -1085,6 +1085,23 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "HN 热议：Opus 5.5 拒绝任何“生物学相关”代码",
+          "original_title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+          "url": "https://news.ycombinator.com/item?id=50968353",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "published_at": "2026-12-20 02:29",
+          "metric": "▲ 1248",
+          "takeaway": "Hacker News 讨论中用户称 Opus 5.5 拒绝处理任何“与生物学沾边”的代码，帖子获 1248 赞、407 条评论。原文未披露具体拒答率、触发条件或官方回应；工程上需为生物信息、计算生物等正常研发任务预留模型路由与人工复核，避免安全策略误伤。",
+          "tags": [
+            "LLM",
+            "安全"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Hacker News 热议：Anthropic 被指威胁科研自由",
           "original_title": "Anthropic is becoming one of the greatest threats to scientific freedom",
           "url": "https://twitter.com/mark_k/status/2134189805395120497",
@@ -1093,7 +1110,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 22:06",
-          "metric": "▲ 618",
+          "metric": "▲ 2187",
           "takeaway": "Hacker News 上由一条推文引发的讨论获得 618 赞、221 条评论，核心观点认为 Anthropic 正成为科研自由的威胁之一，指向模型厂商对研究用途的访问限制与使用条款。原帖与讨论未披露具体政策条款、模型版本或量化指标；从工程视角看，依赖闭源 API 的科研工作流应预留可替代模型，并加入合规审查环节。",
           "tags": [
             "Anthropic",
@@ -1127,7 +1144,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 11:07",
-          "metric": "▲ 365",
+          "metric": "▲ 407",
           "takeaway": "该帖是 HN 上的开放式提问，讨论非核心研究团队如何为开源模型做贡献；评论集中在数据整理与清洗、评测集与 bad case 反馈、推理框架适配与本地量化、文档维护和复现 issue 等低成本切入点。帖子本身未披露模型规模、benchmark 数值或工具链版本，内容以经验性建议为主。工程落地参考是把“贡献”拆成可交付的小任务，并与社区的 issue/PR 流程对齐。",
           "tags": [
             "开源",
@@ -1144,7 +1161,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 09:45",
-          "metric": "▲ 637",
+          "metric": "▲ 769",
           "takeaway": "Anthropic 发布新公告，称将扩展 AI 研究安全防护；该话题在 Hacker News 获 533 赞、561 条评论，争论集中研究自由与风险管控的边界。现有信息未披露具体阈值、审查流程与生效时间。工程团队需留意研究用途的访问与发布审查，可能影响开源权重、评测复现与跨机构协作。",
           "tags": [
             "安全",
@@ -1161,7 +1178,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 07:17",
-          "metric": "▲ 537",
+          "metric": "▲ 567",
           "takeaway": "技术博客 modulovalue 发文称，Anthropic 经形式验证的 Rattle 解析器中存在三个 bug，该话题在 Hacker News 获得 382 赞、90 条评论。讨论集中在“已验证”通常只覆盖规范内的性质，规范未覆盖的边界条件和实现细节仍可能出错；这说明验证范围与实际使用场景存在差距，工程上需额外把关。补充信息未披露具体触发条件、影响版本与修复状态，采用前建议先核实原文。",
           "tags": [
             "解析器",
@@ -1178,7 +1195,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 03:57",
-          "metric": "▲ 385",
+          "metric": "▲ 413",
           "takeaway": "该项目在单张 RTX 3090（24GB 显存）上运行标称 95B 参数的 Mistral 5 Nano，实测吞吐 107.9 tok/s，代码托管于 GitHub 仓库 chonk.cpp。原文未披露量化位宽、显存占用、上下文长度与批大小，也未说明是否依赖 MoE 稀疏激活或分层卸载，因此单卡跑 95B 的可行性仍需可复现的实测数据佐证；HN 上 82 条评论多集中在数字的可验证性上。",
           "tags": [
             "推理",
@@ -1195,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-19",
           "published_at": "2026-12-19 00:15",
-          "metric": "▲ 675",
+          "metric": "▲ 799",
           "takeaway": "Anthropic 在 GitHub 上发布的 Rattle 项目进入 Hacker News 热门讨论，获 611 赞、371 条评论，评论数与点赞数的比例偏高，说明争议或细节讨论较多。现有信息未披露其具体功能定位、架构设计、性能数据与开源协议，暂时无法判断工程可用性；建议直接阅读仓库 README、示例与 issue 区，再评估是否接入现有工具链。",
           "tags": [
             "Anthropic",
@@ -1263,7 +1280,7 @@
           "source": "Hacker News",
           "date": "2026-12-18",
           "published_at": "2026-12-18 00:45",
-          "metric": "▲ 459",
+          "metric": "▲ 460",
           "takeaway": "有开发者称，其整个 GCP 项目因疑似违反 Gemini 使用条款被 Google 暂停，受影响范围不只是相关 API 或单个账号权限；作者在博客记录了事件经过。Hacker News 上该帖获 421 赞、188 条评论，讨论集中在云厂商账号级别的封禁会牵连同一项目下的其他服务、申诉渠道是否可用，以及生产环境单一云依赖的风险。原文未披露具体违规条款、停用时长和恢复结果。",
           "tags": [
             "GCP",
@@ -1297,7 +1314,7 @@
           "source": "Hacker News",
           "date": "2026-12-17",
           "published_at": "2026-12-17 07:02",
-          "metric": "▲ 505",
+          "metric": "▲ 508",
           "takeaway": "80 岁开发者的 Show HN 项目 WisdomTable 登上热门，从命名与讨论看，可能是用 LLM 组织多视角对话的「智慧圆桌」类应用；技术栈未公开，参考价值在于非专业背景开发者借助现成模型落地产品，以及对话产品的交互设计思路。",
           "tags": [
             "Agent",
@@ -1321,23 +1338,6 @@
             "评测"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Allstate 称系统几乎持续遭 AI 工具攻击，引发 HN 讨论",
-          "original_title": "Allstate has been attacked almost continuously by AI tools",
-          "url": "https://www.allstate.com/serviceupdate",
-          "extra_url": "https://news.ycombinator.com/item?id=50921788",
-          "extra_label": "HN 讨论（249 评）",
-          "source": "Hacker News",
-          "date": "2026-12-17",
-          "metric": "▲ 556",
-          "takeaway": "Hacker News 上的一则讨论提到，Allstate 表示其系统几乎持续受到 AI 工具发起的攻击，但现有信息只有标题和链接，缺少攻击方式、规模等细节。工程上可关注面向自动化攻击的流量识别、限流与风控策略。",
-          "tags": [
-            "安全",
-            "Agent"
-          ],
-          "llm_summarized": true,
-          "published_at": "2026-12-17 00:22"
         }
       ]
     }
