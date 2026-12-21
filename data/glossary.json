@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,37 @@
     }
   ],
   "terms": [
+    {
+      "id": "self-evolving",
+      "name": "自进化",
+      "zh": "自进化 / 自我改进模型",
+      "en": "Self-Evolving / Self-Improving Models",
+      "category": "frontier",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "自博弈闭环",
+        "自我改进",
+        "Proposer-Solver",
+        "自举数据"
+      ],
+      "used_in": [
+        "通用大模型训练",
+        "Agent 持续优化"
+      ],
+      "one_liner": "模型自己出题、自己作答、自己打分，用生成的数据反复训练自己，在缺少人工标注时持续变强。",
+      "mechanism": "典型做法是拆成出题方（Proposer）与解题方（Solver）：Proposer 生成新任务，Solver 求解，再由奖励模型、一致性判断或可验证答案筛选结果，回流成训练数据驱动下一轮迭代。核心工程权衡在筛选信号的质量——若两侧共享同一偏差，一致的错误答案会被当成正确标签，固化为伪真值；通常需加入接地校验、外部环境反馈或课程难度控制来压噪声，代价是大量采样与打分算力。",
+      "versus": "容易与 RLHF / RLVR 混淆：后两者依赖人工偏好或可验证答案作为奖励，自进化强调任务与数据由模型自己生成，可无外部标注但更易自我强化偏差。也不同于持续学习或在线学习——自进化不必然改架构或实时更新权重，很多实现只是离线重训与数据回流，本质是数据飞轮而非新训练范式。",
+      "examples": "Meta 的 Self-Rewarding Language Models 用模型自评分数构造偏好数据迭代对齐；Absolute Zero 让模型自生成可验证任务并自我求解，摆脱对外部题库的依赖；STaR 用模型自己答对的部分推理轨迹自举微调；今日的 Proposer–Solver 多模态论文则指出出题奖励偏向无效题、Solver 共识会固化共同错误，需引入接地学习课程筛选可信信号。",
+      "match": {
+        "ascii": [],
+        "zh": [
+          "自进化",
+          "自进化 / 自我改进模型"
+        ]
+      },
+      "added_at": "2026-12-21"
+    },
     {
       "id": "full-duplex",
       "name": "实时双工",
