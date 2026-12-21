@@ -660,8 +660,158 @@
     const gCards = Array.from(glossaryGrid.querySelectorAll(".glossary-card"));
     const gCatBtns = Array.from(document.querySelectorAll("[data-glossary-cat]"));
     const gInput = document.getElementById("glossary-search-input");
+    const gHeroWrap = document.getElementById("glossary-hero-search-wrap");
+    const gHeroInput = document.getElementById("glossary-hero-search");
+    const gHeroClear = document.getElementById("glossary-hero-clear");
+    const gHeroCount = document.getElementById("glossary-hero-count");
+    const gHeroResults = document.getElementById("glossary-hero-results");
+    const gToolbar = document.getElementById("glossary-toolbar");
     const gEmpty = document.getElementById("glossary-empty");
     let gCat = "all";
+    let heroActiveIdx = -1;
+
+    const gIndex = gCards.map((card) => {
+      const titleSpans = card.querySelectorAll(".glossary-title > span");
+      const name = titleSpans[0]?.textContent?.trim() || card.id;
+      const zh = titleSpans[1]?.textContent?.trim() || "";
+      const oneLinerEl = card.querySelector(".glossary-oneliner");
+      const oneLiner = oneLinerEl
+        ? oneLinerEl.textContent.replace(/^一句话/, "").trim()
+        : "";
+      return {
+        id: card.id,
+        name,
+        zh,
+        oneLiner,
+        section: card.dataset.section || "global",
+        search: card.dataset.glossarySearch || "",
+        card,
+      };
+    });
+
+    function smoothScrollToEl(el, offset = 20) {
+      if (!el) return;
+      const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerH - offset);
+      window.scrollTo({
+        top,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    }
+
+    function jumpToGlossaryTerm(id) {
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      if (target.hidden) {
+        gCat = "all";
+        for (const b of gCatBtns) {
+          const isAll = b.dataset.glossaryCat === "all";
+          b.classList.toggle("is-active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        }
+        if (gInput) gInput.value = "";
+        if (gHeroInput) gHeroInput.value = "";
+        applyGlossaryFilter();
+      }
+      smoothScrollToEl(target, 20);
+      history.replaceState(null, "", `#${id}`);
+      target.classList.remove("is-pulse");
+      void target.offsetWidth;
+      target.classList.add("is-pulse");
+      setTimeout(() => target.classList.remove("is-pulse"), 1500);
+    }
+
+    function closeHeroResults() {
+      if (!gHeroResults) return;
+      gHeroResults.hidden = true;
+      heroActiveIdx = -1;
+      gHeroInput?.setAttribute("aria-expanded", "false");
+    }
+
+    function updateHeroHighlight() {
+      if (!gHeroResults) return;
+      const opts = Array.from(gHeroResults.querySelectorAll(".glossary-hero-result-item"));
+      opts.forEach((opt, idx) => {
+        const active = idx === heroActiveIdx;
+        opt.classList.toggle("is-selected", active);
+        opt.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    function renderHeroResults(rawQuery) {
+      if (!gHeroResults || !gHeroInput) return;
+      const q = rawQuery.trim().toLowerCase();
+      if (gHeroClear) gHeroClear.hidden = !q;
+
+      if (!q) {
+        if (gHeroCount) gHeroCount.textContent = `${gIndex.length} 词条`;
+        closeHeroResults();
+        return;
+      }
+
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const matches = gIndex.filter((item) => tokens.every((t) => item.search.includes(t)));
+      if (gHeroCount) gHeroCount.textContent = `命中 ${matches.length} 条`;
+
+      gHeroResults.innerHTML = "";
+      heroActiveIdx = -1;
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "glossary-hero-result-empty";
+        empty.textContent = `未找到「${rawQuery.trim()}」相关术语，试试 JEPA、DiT、MCP、MoE 或 Sandbox`;
+        gHeroResults.appendChild(empty);
+      } else {
+        for (const item of matches.slice(0, 6)) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "glossary-hero-result-item";
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", "false");
+          btn.dataset.section = item.section;
+          btn.dataset.resultId = item.id;
+
+          const head = document.createElement("span");
+          head.className = "glossary-hero-result-head";
+          const dot = document.createElement("i");
+          dot.className = "sec-dot";
+          dot.setAttribute("aria-hidden", "true");
+          const title = document.createElement("strong");
+          title.textContent = item.name;
+          head.append(dot, title);
+          if (item.zh && item.zh !== item.name) {
+            const zh = document.createElement("span");
+            zh.className = "glossary-hero-result-zh";
+            zh.textContent = item.zh;
+            head.appendChild(zh);
+          }
+
+          const desc = document.createElement("span");
+          desc.className = "glossary-hero-result-desc";
+          desc.textContent = item.oneLiner;
+
+          btn.append(head, desc);
+          btn.addEventListener("click", () => {
+            closeHeroResults();
+            jumpToGlossaryTerm(item.id);
+          });
+          gHeroResults.appendChild(btn);
+        }
+
+        const foot = document.createElement("button");
+        foot.type = "button";
+        foot.className = "glossary-hero-result-foot";
+        foot.textContent = `在下方词典中查看全部 ${matches.length} 条筛选结果 ↵`;
+        foot.addEventListener("click", () => {
+          closeHeroResults();
+          smoothScrollToEl(gToolbar, 14);
+        });
+        gHeroResults.appendChild(foot);
+      }
+
+      gHeroResults.hidden = false;
+      gHeroInput.setAttribute("aria-expanded", "true");
+    }
 
     function applyGlossaryFilter() {
       const q = (gInput?.value || "").trim().toLowerCase();
@@ -679,6 +829,9 @@
         if (show) visible++;
       }
       if (gEmpty) gEmpty.hidden = visible > 0;
+      if (gHeroCount) {
+        gHeroCount.textContent = q ? `命中 ${visible} 条` : `${gIndex.length} 词条`;
+      }
     }
 
     for (const btn of gCatBtns) {
@@ -693,7 +846,82 @@
       });
     }
 
-    gInput?.addEventListener("input", applyGlossaryFilter);
+    gInput?.addEventListener("input", () => {
+      if (gHeroInput && gHeroInput.value !== gInput.value) {
+        gHeroInput.value = gInput.value;
+      }
+      if (gHeroClear) gHeroClear.hidden = !gInput.value.trim();
+      applyGlossaryFilter();
+    });
+
+    gHeroInput?.addEventListener("input", () => {
+      if (gInput) gInput.value = gHeroInput.value;
+      if (gHeroInput.value.trim() && gCat !== "all") {
+        gCat = "all";
+        for (const b of gCatBtns) {
+          const isAll = b.dataset.glossaryCat === "all";
+          b.classList.toggle("is-active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        }
+      }
+      applyGlossaryFilter();
+      renderHeroResults(gHeroInput.value);
+    });
+
+    gHeroInput?.addEventListener("focus", () => {
+      if (gHeroInput.value.trim()) renderHeroResults(gHeroInput.value);
+    });
+
+    gHeroInput?.addEventListener("keydown", (event) => {
+      const opts = gHeroResults && !gHeroResults.hidden
+        ? Array.from(gHeroResults.querySelectorAll(".glossary-hero-result-item"))
+        : [];
+      if (event.key === "ArrowDown" && opts.length) {
+        event.preventDefault();
+        heroActiveIdx = (heroActiveIdx + 1) % opts.length;
+        updateHeroHighlight();
+      } else if (event.key === "ArrowUp" && opts.length) {
+        event.preventDefault();
+        heroActiveIdx = (heroActiveIdx - 1 + opts.length) % opts.length;
+        updateHeroHighlight();
+      } else if (event.key === "Enter") {
+        if (heroActiveIdx >= 0 && opts[heroActiveIdx]) {
+          event.preventDefault();
+          const id = opts[heroActiveIdx].dataset.resultId;
+          closeHeroResults();
+          jumpToGlossaryTerm(id);
+        } else if (gHeroInput.value.trim()) {
+          event.preventDefault();
+          closeHeroResults();
+          smoothScrollToEl(gToolbar, 14);
+        }
+      } else if (event.key === "Escape") {
+        if (gHeroResults && !gHeroResults.hidden) {
+          event.preventDefault();
+          closeHeroResults();
+        } else if (gHeroInput.value) {
+          event.preventDefault();
+          gHeroInput.value = "";
+          if (gInput) gInput.value = "";
+          applyGlossaryFilter();
+          renderHeroResults("");
+        }
+      }
+    });
+
+    gHeroClear?.addEventListener("click", () => {
+      if (gHeroInput) gHeroInput.value = "";
+      if (gInput) gInput.value = "";
+      applyGlossaryFilter();
+      renderHeroResults("");
+      gHeroInput?.focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (gHeroWrap && !gHeroWrap.contains(event.target)) {
+        closeHeroResults();
+      }
+    });
 
     glossaryGrid.addEventListener("click", async (event) => {
       const shareBtn = event.target.closest(".glossary-share[data-copy-anchor]");
@@ -747,34 +975,10 @@
       const jump = event.target.closest("[data-jump-term]");
       if (!jump) return;
       const id = jump.dataset.jumpTerm;
-      const target = id ? document.getElementById(id) : null;
-      if (!target) return;
+      if (!id || !document.getElementById(id)) return;
       event.preventDefault();
-
-      // Ensure target card isn't hidden by an active category/search filter
-      if (target.hidden) {
-        gCat = "all";
-        for (const b of gCatBtns) {
-          const isAll = b.dataset.glossaryCat === "all";
-          b.classList.toggle("is-active", isAll);
-          b.setAttribute("aria-pressed", String(isAll));
-        }
-        if (gInput) gInput.value = "";
-        applyGlossaryFilter();
-      }
-
-      const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
-      const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerH - 20);
-      window.scrollTo({
-        top,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
-      history.replaceState(null, "", `#${id}`);
-
-      target.classList.remove("is-pulse");
-      void target.offsetWidth;
-      target.classList.add("is-pulse");
-      setTimeout(() => target.classList.remove("is-pulse"), 1500);
+      closeHeroResults();
+      jumpToGlossaryTerm(id);
     });
   }
 

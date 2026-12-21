@@ -1509,7 +1509,7 @@
     {
       "key": "prod-agent",
       "label": "企业生产 Agent",
-      "section": "community",
+      "section": "enterprise",
       "models": "客服工单 Agent · 研发运维 Agent · 财务审批 / 数据分析 Agent",
       "tagline": "Demo 跑通只需要一天，真正能进生产环境扛住真实流量、权限审计和偶发故障，靠的是外层一整套「沙箱 + 审批 + 追踪 + 回归评测」护栏体系。",
       "steps": [

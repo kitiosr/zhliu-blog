@@ -16,18 +16,87 @@
   {{- $termSecMap = merge $termSecMap (dict .id (index $secMap .category | default "global")) -}}
 {{- end -}}
 
-<section class="notes-hero radar-hero" aria-labelledby="notes-heading">
-  <div>
-    <p class="eyebrow">{{ .Params.eyebrow | default "AI Glossary" }}</p>
-    <h1 id="notes-heading">{{ .Title }}</h1>
-    <p>{{ .Params.summary }}</p>
-    <nav class="glossary-quick-anchors" aria-label="本页区块跳转">
-      <a href="#blueprint-section">模型技术栈透视（{{ len $blueprints }}）</a>
-      <a href="#glossary-toolbar">术语词典（{{ len $terms }}）</a>
-      <a href="#decision-matrices">工程选型决策表（{{ len $matrices }}）</a>
-    </nav>
+{{- $featuredHotIDs := slice "dit" "moe" "mcp" "jepa" "sandbox" "rlvr" -}}
+{{- $featuredHots := slice -}}
+{{- range $fid := $featuredHotIDs -}}
+  {{- range $terms -}}
+    {{- if eq .id $fid -}}{{ $featuredHots = $featuredHots | append . }}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="glossary-hero" aria-labelledby="glossary-heading">
+  <div class="glossary-hero-bg" aria-hidden="true"></div>
+  <div class="glossary-hero-main">
+    <p class="glossary-hero-badge">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>{{ .Params.eyebrow | default "AI Concept & Architecture Guide" }}</span>
+      <span class="glossary-hero-sep" aria-hidden="true">·</span>
+      <span>{{ len $terms }} 词条</span>
+      {{- with $g.updated_at }}<span class="glossary-hero-updated"><span class="glossary-hero-sep" aria-hidden="true">·</span>更新于 {{ . }}</span>{{ end -}}
+    </p>
+    <h1 id="glossary-heading">{{ .Title }}</h1>
+    <p class="glossary-hero-summary">
+      从 Seedance、DeepSeek、企业生产 Agent 等真实产品反推底层技术，用人话讲清 {{ len $terms }} 个高频 AI 概念，并附 {{ len $matrices }} 张工程选型决策表。
+    </p>
+
+    <div class="glossary-hero-search-wrap" id="glossary-hero-search-wrap">
+      <div class="glossary-hero-search">
+        {{ partial "icon.html" "search" }}
+        <input
+          type="search"
+          id="glossary-hero-search"
+          placeholder="搜术语或产品（JEPA、DiT、MCP、Sandbox…）"
+          aria-label="快速搜索 AI 术语"
+          aria-controls="glossary-hero-results"
+          aria-expanded="false"
+          autocomplete="off">
+        <button type="button" class="glossary-hero-clear" id="glossary-hero-clear" aria-label="清空搜索" hidden>
+          {{ partial "icon.html" "x" }}
+        </button>
+        <span class="glossary-hero-count" id="glossary-hero-count">{{ len $terms }} 词条</span>
+      </div>
+      <div class="glossary-hero-results" id="glossary-hero-results" role="listbox" aria-label="即时匹配术语" hidden></div>
+    </div>
+
+    {{- if $featuredHots }}
+    <div class="glossary-hero-hots" aria-label="热门术语速查">
+      <span class="glossary-hero-hots-label">热门速查</span>
+      {{- range $featuredHots }}
+        {{- $hsec := index $secMap .category | default "global" -}}
+        <a class="glossary-hero-hot-chip" href="#{{ .id }}" data-jump-term="{{ .id }}" data-section="{{ $hsec }}">
+          <i class="sec-dot" aria-hidden="true"></i><span>{{ .name }}</span>
+        </a>
+      {{- end }}
+    </div>
+    {{- end }}
   </div>
-  <canvas class="notes-wave" aria-hidden="true" data-topic="{{ .Params.plotStyle | default "ai-infra" }}"></canvas>
+
+  <nav class="glossary-guide-cards" aria-label="本页区块导览">
+    <a class="glossary-guide-card spotlight-card" href="#blueprint-section" data-section="global">
+      <div class="glossary-guide-meta">
+        <span>01 · STACKS</span>
+        <span class="glossary-guide-count">{{ len $blueprints }} 套 {{ partial "icon.html" "arrow-up-right" }}</span>
+      </div>
+      <strong class="glossary-guide-title">模型技术栈透视</strong>
+      <span class="glossary-guide-desc">从视频、语音到 Agent，4 步反推底层工程链路</span>
+    </a>
+    <a class="glossary-guide-card spotlight-card" href="#glossary-toolbar" data-section="opensource">
+      <div class="glossary-guide-meta">
+        <span>02 · DICTIONARY</span>
+        <span class="glossary-guide-count">{{ len $terms }} 词 {{ partial "icon.html" "arrow-up-right" }}</span>
+      </div>
+      <strong class="glossary-guide-title">高频术语词典</strong>
+      <span class="glossary-guide-desc">一句话人话讲清原理、易混辨析与典型产品对照</span>
+    </a>
+    <a class="glossary-guide-card spotlight-card" href="#decision-matrices" data-section="china">
+      <div class="glossary-guide-meta">
+        <span>03 · MATRICES</span>
+        <span class="glossary-guide-count">{{ len $matrices }} 表 {{ partial "icon.html" "arrow-up-right" }}</span>
+      </div>
+      <strong class="glossary-guide-title">工程选型决策表</strong>
+      <span class="glossary-guide-desc">按复杂度、成本与风险边界，一页纸对齐技术方案</span>
+    </a>
+  </nav>
 </section>
 
 {{- if $blueprints }}
@@ -235,6 +304,4 @@
 </section>
 {{- end }}
 
-{{- $plot := resources.Get "js/topic-plot.js" | minify | fingerprint }}
-<script defer src="{{ $plot.RelPermalink }}" integrity="{{ $plot.Data.Integrity }}"></script>
 {{ end }}
