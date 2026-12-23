@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-24",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,37 @@
     }
   ],
   "terms": [
+    {
+      "id": "ai-guardrails",
+      "name": "AI 安全护栏",
+      "zh": "AI 安全护栏",
+      "en": "AI Guardrails",
+      "category": "guardrails",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "Guardrails",
+        "安全过滤",
+        "策略层"
+      ],
+      "used_in": [
+        "企业生产 Agent",
+        "文本大模型"
+      ],
+      "one_liner": "在模型之外加一层可配置的策略与过滤，拦截高风险输入输出并约束工具调用。",
+      "mechanism": "通常由输入检测、输出过滤、权限与工具白名单、审计日志组成，在请求前后做规则或小模型判定，并按风险分级拒绝、改写或转人工。工程权衡是误拒率、延迟与覆盖面的平衡；策略层应与模型能力解耦，便于热更新和可审计，但不能替代模型对齐与最小权限。",
+      "versus": "容易与提示词注入防护、HITL 人工审批混为一谈：提示词注入是攻击面之一，HITL 是高风险动作的审批闸门，而护栏是覆盖全链路的策略执行层。护栏也不是“越严越好”，过度拒答会损害可用性，且中心化策略需保留可配置与可审计。",
+      "examples": "NVIDIA NeMo Guardrails 用可编程策略拦截越狱与越权工具调用；企业 LLM 网关在请求前后接入内容安全与 PII 过滤；Agent 平台用工具白名单和参数校验限制越权操作；Cloudflare 责任 AI 页表述变化提示护栏承诺需落到 DPA 与训练开关。",
+      "match": {
+        "ascii": [
+          "ai guardrails"
+        ],
+        "zh": [
+          "AI 安全护栏"
+        ]
+      },
+      "added_at": "2026-12-24"
+    },
     {
       "id": "cot-monitoring",
       "name": "思维链监控",
