@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,38 @@
     }
   ],
   "terms": [
+    {
+      "id": "long-horizon-agent",
+      "name": "长时程 Agent",
+      "zh": "长时程自主智能体",
+      "en": "Long-Horizon Autonomous Agent",
+      "category": "agent",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "长时运行 Agent",
+        "断点恢复",
+        "任务时间跨度"
+      ],
+      "used_in": [
+        "企业长流程 Agent",
+        "AI 编程与桌面自动化"
+      ],
+      "one_liner": "让 Agent 连续自主工作数小时甚至数天，跨越多个检查点推进同一个目标，而不是一轮对话答完就结束。",
+      "mechanism": "核心是把任务变成可持久化的状态机：每一步把目标、进度与产物写入外部存储，例如文件、数据库或记忆层；上下文窗口只保留当前子目标，超限时压缩摘要。工程权衡在检查点粒度：粒度太粗，一旦中断就要重跑、白费算力；粒度太细，写入与恢复开销又会上升。更关键的是成功率会随步数衰减，单步 95% 在百步任务上不足 1%，因此必须配上验证器、重试预算与人工升级通道。",
+      "versus": "最容易和 Agent Memory 混淆：记忆回答「记得什么」，长时程回答「中断后能否接着做」。也不是把上下文堆到百万 token 就行，窗口再长也装不下数小时的日志与试错记录。它与 Multi-Agent 是两个独立维度，单体 Agent 同样要做检查点；也不同于普通多轮对话，后者不承担目标持久化与失败恢复的责任。",
+      "examples": "WebsiteBench 要求 Agent 在 16 小时内仅靠浏览器探索复刻全栈网站，并专门检验重启后的状态保持；开源框架 Omega 用 TypeScript 编排长时运行、可自我改进的 Agent 团队，架构取舍围绕中断恢复与并发调度；MIT Tech Review 记录的 Claude 代为筹办 1600 人会议，则是长链条真实任务的落地样例。",
+      "match": {
+        "ascii": [
+          "long-horizon autonomous agent"
+        ],
+        "zh": [
+          "长时程 Agent",
+          "长时程自主智能体"
+        ]
+      },
+      "added_at": "2026-12-25"
+    },
     {
       "id": "ai-guardrails",
       "name": "AI 安全护栏",
