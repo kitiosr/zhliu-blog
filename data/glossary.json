@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,37 @@
     }
   ],
   "terms": [
+    {
+      "id": "agent-harness",
+      "name": "Agent Harness",
+      "zh": "智能体执行框架（脚手架）",
+      "en": "Agent Harness",
+      "category": "agent",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "执行脚手架",
+        "智能体框架",
+        "工具编排层"
+      ],
+      "used_in": [
+        "AI 编程 Agent",
+        "长时程自主智能体"
+      ],
+      "one_liner": "把模型包装成能执行任务的智能体，负责提示、工具、记忆与循环控制的外层执行框架。",
+      "mechanism": "Harness 位于模型之外，把系统提示、任务规划、工具调用、记忆存取与上下文压缩组织成可执行循环，并管理重试、终止与状态持久化。工程上它决定同一模型的可用上限：脚手架越强，任务成功率越高，但延迟、token 成本与调试复杂度也上升；因此常把 Prompt、Plan、Tool、Memory、Compact 拆成可插拔模块，用留出任务验证改动是否真能泛化。",
+      "versus": "容易与 Agent 框架、Agent 本体或 MCP 混淆。Harness 指模型外层的执行与编排，不等于模型能力本身，也不等于工具协议；MCP 解决工具怎么接，Harness 解决何时调用、如何循环、失败怎么恢复。另一个误区是把单次任务修补当成框架改进，需用留出集区分。",
+      "examples": "RSI-Galaxy 把 harness 拆成 Prompt、Plan、Tool、Memory、Compact 五个可插拔模块，并用有界演化循环按任务选配；RSIBench 要求 Agent 递归改写自身 harness，再用留出任务检验改进能否迁移；alma 用 Go 实现跨平台 Agent harness 与 GUI 客户端，统一多端运行入口；Omega 以 TypeScript 提供长时运行、可自我改进的 Agent 团队编排框架。",
+      "match": {
+        "ascii": [
+          "agent harness"
+        ],
+        "zh": [
+          "智能体执行框架（脚手架）"
+        ]
+      },
+      "added_at": "2026-12-26"
+    },
     {
       "id": "long-horizon-agent",
       "name": "长时程 Agent",
