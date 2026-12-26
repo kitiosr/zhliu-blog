@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 13:52",
+  "updated_at": "2026-12-27 01:40",
   "llm_enabled": true,
   "briefing": [
     {
@@ -7,8 +7,8 @@
       "section_title": "国内大模型",
       "source": "InfoQ 中文",
       "date": "2026-12-26",
-      "headline": "腾讯云与 MiniMax 优化 20 余项沙箱，提速 RL rollout",
-      "detail": "沙箱交互开销是强化学习采样阶段的吞吐瓶颈；吞吐提升比例、启动延迟与模型规模均未披露，收益需在自有 RL 链路复测。",
+      "headline": "腾讯云联手 MiniMax 优化 RL 沙箱 20 余项",
+      "detail": "沙箱交互开销是强化学习 rollout 的吞吐瓶颈，但未披露提速比例与模型规模，收益需在自建 RL 链路上复测。",
       "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&utm_medium=article"
     },
     {
@@ -16,8 +16,8 @@
       "section_title": "海外前沿",
       "source": "Latent Space",
       "date": "2026-12-25",
-      "headline": "Greptile 客户先行授予评审机器人合并 PR 权限",
-      "detail": "AI 代码评审从「给人提建议」转向持有可执行权限，权限分级、可审计记录与回滚成为落地前提；准确率与延迟未披露。",
+      "headline": "Greptile 客户先于官方给评审 Agent 合并 PR 权限",
+      "detail": "AI 代码评审正从提建议转向持有可执行权限，落地前提是权限分级、可审计记录与回滚机制。",
       "url": "https://latent.space/p/greptile/"
     },
     {
@@ -25,8 +25,8 @@
       "section_title": "论文速递",
       "source": "HF Daily Papers",
       "date": "2026-12-24",
-      "headline": "RSIBench：Agent 自改 harness 收益依赖基座且迁移不均",
-      "detail": "自我修补不等于可泛化改进；其评测设计值得借用——把 harness 改动当作可测变量，并用留出任务集防止过拟合。",
+      "headline": "RSIBench：Agent 改写自身 harness 迁移并不均衡",
+      "detail": "该基准把 harness 改动当作一等变量并用留出集验证，部分模型出现负迁移，具体涨幅不宜直接引用。",
       "url": "https://arxiv.org/abs/2612.41450"
     }
   ],
@@ -62,7 +62,7 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-26",
           "published_at": "2026-12-26 00:24",
-          "metric": "♥ 43",
+          "metric": "♥ 44",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 tencent/Qwen4-35B-A3B-DSpine2-b8，标签含 speculative-decoding、draft-model，即面向 Qwen 系 35B 主模型（名称中 A3B 暗示 MoE 激活约 3B）的投机解码草稿模型，用于降低单 token 延迟。仓库标签写 qwen3、名称写 Qwen4，基座版本待确认；未披露接受率、加速比与显存占用。近 30 天下载 7904 次、40 likes。",
           "tags": [
             "Qwen",
@@ -266,7 +266,7 @@
           "source": "智谱 GLM",
           "date": "2026-12-23",
           "published_at": "2026-12-23 23:45",
-          "metric": "♥ 19",
+          "metric": "♥ 21",
           "takeaway": "智谱在 Hugging Face 发布 zai-org/GLM-5.4-FP8，这是 text-generation 任务的 FP8 量化权重，仓库带有 transformers、safetensors、glm_loop、conversational 标签。参数量、上下文长度、许可证与评测指标均未披露，因此无法判断它与 BF16 版本相比的精度差异。该模型发布初期热度有限（3 likes、近 30 天 345 次下载）；在部署前，需要自行确认推理框架是否支持 glm_loop 结构，以及显存能节省多少。",
           "tags": [
             "GLM",
@@ -561,23 +561,6 @@
       "description": "每日筛选社区高关注 AI 论文，聚焦核心问题、实验结论与开源复现入口。",
       "items": [
         {
-          "title": "3DGameAgentBench：按需求历史评测 3D 游戏编码 Agent",
-          "original_title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-          "url": "https://arxiv.org/abs/2612.41291",
-          "extra_url": "https://github.com/suyoumo/3DGameAgentBench",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 03:00",
-          "metric": "▲ 132",
-          "takeaway": "基准跟踪 65 个浏览器 3D 游戏、529 条用户请求，按请求历史决定每次构建测哪些行为与期望值：只测末轮会漏回归，复用全部旧测试会误判用户主动撤回的改动。25 种 agent 配置中，补上「仍生效的早期需求」测试后前两名互换；共评测 1,525 次构建，53 个通过全部末轮测试（原文截断，后续结论未披露）。",
-          "tags": [
-            "Agent",
-            "评测"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "RSIBench：AI Agent 能否递归改进自身 harness？",
           "original_title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
           "url": "https://arxiv.org/abs/2612.41450",
@@ -586,8 +569,25 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 103",
+          "metric": "▲ 177",
           "takeaway": "该基准测试要求语言模型 Agent 递归改写自身的 harness（即执行框架、工具链与提示编排），再把改写后得到的版本放到留出任务上验证，核心是区分「在当次任务上的自我修补」与「可泛化的框架改进」。结论是能否自我提升高度依赖底层模型，且改进向未见任务的迁移明显不均衡：部分模型能涨点，另一些则几乎没有或为负迁移。原文未披露任务规模、模型清单与量化提升幅度，因此不宜直接引用具体数字。工程上可参考其评测设计：把 harness 改动当作可测量的一等变量，并用留出集防止过拟合。",
+          "tags": [
+            "Agent",
+            "评测"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "3DGameAgentBench：按需求历史评测 3D 游戏编码 Agent",
+          "original_title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+          "url": "https://arxiv.org/abs/2612.41291",
+          "extra_url": "https://github.com/suyoumo/3DGameAgentBench",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24 03:00",
+          "metric": "▲ 140",
+          "takeaway": "基准跟踪 65 个浏览器 3D 游戏、529 条用户请求，按请求历史决定每次构建测哪些行为与期望值：只测末轮会漏回归，复用全部旧测试会误判用户主动撤回的改动。25 种 agent 配置中，补上「仍生效的早期需求」测试后前两名互换；共评测 1,525 次构建，53 个通过全部末轮测试（原文截断，后续结论未披露）。",
           "tags": [
             "Agent",
             "评测"
@@ -603,7 +603,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 31",
+          "metric": "▲ 33",
           "takeaway": "把 agent harness 拆成 Prompt、Plan、Tool、Memory、Compact 五个可插拔模块，用有界的 Generate-Analyze-Evolve 循环按任务选配优化，主循环固定不变；再聚合 1000+ 开源 MCP 服务，构建 10000+ 可验证任务的 RSI-Task Galaxy，最后做训练期 harness 蒸馏，把外部脚手架能力内化进模型。原文未披露模型规模、延迟与成本。",
           "tags": [
             "Agent",
@@ -620,7 +620,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 10",
+          "metric": "▲ 13",
           "takeaway": "长上下文 KV cache 瓶颈下，每个 token 各层 K/V 压成共享 2KB int4 编码（64–72×），Triton kernel 直接注意力、不反解 bf16，单层访存降至 bf16 的 1/2.67。权重冻结，单卡数小时训练编解码器。LongBench 保留 98.8–99.3%，32k RULER 持平。",
           "tags": [
             "KV Cache",
@@ -637,11 +637,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 9",
+          "metric": "▲ 10",
           "takeaway": "论文讨论 LLM Agent 之间以自然语言交接工作：NL 摘要能过滤噪声，但也会丢掉关键上下文，导致 claim 状态被无依据地改写、既有决策被反转；信息的呈现方式和强调项还会影响后续动作。原文未给出量化指标，工程上应把交接摘要视为有损压缩，显式保留决策关键状态并对高亮策略做回归测试。",
           "tags": [
             "Agent",
             "论文"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "CADFlow：130 项专业 CAD 任务的 Agent 评测基准",
+          "original_title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+          "url": "https://arxiv.org/abs/2612.41332",
+          "extra_url": "https://github.com/wangyuchi369/CADFlow_Bench",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24 03:00",
+          "metric": "▲ 9",
+          "takeaway": "CADFlow 发布 130 项专业 CAD 任务基准，用真实建模流程考察多模态 Agent 的生产力表现。结果显示，即便最好的多模态 LLM Agent 也难以完成长时程工作流，并在专业装配与制造要求上明显吃力。对工程落地的提示是：CAD 场景应把评测从单步操作扩展到完整流程与制造约束，而非只看最终文件是否生成。",
+          "tags": [
+            "Agent",
+            "评测"
           ],
           "llm_summarized": true
         },
@@ -659,23 +676,6 @@
           "tags": [
             "LLM",
             "推理"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "CADFlow：130 项专业 CAD 任务的 Agent 评测基准",
-          "original_title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-          "url": "https://arxiv.org/abs/2612.41332",
-          "extra_url": "https://github.com/wangyuchi369/CADFlow_Bench",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 03:00",
-          "metric": "▲ 8",
-          "takeaway": "CADFlow 发布 130 项专业 CAD 任务基准，用真实建模流程考察多模态 Agent 的生产力表现。结果显示，即便最好的多模态 LLM Agent 也难以完成长时程工作流，并在专业装配与制造要求上明显吃力。对工程落地的提示是：CAD 场景应把评测从单步操作扩展到完整流程与制造约束，而非只看最终文件是否生成。",
-          "tags": [
-            "Agent",
-            "评测"
           ],
           "llm_summarized": true
         },
@@ -823,32 +823,15 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
-          "original_title": "future-agi/omega",
-          "url": "https://github.com/future-agi/omega",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 13:51",
-          "metric": "★ 5.9k",
-          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
-          "tags": [
-            "Agent",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
           "original_title": "yetone/alma",
           "url": "https://github.com/yetone/alma",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 13:46",
-          "metric": "★ 5.3k",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27 01:37",
+          "metric": "★ 6.1k",
           "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
           "tags": [
             "Agent",
@@ -857,19 +840,19 @@
           "llm_summarized": true
         },
         {
-          "title": "zword：面向 AI Agent 的 Rust 二进制反编译引擎",
-          "original_title": "sai2fast/zword",
-          "url": "https://github.com/sai2fast/zword",
+          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
+          "original_title": "future-agi/omega",
+          "url": "https://github.com/future-agi/omega",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 06:49",
-          "metric": "★ 6.6k",
-          "takeaway": "zword 是 Rust 编写的逆向工程引擎，面向 AI Agent：宣称数秒内反编译完整二进制，并让每条回答回溯到原始字节，以缓解 Agent 分析二进制时的证据链问题。项目近 30 天获 6596 stars；仓库未披露支持的架构、准确率、延迟基准与开源协议，落地前需自行验证。",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27 00:07",
+          "metric": "★ 6.3k",
+          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
           "tags": [
-            "Rust",
-            "逆向工程"
+            "Agent",
+            "开源"
           ],
           "llm_summarized": true
         },
@@ -881,8 +864,8 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-26",
-          "published_at": "2026-12-26 03:14",
-          "metric": "★ 6.4k",
+          "published_at": "2026-12-26 23:53",
+          "metric": "★ 6.5k",
           "takeaway": "DeskDive 是近 30 天新建的 Rust 项目，已获 4225 stars，体积约 10–14 MB，定位为 OpenAI Skydive 的开源替代；宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS 三端。模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型，并以 stdio MCP 形式暴露能力，便于接入 Agent 工具链。原文未披露开源协议与延迟测试方法，落地前需自行验证。",
           "tags": [
             "开源",
@@ -897,15 +880,32 @@
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-25",
-          "metric": "★ 43.8k",
+          "date": "2026-12-26",
+          "metric": "★ 44.3k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
             "多模态"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-25 23:41"
+          "published_at": "2026-12-26 20:15"
+        },
+        {
+          "title": "zword：面向 AI Agent 的 Rust 二进制反编译引擎",
+          "original_title": "sai2fast/zword",
+          "url": "https://github.com/sai2fast/zword",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-26",
+          "published_at": "2026-12-26 17:08",
+          "metric": "★ 6.7k",
+          "takeaway": "zword 是 Rust 编写的逆向工程引擎，面向 AI Agent：宣称数秒内反编译完整二进制，并让每条回答回溯到原始字节，以缓解 Agent 分析二进制时的证据链问题。项目近 30 天获 6596 stars；仓库未披露支持的架构、准确率、延迟基准与开源协议，落地前需自行验证。",
+          "tags": [
+            "Rust",
+            "逆向工程"
+          ],
+          "llm_summarized": true
         },
         {
           "title": "数据经纪商退出请求自动化脚本 f-ck_data_brokers",
@@ -950,7 +950,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-25",
           "published_at": "2026-12-25 16:10",
-          "metric": "★ 38.7k",
+          "metric": "★ 39.3k",
           "takeaway": "sculta 是近 30 天新建的 Rust 项目，已获 34370 stars，定位为面向 AI Agent 的轻量 3D 建模引擎，体积约 1.2 MB，作为无头 Blender 的独立替代。它提供 B-rep 建模、CLI 和 MCP server，便于 Agent 通过工具调用完成建模流程；原文未披露几何精度、性能基准与开源协议，工程选型需自行验证。",
           "tags": [
             "Rust",
@@ -1093,7 +1093,7 @@
           "source": "Hacker News",
           "date": "2026-12-26",
           "published_at": "2026-12-26 03:58",
-          "metric": "▲ 294",
+          "metric": "▲ 440",
           "takeaway": "Hacker News 热门讨论（294 赞、175 条评论）中，Anthropic 员工确认 Opus 5.6 对规则与护栏过度谨慎：更易拒答、反复确认或中断任务。原帖未披露参数、价格、拒答率等指标。工程上值得关注的是过度对齐对 Agent 工具调用与多轮任务完成度的影响，建议在系统提示、权限白名单和回归评测中单独度量拒答与追问率。",
           "tags": [
             "Anthropic",
@@ -1110,11 +1110,28 @@
           "source": "Hacker News",
           "date": "2026-12-26",
           "published_at": "2026-12-26 03:53",
-          "metric": "▲ 286",
+          "metric": "▲ 558",
           "takeaway": "这是 Hacker News 的 Ask HN 帖，286 赞、491 条评论，讨论 2026 年读的虚构类书籍。内容为个人书单与阅读体验分享，不涉及模型、架构、价格或延迟等工程指标，与 AI 工程无直接关联；仅可作为社区兴趣分布的样本参考，原文未披露任何可量化技术数据。",
           "tags": [
             "社区",
             "HN"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Anthropic 是否将已退出用户的 Claude 轨迹用于构建 RL 环境？",
+          "original_title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "url": "https://news.ycombinator.com/item?id=51050528",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Hacker News",
+          "date": "2026-12-25",
+          "published_at": "2026-12-25 23:34",
+          "metric": "▲ 338",
+          "takeaway": "Hacker News 讨论帖质疑 Anthropic 是否将用户选择退出的 Claude 对话轨迹用于构建 RL 环境，该帖获 338 赞、228 条评论。原帖未给出官方回应，也未披露数据量、采样比例或脱敏细节；争议集中在 opt-out 是否覆盖 RL 训练数据这一政策语义。工程提示：接入第三方模型 API 时，退出口径应按训练用途逐项确认，不能默认它等于“不用于训练”。",
+          "tags": [
+            "安全",
+            "LLM"
           ],
           "llm_summarized": true
         },
@@ -1127,7 +1144,7 @@
           "source": "Hacker News",
           "date": "2026-12-25",
           "published_at": "2026-12-25 04:02",
-          "metric": "▲ 519",
+          "metric": "▲ 527",
           "takeaway": "Hacker News 热门讨论（473 赞、208 条评论）：有用户报告 OpenAI Codex 在 GitHub issue openai/codex#70477 中拒绝通过 MIDI、乐谱记谱与代码生成原创音乐的请求。讨论集中在安全拒答边界外溢到创意编程场景，MIDI、LilyPond、music21 一类生成流程可能被误判；原文未披露具体策略条款与触发条件，实际影响范围需自行复现验证。",
           "tags": [
             "Agent",
@@ -1144,7 +1161,7 @@
           "source": "Hacker News",
           "date": "2026-12-24",
           "published_at": "2026-12-24 20:47",
-          "metric": "▲ 355",
+          "metric": "▲ 359",
           "takeaway": "Hacker News 上「OpenAI has banned composing music in Codex」一帖获得 345 赞、213 条评论，讨论集中在 OpenAI 对 Codex 用途的限制上，但原文未披露具体的条款文字、生效时间、判定方式和限制范围。工程参考在于：通用代码或文本模型的使用边界属于服务条款层面的约束，如果团队把这类模型接入非编码生成场景，例如音乐、内容创作等流水线，就需要提前评估合规风险并准备替代方案。",
           "tags": [
             "OpenAI",
@@ -1195,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-24",
           "published_at": "2026-12-24 04:49",
-          "metric": "▲ 438",
+          "metric": "▲ 448",
           "takeaway": "HN 上一则提问帖（362 赞、353 条评论）征集「用一页讲清多年经验」的书，讨论集中在把隐性经验压缩成可复用的短表述：调试直觉、系统设计取舍、失败模式清单。对工程的参考价值在于把团队踩坑沉淀为短文档而非长教程；原帖未给出统一书目与量化结论，需自行筛读。",
           "tags": [
             "社区热议",
@@ -1229,7 +1246,7 @@
           "source": "Hacker News",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:26",
-          "metric": "▲ 573",
+          "metric": "▲ 574",
           "takeaway": "HN 一条 Tell HN 帖（517 赞、203 条评论）称，即使在使用 Daybreak 时，OpenAI 的模型仍被「nerf」（削弱），输出质量下降。讨论集中在闭源 API 模型静默变更、行为漂移难以复现，以及缺少版本号与回归评测的问题上。原文是作者的主观体验，未给出模型版本、评测数据或对比基准。",
           "tags": [
             "OpenAI",
@@ -1319,23 +1336,6 @@
           "tags": [
             "安全",
             "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Cloudflare 责任 AI 页删除“不用客户数据训练 LLM”表述",
-          "original_title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-          "url": "https://news.ycombinator.com/item?id=51016411",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Hacker News",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23 08:28",
-          "metric": "▲ 839",
-          "takeaway": "Cloudflare 的 Responsible AI 页面删除了“不会用你的数据训练 LLM”的承诺，Hacker News 讨论获 335 赞、31 条评论。现有信息未披露涉及哪些模型、数据范围或 opt-out 机制；对企业选型而言，营销页措辞不能替代合同条款，应复核 DPA、数据保留与训练开关。",
-          "tags": [
-            "Cloudflare",
-            "LLM"
           ],
           "llm_summarized": true
         }
