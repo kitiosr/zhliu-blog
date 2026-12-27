@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,38 @@
     }
   ],
   "terms": [
+    {
+      "id": "cross-layer-kv-cache",
+      "name": "跨层共享 KV 缓存",
+      "zh": "跨层共享键值缓存",
+      "en": "Cross-Layer Shared KV Cache",
+      "category": "infra",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "跨层 KV 共享",
+        "KV 缓存压缩",
+        "潜空间 KV 编码"
+      ],
+      "used_in": [
+        "长上下文推理",
+        "大模型推理服务"
+      ],
+      "one_liner": "把各层各自保存的 K/V 压成跨层共享的小编码，让长上下文的显存与访存同时降下来。",
+      "mechanism": "常规 KV Cache 每层每个 token 都要独立保存 K/V，序列变长后 decode 阶段的显存占用与访存带宽成为瓶颈。跨层共享让多层复用同一份压缩潜表示，例如把某个 token 的全部层 K/V 压成约 2KB 的 int4 编码，注意力 kernel 直接在压缩域上计算而不反解回 bf16，从而把单层访存降到原来的几分之一。代价是需要定制算子，并且权重通常要冻结，只训练轻量编解码器，精度损失必须在长上下文检索类任务上单独验证。",
+      "versus": "最容易混淆的是 KV 缓存量化与跨层共享：前者只把每层 K/V 从 bf16 降到 int8、int4，层数与结构不变，后者让多层共享同一份潜表示，压缩率更高但依赖配套注意力 kernel 才能不反解、不失速。它也不是稀疏注意力：后者通过跳过或丢弃部分 token 减少计算，共享则是保留全部 token 但改变缓存的组织方式；层内低秩压缩（如 MLA）只压单层，和跨层共享方向不同，两者可以叠加使用。",
+      "examples": "2KB Token 把每个 token 各层 K/V 压成共享的 2KB int4 编码，压缩 64–72 倍，LongBench 保留 98.8–99.3%，32k RULER 持平；YOCO、CLA 类解码器架构在模型结构层面跨层复用或共享 KV，用于换取长上下文吞吐；DeepSeek 系 MLA 在层内用低秩潜向量压缩 KV，常与跨层共享思路组合使用。",
+      "match": {
+        "ascii": [
+          "cross-layer shared kv cache"
+        ],
+        "zh": [
+          "跨层共享 KV 缓存",
+          "跨层共享键值缓存"
+        ]
+      },
+      "added_at": "2026-12-28"
+    },
     {
       "id": "over-refusal",
       "name": "过度拒答",
