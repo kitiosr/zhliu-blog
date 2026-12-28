@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,36 @@
     }
   ],
   "terms": [
+    {
+      "id": "token-governance",
+      "name": "Token 治理",
+      "zh": "企业级 Token 成本治理",
+      "en": "Token Cost Governance & Budgeting",
+      "category": "infra",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "Token 预算",
+        "Token 成本核算",
+        "用量治理"
+      ],
+      "used_in": [
+        "企业生产 Agent",
+        "长时程 Agent 与批量推理"
+      ],
+      "one_liner": "把 Token 当作可核算、可预算、可熔断的资源来管理，让调用成本与业务价值挂钩。",
+      "mechanism": "核心是把每次调用拆成可归因的成本单元：按任务、会话、工具维度记录输入、缓存命中与输出 Token，识别消耗集中在少数高耗任务上的长尾分布；再用上下文压缩、Prompt/KV 缓存、模型分级路由、输出长度上限、批处理与预算配额熔断压降单位任务成本，同时设定效果门槛，避免为省钱牺牲质量。",
+      "versus": "它不是简单的 API 限流或配额管控——限流只管总量，Token 治理关注单位任务成本与效果之比；也不等于上下文工程，上下文工程只是压降手段之一，Token 治理负责度量与取舍。常见误区是把 Token 用量增长直接当业务增长，或只盯单价却忽略重试、长上下文、多轮工具调用带来的隐性放大。",
+      "examples": "腾讯云《企业级 Token 治理实践指南》指出约 20% 任务消耗 80% Token 预算，并给出按任务维度核算成本的方法；长时程 Agent 通过上下文压缩与记忆摘要抑制单任务 Token 膨胀；推理服务侧用 Prompt/KV 缓存与模型分级路由降低单位请求成本；企业 AI 网关按团队与业务线设置 Token 配额与熔断，防止单个任务跑飞烧掉预算。",
+      "match": {
+        "ascii": [],
+        "zh": [
+          "Token 治理",
+          "企业级 Token 成本治理"
+        ]
+      },
+      "added_at": "2026-12-29"
+    },
     {
       "id": "cross-layer-kv-cache",
       "name": "跨层共享 KV 缓存",
