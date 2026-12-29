@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "categories": [
     {
       "key": "frontier",
@@ -28,6 +28,36 @@
     }
   ],
   "terms": [
+    {
+      "id": "kernel-agent",
+      "name": "算子 Kernel Agent",
+      "zh": "GPU/NPU 算子自动生成与优化 Agent",
+      "en": "GPU/NPU Kernel Generation & Optimization Agent",
+      "category": "infra",
+      "hot": true,
+      "auto_added": true,
+      "aliases": [
+        "KernelBench",
+        "CUDA 算子优化",
+        "Triton 内核生成"
+      ],
+      "used_in": [
+        "AI 编程",
+        "推理基础设施与算子优化"
+      ],
+      "one_liner": "让模型自动编写并反复调优 GPU/NPU 底层算子，用正确性与实测加速比打分。",
+      "mechanism": "给定算子规格后，模型先产出 CUDA、Triton 或昇腾 NPU 内核，再在目标硬件上编译运行，读取 profiler 数据与精度校验结果后迭代改写，直到功能正确且达到目标加速比。工程难点在于每次迭代都要真实编译与实测，反馈慢、单点成本高，通常要靠并行采样、编译缓存和自动生成测试用例分摊开销；面对文档稀缺的硬件平台，模型还需自行试探访存、寄存器与并行切分策略。",
+      "versus": "它不是普通的代码补全，也不同于编译器的自动向量化，或 TileLang 这类手写 DSL 库。算子 Agent 把编译与实测放进闭环，优化目标是对基线内核的加速比而非语法正确；也要与模型侧的算子融合（Fusion）区分，后者是系统级内存优化，前者是自动生成这类优化实现的手段。",
+      "examples": "C2A-Kernel-Bench：评测编码 Agent 把 CUDA 内核迁移到华为昇腾 910B3 NPU，需在目标硬件上反复 profile、优化与验证，指标为迁移耗时、正确性与加速比；KernelBench 类基准：以数百个 PyTorch 算子为题目，比拼生成 Triton/CUDA 内核的通过率与实测加速；DeepSeek 由专职算子研究员手写 Core Attention 内核并覆盖英伟达与华为双平台，说明这类工作仍稀缺，也正是 Agent 想接管的部分。",
+      "match": {
+        "ascii": [],
+        "zh": [
+          "算子 Kernel Agent",
+          "GPU/NPU 算子自动生成与优化 Agent"
+        ]
+      },
+      "added_at": "2026-12-30"
+    },
     {
       "id": "token-governance",
       "name": "Token 治理",
