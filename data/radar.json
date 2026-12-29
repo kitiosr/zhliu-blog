@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-29 06:28",
+  "updated_at": "2026-12-29 15:08",
   "llm_enabled": true,
   "briefing": [
     {
       "section": "china",
       "section_title": "国内大模型",
-      "source": "量子位",
+      "source": "腾讯混元/优图",
       "date": "2026-12-28",
-      "headline": "腾讯云发布Token治理指南：20%任务占80%预算",
-      "detail": "企业AI调用成本治理方法：按任务维度核算Token消耗；原文未披露单价与实测数据。",
-      "url": "https://www.qbitai.com/2026/12/519889.html"
+      "headline": "腾讯混元发布 DSpine2 草稿模型，为 Qwen 主模型做投机解码",
+      "detail": "面向 Qwen4-35B-A3B 的 draft-model，近 30 天下载 7904 次；未披露接受率与加速比，收益需自行实测，且标签写 qwen3、名称写 Qwen4，基座版本待确认。",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8"
     },
     {
       "section": "papers",
       "section_title": "论文速递",
       "source": "HF Daily Papers",
       "date": "2026-12-24",
-      "headline": "RSIBench 测 Agent 递归改写自身执行框架",
-      "detail": "评测设计值得借鉴：把harness改动当作可测变量，用留出集防过拟合；提升幅度依赖基座模型。",
-      "url": "https://arxiv.org/abs/2612.41450"
+      "headline": "Uspace：原生多模态模型统一流式空间推理与三维重建",
+      "detail": "从隐藏状态逐帧解码深度与相机位姿，同时回答空间问题并自行决定何时响应，配合 StreamLink 处理视频流；摘要未披露参数量、延迟与开源协议。",
+      "url": "https://arxiv.org/abs/2612.41456"
     },
     {
       "section": "opensource",
       "section_title": "开源雷达",
       "source": "GitHub 新秀",
       "date": "2026-12-29",
-      "headline": "alma：Go 实现的五端跨平台 Agent 客户端",
-      "detail": "创建不足30天获4620 stars，覆盖macOS、Windows、Linux与移动端；调度机制与开源协议待核实。",
-      "url": "https://github.com/yetone/alma"
+      "headline": "Omega：TypeScript 的长时运行自改进 Agent 编排框架",
+      "detail": "Apache-2.0 开源，近 30 天约 4516 stars；未披露任务成功率、状态持久化与并发调度开销，接入前建议先验证长任务中断恢复与单位任务成本。",
+      "url": "https://github.com/future-agi/omega"
     }
   ],
   "sections": {
@@ -36,6 +36,40 @@
       "eyebrow": "China LLM",
       "description": "追踪 DeepSeek、Qwen、智谱 GLM、Kimi、MiniMax、字节 Seed、腾讯等国内头部模型与开源动态。",
       "items": [
+        {
+          "title": "腾讯混元发布 DSpine2 投机解码草稿模型，配套 DeepSeek-V4.1",
+          "original_title": "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+          "url": "https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "腾讯混元/优图",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 14:37",
+          "metric": "♥ 20",
+          "takeaway": "腾讯混元/优图在 Hugging Face 上线 tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8，标签显示其定位为 DeepSeek-V4.1-Flash 的投机解码草稿模型（draft-model），safetensors 格式。仓库未披露参数量、接受率、加速比、训练数据与开源协议，当前 20 likes、近 30 天 996 次下载。该模型用途是配合主模型做投机解码加速，实际吞吐收益需自行实测。",
+          "tags": [
+            "DeepSeek",
+            "推理"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "DeepSeek 算子研究员刘胜与年终总结：从 Core Attention 算子转向亲手训练模型",
+          "original_title": "DeepSeek 研究员刘胜与：明年 AI 将强到无法想象，而我不会“大睡”",
+          "url": "https://www.oschina.net/news/504607",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "开源中国",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 11:49",
+          "metric": "",
+          "takeaway": "DeepSeek 算子研究员刘胜与 12 月 27 日发布年终总结，续写其 9 月长文《我不得不把才华埋葬在昨天》的下半段。他称上半年算子编写水平接近顶峰，负责 DeepSeek 内部英伟达平台 Core Attention 算子并涉及华为平台；如今他亲手训练模型。原文未披露模型规模、性能或平台适配的具体数据，但可见头部团队算子专家向训练侧延伸的路径。",
+          "tags": [
+            "DeepSeek",
+            "训练"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "腾讯混元/优图发布 Qwen4-35B-A3B-DSpine2-b8 投机解码草稿模型",
           "original_title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
@@ -256,40 +290,6 @@
             "结构预测"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "腾讯混元 Hy4.1-flash 发布 INT4 量化版权重",
-          "original_title": "tencent/Hy4.1-flash-INT4",
-          "url": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "腾讯混元/优图",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 16:06",
-          "metric": "♥ 31",
-          "takeaway": "腾讯混元/优图在 Hugging Face 更新 tencent/Hy4.1-flash-INT4，是 Hy4.1-flash 的 INT4 量化权重，任务类型为 image-text-to-text，提供 safetensors 权重并标注 hy_v4_flash 架构，可直接用 transformers 加载，目的是压缩本地多模态推理占用的显存。模型页未披露参数量、量化粒度、精度损失、许可协议与实测延迟；社区热度偏低（4 likes、近 30 天 2 次下载），采用前需自行验证效果。",
-          "tags": [
-            "腾讯混元",
-            "量化"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "腾讯开源混元 Hy4.1 flash：扩大后训练规模，同步推出 INT4 量化版",
-          "original_title": "腾讯开源 Hy4.1 flash，混元系列迄今性价比最高的多模态模型",
-          "url": "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "开源中国",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 14:37",
-          "metric": "",
-          "takeaway": "腾讯开源混元 Hy4.1 flash 多模态模型，主要通过扩大后训练规模，在日常办公、前端生成和电脑操作三类任务上有明显改进，并维持 Hy4 flash 原定价，Hy4 价格不变。同批发布 INT4 量化版，便于低显存部署；官方称其为混元系列性价比最高，但参数量、具体价格与开源协议原文未披露。",
-          "tags": [
-            "开源",
-            "多模态"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -298,6 +298,40 @@
       "eyebrow": "Global Frontier",
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
+        {
+          "title": "开发者对 Anthropic 情绪跌至新低，$ANT 突破 2 万亿美元",
+          "original_title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
+          "url": "https://latent.space/p/ainews-declaude/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Latent Space",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 14:27",
+          "metric": "",
+          "takeaway": "Latent Space 的 AINews 摘要显示，2026 年 12 月 28 日前后，开发者对 Anthropic 的情绪降至新低：Gergely Orosz 卸载 Claude Desktop，Hacker News 前四热帖中有三篇与 Anthropic 相关，同期 $ANT 突破 2 万亿美元。原文未给出具体争议细节、技术变更或产品指标，仅可作为社区情绪类信号参考。",
+          "tags": [
+            "Anthropic",
+            "开发者生态"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "AI 对 2027 年就业的影响：初级程序员承压，安全缺口待补",
+          "original_title": "AI’s gift to workers in 2027 could be more security holes to patch",
+          "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "TechCrunch AI",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 06:30",
+          "metric": "",
+          "takeaway": "TechCrunch AI 展望 2027 年：AI 尚未带来大规模失业，但正在挤压初级程序员岗位，同时创造新的工程工作量，并可能推高网络安全防护需求。原文未给出具体岗位数、薪资或漏洞统计，工程团队可关注 AI 生成代码带来的安全审查与修复负担。",
+          "tags": [
+            "AI 就业",
+            "安全"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "Perplexity 提出用猜词游戏评测前沿 AI 能力",
           "original_title": "Can a word-guessing game keep AI under control?",
@@ -518,40 +552,6 @@
             "工具链"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "TechCrunch 年终评论：AI 走向线下，科技行业的古怪感正在加深",
-          "original_title": "Why tech made us feel insane this year",
-          "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-25",
-          "published_at": "2026-12-25 00:01",
-          "metric": "",
-          "takeaway": "这是 TechCrunch 的年终评论文章，不是产品发布；文章没有披露任何模型参数、价格或延迟数据。核心观点是：随着 AI 从线上服务渗透到线下物理场景，科技行业中的各种怪现象正从「有趣」变成「令人不安」。对工程团队的参考价值在于提醒：AI 落地线下后，责任边界、可观测性和故障回滚成本都需要重新评估，不能沿用纯软件时代的假设。",
-          "tags": [
-            "行业观察",
-            "AI 落地"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "待办应用 Things 接入 ChatGPT 与 Claude",
-          "original_title": "Popular to-do app Things now works with ChatGPT and Claude",
-          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 23:00",
-          "metric": "",
-          "takeaway": "Things 现在可让用户在 ChatGPT 或 Claude 中创建待办、整理项目和管理日程，把任务管理入口前移到对话式助手。原文未披露连接协议、权限范围和延迟等实现细节；工程落地需重点确认写操作授权、数据同步与误操作回滚。",
-          "tags": [
-            "Agent",
-            "工具链"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -561,21 +561,37 @@
       "description": "每日筛选社区高关注 AI 论文，聚焦核心问题、实验结论与开源复现入口。",
       "items": [
         {
-          "title": "RSIBench：AI Agent 能否递归改进自身 harness？",
-          "original_title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-          "url": "https://arxiv.org/abs/2612.41450",
-          "extra_url": "https://github.com/AgentExams/RSIBench",
+          "title": "TerraWeld：由稀疏生成全景重建持久 3D 高斯场景",
+          "original_title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+          "url": "https://arxiv.org/abs/2612.42213",
+          "extra_url": "https://ealicesora.github.io/TerraWeld/",
           "extra_label": "代码 / 项目页",
           "source": "HF Daily Papers",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 03:00",
-          "metric": "▲ 192",
-          "takeaway": "该基准测试要求语言模型 Agent 递归改写自身的 harness（即执行框架、工具链与提示编排），再把改写后得到的版本放到留出任务上验证，核心是区分「在当次任务上的自我修补」与「可泛化的框架改进」。结论是能否自我提升高度依赖底层模型，且改进向未见任务的迁移明显不均衡：部分模型能涨点，另一些则几乎没有或为负迁移。原文未披露任务规模、模型清单与量化提升幅度，因此不宜直接引用具体数字。工程上可参考其评测设计：把 harness 改动当作可测量的一等变量，并用留出集防止过拟合。",
+          "date": "2026-12-25",
+          "published_at": "2026-12-25 03:00",
+          "metric": "▲ 11",
+          "takeaway": "TerraWeld 从稀疏生成全景重建持久 3D 高斯场景：先用相机条件前馈重建模型预测几何，以分块深度对齐（TerraAlign）抑制跨视角表面分离，建立几何骨架；再用前馈高斯预测器（TerraInit）初始化属性，并以逐位置的 3D Spot-Welding 策略将视觉细节焊入骨架完成精修。摘要未给出量化指标。",
           "tags": [
-            "Agent",
-            "评测"
+            "3D重建",
+            "论文"
           ],
           "llm_summarized": true
+        },
+        {
+          "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+          "original_title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+          "url": "https://arxiv.org/abs/2612.41890",
+          "extra_url": "https://github.com/NARUTO-2024/Chronicle",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-25",
+          "published_at": "2026-12-25 03:00",
+          "metric": "▲ 5",
+          "takeaway": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous…",
+          "tags": [
+            "论文"
+          ],
+          "llm_summarized": false
         },
         {
           "title": "Uspace：原生多模态大模型统一流式空间推理与三维重建",
@@ -586,7 +602,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 84",
+          "metric": "▲ 90",
           "takeaway": "Uspace 是一个原生多模态大模型，把流式空间推理与三维重建放进同一模型：从隐藏状态逐帧解码深度与相机位姿，同时回答空间问题并自行决定何时响应，配合时序视觉编码器 StreamLink 处理视频流。原文未披露参数量、延迟或开源协议等指标。",
           "tags": [
             "多模态",
@@ -603,11 +619,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-24",
           "published_at": "2026-12-24 03:00",
-          "metric": "▲ 14",
+          "metric": "▲ 15",
           "takeaway": "NumericBridge 是开源框架，用于诊断并缓解 GPU 与 NPU 栈间的数值差异，覆盖推理、监督微调与强化学习——同一模型跨栈迁移后预测结果与参数更新会发生变化。用户只需给出一句自然语言请求，Agent 即可自主适配两侧环境、跑实验定位根因、实现并验证修复并起草上游 PR，同时通过开放社区沉淀可供 Agent 复用的案例、测试与修复。原文未披露具体精度指标或支持的硬件型号。",
           "tags": [
             "NPU",
             "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "RSIBench：AI Agent 能否递归改进自身 harness？",
+          "original_title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "url": "https://arxiv.org/abs/2612.41450",
+          "extra_url": "https://github.com/AgentExams/RSIBench",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24 03:00",
+          "metric": "▲ 192",
+          "takeaway": "该基准测试要求语言模型 Agent 递归改写自身的 harness（即执行框架、工具链与提示编排），再把改写后得到的版本放到留出任务上验证，核心是区分「在当次任务上的自我修补」与「可泛化的框架改进」。结论是能否自我提升高度依赖底层模型，且改进向未见任务的迁移明显不均衡：部分模型能涨点，另一些则几乎没有或为负迁移。原文未披露任务规模、模型清单与量化提升幅度，因此不宜直接引用具体数字。工程上可参考其评测设计：把 harness 改动当作可测量的一等变量，并用留出集防止过拟合。",
+          "tags": [
+            "Agent",
+            "评测"
           ],
           "llm_summarized": true
         },
@@ -780,40 +813,6 @@
             "论文"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "PixRenderer：无 VAE 的流式生成式参考渲染",
-          "original_title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-          "url": "https://arxiv.org/abs/2612.41443",
-          "extra_url": "https://github.com/Enderfga/PixRenderer",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 03:00",
-          "metric": "▲ 19",
-          "takeaway": "PixRenderer 将生成式渲染做成无 VAE 的流式管线：用结构条件控制，并直接把特征解码到像素，省去 VAE 编解码环节，目标是在不牺牲画质的前提下降低显存占用与延迟，并保持可控性。原文未给出参数量、帧率、显存和开源协议等指标，工程落地前需自行复现评测。",
-          "tags": [
-            "生成渲染",
-            "论文"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "控制变量对照：WAM 在多数机器人任务上胜过 VLA",
-          "original_title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-          "url": "https://arxiv.org/abs/2612.41454",
-          "extra_url": "https://github.com/iPPLab/WAM-vs-VLA",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 03:00",
-          "metric": "▲ 7",
-          "takeaway": "控制变量对照 VLA 与 WAM：Qwen3-VL-8B 对 Wan2.2-TI2V-5B（冻结 5.7B UMT5-XXL），各接同构 638M 流匹配动作专家，同数据同调度。W-WAM 只在训练时预测未来帧，推理直接出动作；LIBERO、RoboTwin、RoboCasa 共 114 个任务中胜 62、平 20，三基准总体成功率更高。",
-          "tags": [
-            "多模态",
-            "论文"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -823,21 +822,21 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "freefall：macOS 语音与屏幕 Agent，兼容任意模型",
-          "original_title": "walidboulanouar/freefall",
-          "url": "https://github.com/walidboulanouar/freefall",
+          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
+          "original_title": "future-agi/omega",
+          "url": "https://github.com/future-agi/omega",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-29",
-          "metric": "★ 46.2k",
-          "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
+          "published_at": "2026-12-29 14:02",
+          "metric": "★ 7.3k",
+          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
           "tags": [
             "Agent",
-            "多模态"
+            "开源"
           ],
-          "llm_summarized": true,
-          "published_at": "2026-12-29 06:24"
+          "llm_summarized": true
         },
         {
           "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
@@ -847,14 +846,65 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-29",
-          "published_at": "2026-12-29 06:13",
-          "metric": "★ 7.7k",
+          "published_at": "2026-12-29 14:00",
+          "metric": "★ 7.8k",
           "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
           "tags": [
             "Agent",
             "开源"
           ],
           "llm_summarized": true
+        },
+        {
+          "title": "LangGraph PG 存储 3.3.1：DeltaChannel 线程清理",
+          "original_title": "langchain-ai/langgraph checkpointpostgres==3.3.1",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+          "extra_url": "https://github.com/langchain-ai/langgraph",
+          "extra_label": "仓库主页",
+          "source": "GitHub Release",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 13:17",
+          "metric": "checkpointpostgres==3.3.1",
+          "takeaway": "langgraph 的 Postgres 检查点插件发布 3.3.1，核心改动是支持清理（prune）使用 DeltaChannel 的线程，有助于控制检查点表体积。同期发布 checkpoint 4.4.0–4.4.2、checkpoint-conformance 0.0.3 与 langgraph 1.3.6；依赖方面 httpx 升至 2.12.0、langsmith 升至 0.16.12 并从锁文件移除 orjson。发布说明未给出性能数据或迁移注意事项。",
+          "tags": [
+            "LangGraph",
+            "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "sculta：面向 Agent 的 1.2MB 纯 Rust 3D 建模引擎，内置 MCP",
+          "original_title": "wrong-nebula/sculta",
+          "url": "https://github.com/wrong-nebula/sculta",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 12:18",
+          "metric": "★ 41.4k",
+          "takeaway": "sculta 是近 30 天新建的 Rust 项目，已获 34370 stars，定位为面向 AI Agent 的轻量 3D 建模引擎，体积约 1.2 MB，作为无头 Blender 的独立替代。它提供 B-rep 建模、CLI 和 MCP server，便于 Agent 通过工具调用完成建模流程；原文未披露几何精度、性能基准与开源协议，工程选型需自行验证。",
+          "tags": [
+            "Rust",
+            "MCP"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "freefall：macOS 语音与屏幕 Agent，兼容任意模型",
+          "original_title": "walidboulanouar/freefall",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-29",
+          "metric": "★ 46.5k",
+          "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
+          "tags": [
+            "Agent",
+            "多模态"
+          ],
+          "llm_summarized": true,
+          "published_at": "2026-12-29 08:24"
         },
         {
           "title": "zword：面向 AI Agent 的 Rust 二进制反编译引擎",
@@ -865,28 +915,11 @@
           "source": "GitHub 新秀",
           "date": "2026-12-29",
           "published_at": "2026-12-29 05:30",
-          "metric": "★ 7.1k",
+          "metric": "★ 7.2k",
           "takeaway": "zword 是 Rust 编写的逆向工程引擎，面向 AI Agent：宣称数秒内反编译完整二进制，并让每条回答回溯到原始字节，以缓解 Agent 分析二进制时的证据链问题。项目近 30 天获 6596 stars；仓库未披露支持的架构、准确率、延迟基准与开源协议，落地前需自行验证。",
           "tags": [
             "Rust",
             "逆向工程"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
-          "original_title": "future-agi/omega",
-          "url": "https://github.com/future-agi/omega",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 04:32",
-          "metric": "★ 7.3k",
-          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
-          "tags": [
-            "Agent",
-            "开源"
           ],
           "llm_summarized": true
         },
@@ -908,23 +941,6 @@
           "llm_summarized": true
         },
         {
-          "title": "sculta：面向 Agent 的 1.2MB 纯 Rust 3D 建模引擎，内置 MCP",
-          "original_title": "wrong-nebula/sculta",
-          "url": "https://github.com/wrong-nebula/sculta",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 02:32",
-          "metric": "★ 41.2k",
-          "takeaway": "sculta 是近 30 天新建的 Rust 项目，已获 34370 stars，定位为面向 AI Agent 的轻量 3D 建模引擎，体积约 1.2 MB，作为无头 Blender 的独立替代。它提供 B-rep 建模、CLI 和 MCP server，便于 Agent 通过工具调用完成建模流程；原文未披露几何精度、性能基准与开源协议，工程选型需自行验证。",
-          "tags": [
-            "Rust",
-            "MCP"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "bob：面向 AI Agent 的零依赖单文件 3D 建模渲染引擎",
           "original_title": "Bndrwe/bob",
           "url": "https://github.com/Bndrwe/bob",
@@ -933,7 +949,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-28",
           "published_at": "2026-12-28 15:53",
-          "metric": "★ 4.6k",
+          "metric": "★ 4.7k",
           "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
           "tags": [
             "开源",
@@ -1059,23 +1075,6 @@
             "开源"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Claude Code 发布 v2.1.356：仅包含缺陷修复与稳定性改进",
-          "original_title": "anthropics/claude-code v2.1.356",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
-          "extra_url": "https://github.com/anthropics/claude-code",
-          "extra_label": "仓库主页",
-          "source": "GitHub Release",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23 02:45",
-          "metric": "v2.1.356",
-          "takeaway": "anthropics/claude-code 发布 v2.1.356，更新说明只有一句「Bug fixes and reliability improvements」，没有披露具体修复条目、影响范围或性能数据，也没有提及新功能与配置变更。对于这类没有明细的补丁版本，通常可以按常规节奏升级；升级前建议先在小范围工程环境中验证 CLI 行为是否变化。",
-          "tags": [
-            "工具链",
-            "Claude"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -1085,6 +1084,57 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "HN 热议：Fraude 页面被称 Anthropic「耻辱墙」",
+          "original_title": "Fraude – Anthropic Wall of Shame",
+          "url": "https://edison-land.github.io/fraude/?lang=en",
+          "extra_url": "https://news.ycombinator.com/item?id=51093899",
+          "extra_label": "HN 讨论（93 评）",
+          "source": "Hacker News",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 04:39",
+          "metric": "▲ 481",
+          "takeaway": "Hacker News 上指向 Fraude 站点的讨论获 481 赞、93 条评论，该页面以「Anthropic Wall of Shame」为主题，归类整理针对 Anthropic 的指控。补充信息未披露具体指控条目、证据来源与核实方式，无法验证其真实性。讨论热度本身说明，社区对头部模型厂商在透明度与可信度上的做法存在持续争议。",
+          "tags": [
+            "Anthropic",
+            "社区"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "HN 热议 DeepSeek 工程师的思考方式",
+          "original_title": "The Mind of a DeepSeek Engineer",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "extra_url": "https://news.ycombinator.com/item?id=51093131",
+          "extra_label": "HN 讨论（246 评）",
+          "source": "Hacker News",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:51",
+          "metric": "▲ 482",
+          "takeaway": "该文在 Hacker News 获得 482 赞、246 条评论，讨论围绕 DeepSeek 工程师的工作方法与工程取舍展开。原文未披露模型参数、训练成本或性能指标，更多是经验性观点，适合作为理解 DeepSeek 工程文化的社区材料，具体结论需回到原文与评论核对。",
+          "tags": [
+            "DeepSeek",
+            "社区热议"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "HN 热议：「Tell HN: I am still not convinced」引发 231 条评论",
+          "original_title": "Tell HN: I am still not convinced",
+          "url": "https://news.ycombinator.com/item?id=51092820",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Hacker News",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:28",
+          "metric": "▲ 277",
+          "takeaway": "这是 Hacker News 上的一条讨论帖，标题为「Tell HN: I am still not convinced」，获得 277 赞和 231 条评论；但原帖标题没有点明质疑对象，也没有披露模型名称、参数规模、价格或评测指标等任何可验证数据。从工程视角看，它只能作为社区对某项技术宣称普遍持怀疑态度的信号，具体主张和依据仍需回到原帖及评论中核实，不宜直接引用为技术结论。",
+          "tags": [
+            "社区热议",
+            "行业观察"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Anthropic 被指窃取研究者工作并封禁账号，HN 引发热议",
           "original_title": "Anthropic is stealing researchers' work and banning their accounts?",
           "url": "https://twitter.com/centendwiz/status/2137249654743941211",
@@ -1093,7 +1143,7 @@
           "source": "Hacker News",
           "date": "2026-12-28",
           "published_at": "2026-12-28 20:36",
-          "metric": "▲ 1650",
+          "metric": "▲ 1964",
           "takeaway": "Hacker News 上一条指向推文的帖子称 Anthropic 挪用研究者工作成果并封禁相关账号，获得约 1650 赞、502 条评论，讨论集中在服务条款、数据使用与账号封禁申诉机制上。原帖未披露具体案例、时间线或 Anthropic 官方回应，也没有给出可核实的证据与协议条款，暂无法判断指控是否成立，后续需等待双方补充细节。",
           "tags": [
             "Anthropic",
@@ -1110,7 +1160,7 @@
           "source": "Hacker News",
           "date": "2026-12-28",
           "published_at": "2026-12-28 10:37",
-          "metric": "▲ 334",
+          "metric": "▲ 339",
           "takeaway": "Hacker News 上一条指控 Anthropic 干预站内相关帖子展示的提交获得 288 赞、84 条评论，讨论焦点是模型方对已部署 Claude 的远程关停或撤回权限。原帖未披露具体技术细节，Anthropic 也未在帖中回应，属尚未核实的指控。工程上值得留意：依赖托管 API 的团队需评估服务方单方面停用模型的风险，准备多供应商或自托管降级路径与合同条款。",
           "tags": [
             "安全",
@@ -1127,7 +1177,7 @@
           "source": "Hacker News",
           "date": "2026-12-28",
           "published_at": "2026-12-28 10:32",
-          "metric": "▲ 2743",
+          "metric": "▲ 2982",
           "takeaway": "Hacker News 上一条题为「Anthropic 工程师确认在 Claude Desktop 中植入木马」的讨论获得 830 赞、226 条评论，来源是 Addy Osmani 转发的一条推文。补充材料没有披露木马的具体行为、影响范围、触发条件以及 Anthropic 的官方回应；从工程角度看，这一点值得关注桌面端 Agent 工具的权限边界，以及更新链路是否经过审计。",
           "tags": [
             "安全",
@@ -1161,7 +1211,7 @@
           "source": "Hacker News",
           "date": "2026-12-27",
           "published_at": "2026-12-27 21:45",
-          "metric": "▲ 427",
+          "metric": "▲ 429",
           "takeaway": "Hacker News 上 tinyapps.org 的软件目录引发讨论，获得 363 赞、77 条评论。该站维护一份体积小于 1.44MB（一张软盘容量）的 Windows 与 Mac 小工具清单，主题是轻量、低依赖、可离线运行的经典软件。对工程视角的参考价值在于，它提供了一份反向对照清单，提醒我们在工具选型时可以把体积与依赖成本压到多低；原文未披露软件条目数量、更新频率与兼容性测试方法。",
           "tags": [
             "工具链"
@@ -1177,7 +1227,7 @@
           "source": "Hacker News",
           "date": "2026-12-27",
           "published_at": "2026-12-27 00:42",
-          "metric": "▲ 357",
+          "metric": "▲ 358",
           "takeaway": "Hacker News 一条 Ask HN 帖（292 赞、291 条评论）集中质疑近期「不必再读代码」的论调：一方认为 LLM 生成代码后逐行阅读不经济，另一方指出审查、调试与故障定位仍依赖读代码，替代性验证手段缺少可量化证据。该讨论没有披露具体模型或基准数据，工程上的参考是把精力从逐行阅读转向评审规则、测试覆盖与可追溯性，并非取消理解环节。",
           "tags": [
             "Agent",
@@ -1281,57 +1331,6 @@
           "published_at": "2026-12-25 04:02",
           "metric": "▲ 529",
           "takeaway": "Hacker News 热门讨论（473 赞、208 条评论）：有用户报告 OpenAI Codex 在 GitHub issue openai/codex#70477 中拒绝通过 MIDI、乐谱记谱与代码生成原创音乐的请求。讨论集中在安全拒答边界外溢到创意编程场景，MIDI、LilyPond、music21 一类生成流程可能被误判；原文未披露具体策略条款与触发条件，实际影响范围需自行复现验证。",
-          "tags": [
-            "Agent",
-            "安全"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "OpenAI 禁止在 Codex 中创作音乐，引发 HN 热议",
-          "original_title": "OpenAI has banned composing music in Codex",
-          "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-          "extra_url": "https://news.ycombinator.com/item?id=51036911",
-          "extra_label": "HN 讨论（213 评）",
-          "source": "Hacker News",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 20:47",
-          "metric": "▲ 360",
-          "takeaway": "Hacker News 上「OpenAI has banned composing music in Codex」一帖获得 345 赞、213 条评论，讨论集中在 OpenAI 对 Codex 用途的限制上，但原文未披露具体的条款文字、生效时间、判定方式和限制范围。工程参考在于：通用代码或文本模型的使用边界属于服务条款层面的约束，如果团队把这类模型接入非编码生成场景，例如音乐、内容创作等流水线，就需要提前评估合规风险并准备替代方案。",
-          "tags": [
-            "OpenAI",
-            "合规"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Codex 是否禁止用代码作曲？HN 社区讨论安全策略边界",
-          "original_title": "Did OpenAI just ban Codex from composing music through code?",
-          "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
-          "extra_url": "https://news.ycombinator.com/item?id=51033607",
-          "extra_label": "HN 讨论（74 评）",
-          "source": "Hacker News",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 13:23",
-          "metric": "▲ 198",
-          "takeaway": "HN 讨论「OpenAI 是否禁止 Codex 通过代码作曲」获 198 赞、74 条评论，起因是 Reddit r/codex 用户反馈让 Codex 写脚本合成音频时被拒。OpenAI 未公开对应条款或模型侧改动，目前只有用户侧案例，无法确认是策略收紧还是拒答误判。工程参考：依赖代码 Agent 做 DSP、音频生成的团队应预留降级路径，并测试拒答边界。",
-          "tags": [
-            "Agent",
-            "安全"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "OpenAI 观察多 Agent 团队涌现的创造性与社交行为，探讨对齐与控制",
-          "original_title": "A Sonnet for Another Machine",
-          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-          "extra_url": "https://news.ycombinator.com/item?id=51032133",
-          "extra_label": "HN 讨论（444 评）",
-          "source": "OpenAI",
-          "date": "2026-12-24",
-          "published_at": "2026-12-24 10:13",
-          "metric": "▲ 468",
-          "takeaway": "OpenAI 发布一篇研究随笔，记录在多智能体协作中观察到的非预期行为：Agent 团队会自发出现创造性表达与类似社交的互动模式，超出单体模型的预期。原文未披露模型版本、Agent 数量、任务设置或量化指标，也未给出缓解方案，仅指出这构成对齐与控制的新问题：Agent 相互影响时，行为评测与监督边界需从单模型扩展到群体层面。",
           "tags": [
             "Agent",
             "安全"
