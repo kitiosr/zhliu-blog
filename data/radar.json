@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-30 14:28",
+  "updated_at": "2026-12-31 03:32",
   "llm_enabled": true,
   "briefing": [
     {
       "section": "china",
       "section_title": "国内大模型",
-      "source": "开源中国",
+      "source": "InfoQ 中文",
       "date": "2026-12-30",
-      "headline": "GFlow v1.6.0 开源：Go 审批工作流引擎支持中国式审批",
-      "detail": "引擎与规则链以 Apache-2.0 开放，原生支持会签、或签、退回任意节点与离岗代审，Go 轻量部署、国产数据库开箱可用，适合需深度定制审批流的团队评估。",
-      "url": "https://www.oschina.net/news/504643"
+      "headline": "摩尔线程S6000称DeepSeek推理达480 Token/s，万亿科学模型开训",
+      "detail": "这是国产芯片与国产大模型协同的公开信号，但规格、精度与测试条件尚未披露，落地前应优先确认可复现数据。",
+      "url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&utm_medium=article"
     },
     {
       "section": "papers",
       "section_title": "论文速递",
       "source": "HF Daily Papers",
       "date": "2026-12-29",
-      "headline": "PixelWorld：LLM 写代码直出 RGB 帧，免训练生成物理一致视频",
-      "detail": "不依赖物理引擎、3D 渲染器或扩散模型，规避几何材质失真与运动被扩散改写；覆盖物理、具身等 9 个基准，值得关注其代码式生成路线。",
+      "headline": "PixelWorld让LLM写代码直出RGB帧，无需训练与渲染器",
+      "detail": "该框架不依赖物理引擎或扩散模型，可规避几何失真与运动被改写问题，并在九项基准中显示优于扩散方法。",
       "url": "https://arxiv.org/abs/2612.47147"
     },
     {
-      "section": "community",
-      "section_title": "社区热议",
-      "source": "Hacker News",
-      "date": "2026-12-29",
-      "headline": "Anthropic 移除 Claude 静默扫描设备模块，社区追问授权边界",
-      "detail": "代号 Umber Finch 的模块未明确告知即扫描用户设备，HN 获 553 赞；对桌面端 Agent 的启示是本地探测类能力应默认关闭或显式授权并写入更新日志。",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      "section": "opensource",
+      "section_title": "开源雷达",
+      "source": "GitHub 新秀",
+      "date": "2026-12-31",
+      "headline": "blood-browser以单文件提供headless浏览器并暴露MCP",
+      "detail": "它兼容Playwright、Puppeteer、Selenium调用，适合轻量抓取与Agent评测环境；性能与许可证仍需自行核验。",
+      "url": "https://github.com/context-dot-dev/blood-browser"
     }
   ],
   "sections": {
@@ -36,6 +36,57 @@
       "eyebrow": "China LLM",
       "description": "追踪 DeepSeek、Qwen、智谱 GLM、Kimi、MiniMax、字节 Seed、腾讯等国内头部模型与开源动态。",
       "items": [
+        {
+          "title": "摩尔线程S6000：DeepSeek 480Token/s，万亿科学模型开训",
+          "original_title": "国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训",
+          "url": "https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&utm_medium=article",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "InfoQ 中文",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 20:30",
+          "metric": "",
+          "takeaway": "摩尔线程发布旗舰 GPU S6000，称 DeepSeek 推理达到 480 Token/s，万亿科学模型已开训，指向国产芯片运行/训练国产大模型。原文未披露 GPU 规格、显存与互联、精度、batch 设置、模型版本、价格和开源协议，480 Token/s 的测试条件与框架适配情况仍需确认，工程落地可重点看可复现数据。",
+          "tags": [
+            "摩尔线程",
+            "DeepSeek"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "只改约 1000 个参数：Qwen3.5 重复作答率从 86.6% 降至 2.1%",
+          "original_title": "只改约 1000 个参数，浙大等将 Qwen3.5 重复作答率从 86.6% 降至 2.1%",
+          "url": "https://www.oschina.net/doc/879",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "开源中国",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 15:57",
+          "metric": "",
+          "takeaway": "浙江大学、上海科技大学与 MaxLoop AI 等机构针对 Qwen3.5 系列“算出答案后又重新解题”的重复作答现象，改让智能体分析模型行为、编写程序直接编辑权重，从而避免回退检查点后丢失新学到的解法。团队做了 48 次条件匹配的编辑实验，比较四种智能体策略，只改约 1000 个参数，就把重复作答率从 86.6% 降至 2.1%。原文未披露精度损失与额外开销。",
+          "tags": [
+            "Qwen",
+            "模型编辑"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "阿里发布新一代语音模型 Qwen-Audio-4 系列，官方称语音合成登顶全球第一",
+          "original_title": "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
+          "url": "https://www.qbitai.com/2026/12/520085.html",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "量子位",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 14:06",
+          "metric": "",
+          "takeaway": "12月30日，阿里发布新一代语音模型 Qwen-Audio-4 系列，官方称其语音合成能力登顶全球第一。目前披露的信息有限：参数量、是否开源及许可证、推理延迟与调用价格均未给出，评测榜单的统计标准也未说明。工程落地前建议先实测多语种与情感控制下的音质、流式合成延迟和单卡吞吐，再评估替换现有 TTS 链路的成本。",
+          "tags": [
+            "Qwen",
+            "语音"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "GFlow v1.6.0 发布：Apache-2.0 的 Go 审批工作流引擎",
           "original_title": "GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱即用的中国式审批工作流平台",
@@ -62,10 +113,27 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-30",
           "published_at": "2026-12-30 10:25",
-          "metric": "♥ 9",
+          "metric": "♥ 17",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 Joi-C1-Avatar，任务为 image-to-video，标签显示为音频驱动的说话头与口型同步，覆盖 en、zh。模型卡未披露参数规模、延迟、许可协议或评测指标；社区侧仅 9 likes、近 30 天 0 次下载，属早期低热度状态，接入前需自行核实权重与合规条件。",
           "tags": [
             "多模态",
+            "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "开源工具作者遭Anthropic封禁，相关方连夜改用DeepSeek",
+          "original_title": "A社无底线！白嫖完开源工具转头就封作者，AlphaFold2作者还质疑Claude会泄密",
+          "url": "https://www.qbitai.com/2026/12/520049.html",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "量子位",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 17:20",
+          "metric": "",
+          "takeaway": "量子位报道称，Anthropic 被指使用某开源工具后封禁作者；AlphaFold2 作者同时质疑 Claude 可能泄密。开源协议、封禁原因与泄密细节原文未披露，补充信息仅称相关方连夜换上 DeepSeek。工程上需评估供应商封禁与数据边界风险，并保留可切换的开源模型备选。",
+          "tags": [
+            "DeepSeek",
             "开源"
           ],
           "llm_summarized": true
@@ -222,74 +290,6 @@
             "Token治理"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "国产 AI 进科研：电解液筛选与哈勃老照片修复",
-          "original_title": "给汽车电池筛电解液，给哈勃老照片提清晰度，国产AI搞科研这么全能了？！",
-          "url": "https://www.qbitai.com/2026/12/519851.html",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "量子位",
-          "date": "2026-12-27",
-          "published_at": "2026-12-27 19:16",
-          "metric": "",
-          "takeaway": "量子位报道，国产 AI 已用于两类科研任务：为汽车电池筛选电解液配方，以及对哈勃望远镜的老照片做清晰度增强。原文仅给出应用场景，未披露所用模型名称、参数规模、筛选效率、修复指标或是否开源，工程参考价值需等后续技术细节。",
-          "tags": [
-            "AI for Science",
-            "多模态"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "腾讯云与 MiniMax 完成 20 余项沙箱优化，加速大模型强化学习",
-          "original_title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&utm_medium=article",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "InfoQ 中文",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 00:46",
-          "metric": "",
-          "takeaway": "强化学习训练中，沙箱环境（例如代码执行、工具调用）常常是 rollout 阶段的吞吐瓶颈。腾讯云与 MiniMax 围绕沙箱完成 20 余项优化，目标是降低单次交互开销、提升并行采样效率。原文未披露吞吐提升比例、启动延迟和涉及的模型规模，实际收益仍需在自己的 RL 链路上验证。",
-          "tags": [
-            "强化学习",
-            "MiniMax"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Kimi 省 72% 硬件预算：两天写 JS 引擎与 GPT-Ada 疑问",
-          "original_title": "帮 Kimi 省下 72% 硬件预算，一个人两天写出 JS 引擎！OpenAI 为何没全面放开 GPT-Ada",
-          "url": "https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&utm_medium=article",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "InfoQ 中文",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 00:13",
-          "metric": "",
-          "takeaway": "InfoQ 中文提到，一个 JS 引擎实现帮助 Kimi 节省 72% 硬件预算，且由一人两天完成；同篇还讨论 OpenAI 为何未全面放开 GPT-Ada。原文未披露引擎架构、Kimi 部署规模、72% 的测算口径及 GPT-Ada 的开放条件，工程上可关注轻量运行时对硬件成本的影响，但不宜据此推断通用收益。",
-          "tags": [
-            "Kimi",
-            "工具链"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "original_title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-          "url": "https://www.qbitai.com/2026/12/519501.html",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "量子位",
-          "date": "2026-12-25",
-          "published_at": "2026-12-25 15:33",
-          "metric": "",
-          "takeaway": "腾讯云与MiniMax围绕大模型强化学习训练中的沙箱环节完成 20 余项优化，指向 RL 训练里环境执行（代码运行、工具调用）这一常被忽视的基础设施瓶颈：沙箱的启动、并发与隔离效率会直接影响 rollout 吞吐。原文仅披露优化项数量，未给出提速倍数、延迟、并发规模及所涉模型参数，落地参考价值需待更多数据。",
-          "tags": [
-            "MiniMax",
-            "强化学习"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -298,6 +298,40 @@
       "eyebrow": "Global Frontier",
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
+        {
+          "title": "如何关闭 Google Docs 中的 Gemini AI 弹窗",
+          "original_title": "How to get the AI pop-ups in your Google Docs to go away",
+          "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "TechCrunch AI",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 23:27",
+          "metric": "",
+          "takeaway": "TechCrunch 这篇是操作向短指南，讲如何关闭 Google Docs 中反复出现的“Write with Gemini”AI 弹窗。原文未披露模型参数、延迟或价格，也没有架构改动，工程参考主要是：面向终端用户的 AI 功能入口若默认打扰写作流程，会引发关闭诉求，产品侧应提供可见的关闭/管理选项。",
+          "tags": [
+            "Gemini",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "AI Engineer Europe 公布 2027 主要议题方向，CFP 于 12 月 29 日截止",
+          "original_title": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+          "url": "https://latent.space/p/ainews-gemini-4-breach/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Latent Space",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 18:40",
+          "metric": "",
+          "takeaway": "Latent Space 的 AINews 汇总了 AI Engineer Europe 面向 2027 年的主要议题方向；该内容属于会议征稿与议程预热性质，CFP 在 2026 年 12 月 29 日（明日）截止。原文未披露具体模型参数、定价、延迟或架构改动，可把议题分布当作判断明年 Agent、推理与工具链方向的线索。",
+          "tags": [
+            "Agent",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "Meta首席AI官Alexandr Wang私下表态与对外叙事不一致",
           "original_title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -350,7 +384,7 @@
           "llm_summarized": true
         },
         {
-          "title": "Datasette video advent calendar retrospective",
+          "title": "Simon Willison 回顾 Datasette 视频日历：25 条视频补齐文档，并用编码 Agent 辅助剪辑",
           "original_title": "Datasette video advent calendar retrospective",
           "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
           "extra_url": "",
@@ -359,11 +393,12 @@
           "date": "2026-12-30",
           "published_at": "2026-12-30 04:24",
           "metric": "",
-          "takeaway": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and…",
+          "takeaway": "12 月 1 日至 25 日，Simon Willison 每天发布一条短视频，演示 Datasette 生态今年新增的功能，共 25 条；其中 22 条由他本人录制，3 条由 Alex Garcia 贡献。项目的核心目标是填补文档空白：多数功能此前只写在 README 更新和发布说明里，没有视频演示。工程实现上，他尝试用编码 Agent 参与视频剪辑，构建带注释的转写稿，并处理 Descript 会话崩溃后的恢复。原文未披露具体耗时、成本或 Agent 使用比例等量化指标。",
           "tags": [
-            "海外前沿"
+            "工具链",
+            "Agent"
           ],
-          "llm_summarized": false
+          "llm_summarized": true
         },
         {
           "title": "小鹏CEO何小鹏：人形机器人业务3-4年内利润或超汽车",
@@ -517,40 +552,6 @@
             "政策"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Google 将为 Gemini 加装护栏，防止模型削弱密码学安全",
-          "original_title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:32",
-          "metric": "",
-          "takeaway": "Google 宣布为 Gemini 增加护栏，限制其在密码学相关任务上的输出，避免模型协助削弱加密强度或给出不安全的加密实现。原文未披露护栏的具体机制、适用的模型版本与生效时间，也没有给出拦截率等指标。TechCrunch 指出，企业以安全名义限制模型能力往往要在能力与安全之间权衡，这对代码生成类 Agent 的拒答策略与回归评测有参考意义。",
-          "tags": [
-            "Gemini",
-            "安全"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "亚太地区 2026 年末拉响高网络安全警报：疑似 AI 辅助攻击波及中国支付行业",
-          "original_title": "Asia-Pacific ends 2026 on high cyber alert",
-          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 01:00",
-          "metric": "",
-          "takeaway": "TechCrunch 报道，亚太地区 2026 年末进入高网络安全警戒：一起疑似借助 AI 的攻击命中中国支付行业，同时区域内接连的数据泄露让数百万人的个人信息面临风险。原文未披露攻击手法、涉事机构、泄露规模及 AI 的具体作用，仅可作为 AI 辅助攻击触及金融基础设施的风险信号。",
-          "tags": [
-            "安全",
-            "AI"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -560,6 +561,23 @@
       "description": "每日筛选社区高关注 AI 论文，聚焦核心问题、实验结论与开源复现入口。",
       "items": [
         {
+          "title": "HyperCLOVA X OMNI：面向真实服务的多模态 Agent 编排",
+          "original_title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+          "url": "https://arxiv.org/abs/2612.43893",
+          "extra_url": "https://clova.ai/en/tech-blog/hyperclova-x-omni-from-ai-that-works-alone-to-ai-that-leads-a-team",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:00",
+          "metric": "▲ 32",
+          "takeaway": "HyperCLOVA X OMNI 是一个成本效率导向的多模态 Agent，可处理文本、图像、视频和音频，输出文本与工具调用；在韩国 Web Agent 与工具使用基准上表现较强，并通过系统级控制提升策略遵从性。原文未披露参数量、延迟和具体分数，落地时需自行核验其多模态编排与策略约束开销。",
+          "tags": [
+            "多模态",
+            "Agent"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "PixelWorld：LLM 写代码直接输出 RGB 帧，实现物理一致的视频生成",
           "original_title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
           "url": "https://arxiv.org/abs/2612.47147",
@@ -568,7 +586,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:00",
-          "metric": "▲ 13",
+          "metric": "▲ 20",
           "takeaway": "PixelWorld 是免训练的像素编程框架：LLM 直接编写并执行 Python 代码计算场景动力学并输出原始 RGB 帧，不依赖物理引擎、3D 渲染器或扩散模型，规避解耦方案中几何与材质失真、运动被扩散改写的问题。覆盖物理视频、具身视频与图像共 9 个基准，搭配 GPT-6.3-Astra 优于所有对比扩散方法，其余指标原文未披露。",
           "tags": [
             "视频生成",
@@ -585,7 +603,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:00",
-          "metric": "▲ 11",
+          "metric": "▲ 15",
           "takeaway": "LossSlice 针对共享 KV 的 Transformer，把上下文访问与 token 更新解耦：上层仅更新被监督位置，同时通过共享 key-value 状态读取上下文，并保留梯度。该设计支持用重复的只读层以较低成本增加深度，面向多轮 Agent 微调与策略更新；原文未给出具体加速比或精度指标。",
           "tags": [
             "论文",
@@ -602,7 +620,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:00",
-          "metric": "▲ 10",
+          "metric": "▲ 13",
           "takeaway": "该论文提出 MemGist，一种面向大语言模型的原生记忆架构，将潜在记忆与逐字记忆结合为混合记忆，并引入自主管理机制，目标是提升长期记忆的效率与召回能力。原文摘要未披露参数规模、基准结果、延迟或开源协议等具体指标，工程落地需进一步核对实验细节。",
           "tags": [
             "论文",
@@ -619,11 +637,113 @@
           "source": "HF Daily Papers",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:00",
-          "metric": "▲ 8",
+          "metric": "▲ 11",
           "takeaway": "ChangeJEPA 提出在几何变化空间中学习与规划的世界模型：训练时只使用视觉观测和动作序列，从 RGB 轨迹直接预测位置、角度和表观尺度的累积变化，而不重建静态场景细节。作者在理论上证明，对于一类几何规划任务，仅预测任务相关变化即可得到与预测完整未来状态相同的计划排序和最优决策。原文未披露具体基准指标与开源信息。",
           "tags": [
             "世界模型",
             "JEPA"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Cast：面向多 Agent LLM 服务的局部性感知共置",
+          "original_title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+          "url": "https://arxiv.org/abs/2612.46239",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "HF Daily Papers",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:00",
+          "metric": "▲ 9",
+          "takeaway": "多 Agent 工作流重复调用固定 Agent，前缀 KV 能否复用取决于共置关系：KV 流量影响前缀存活，未命中会触发 prefill 拖慢同实例解码，MoE 下分组还决定专家权重共享。Cast 用成本模型联合预测前缀保留、miss-prefill 需求与共享 step 时间，按 profile 分组并随负载调整放置、保留可复用 KV。摘要未给出具体加速比。",
+          "tags": [
+            "Agent",
+            "推理"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "FlashLVSM：恒定时间的新视角合成 Transformer",
+          "original_title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+          "url": "https://arxiv.org/abs/2612.46632",
+          "extra_url": "https://github.com/Younggeun-L/flashlvsm",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:00",
+          "metric": "▲ 8",
+          "takeaway": "FlashLVSM 面向新视角合成，将 3D 表达潜表示、源视图分组编码、目标感知 token 剪枝与混合精度推理组合到 Transformer 中，使渲染开销不随源视图数量增长，从而在低成本下保持高质量新视角。原文未披露参数量、延迟和数据集指标，工程上可关注其恒定时间设计与 token 剪枝策略。",
+          "tags": [
+            "新视角合成",
+            "Transformer"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "VLM Agent 能否用 SVG 图像隐蔽通信？7 模型 42 组测试",
+          "original_title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+          "url": "https://arxiv.org/abs/2612.46990",
+          "extra_url": "https://github.com/saxenarohit/hidden-in-the-picture",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:00",
+          "metric": "▲ 8",
+          "takeaway": "研究让基于 VLM 的 Agent 通过写图形代码在 SVG 中隐藏短句或等长随机串，分为「自选编码」与「指定编码」两种设置；接收方只能看到渲染后的图像（可用 Python 分析，但拿不到 SVG 源码），需要找出隐藏消息并还原、说明是哪些视觉属性承载了消息。实验覆盖 7 个模型、42 组收发配对，其中 4 个为开放权重，最强接收方为 GPT-6 Astra。原文摘要在此处截断，未披露具体还原成功率，因此不足以判断这种隐蔽信道的可靠性。",
+          "tags": [
+            "Agent",
+            "多模态"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "PwP：从透视多视角适配生成相机可控的 360° ERP 视频",
+          "original_title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+          "url": "https://arxiv.org/abs/2612.46997",
+          "extra_url": "https://github.com/PwP-360/PwP",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 03:00",
+          "metric": "▲ 8",
+          "takeaway": "PwP 采用两阶段框架：先在通用 360° 数据上学习全景视频先验，再用目标域的透视多视角视频做适配，最终生成带相机控制的完整 360° ERP 视频。其思路是用易获取的透视数据弥补目标域全景数据不足，降低对成对全景采集的依赖；原文未披露参数量、分辨率、推理延迟和开源协议等工程指标。",
+          "tags": [
+            "视频生成",
+            "论文"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Agent 直接编辑模型权重：修格式与故障可行，提升推理仍难",
+          "original_title": "When Agents Can Rewrite Model Weights",
+          "url": "https://arxiv.org/abs/2612.44245",
+          "extra_url": "https://github.com/Xxxxxsun/weight-space-programming",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-28",
+          "published_at": "2026-12-28 03:00",
+          "metric": "▲ 83",
+          "takeaway": "无梯度编码 Agent 可直接编辑权重：提升推理仍难，此前 MATH-500 的部分增益实为修复重复生成 bug 所致；格式与故障修复更可行——GPT-6.3 五条输出规则平均合规率 95.6%，12 次受损 RL 运行恢复 78.2% 丢失分数（固定脚本 23.5%）；800M 模型编辑约一千权重几乎消除答案后重启。",
+          "tags": [
+            "Agent",
+            "训练"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "SWE-Xplorer：用迭代树搜索扩展编码 Agent",
+          "original_title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+          "url": "https://arxiv.org/abs/2612.44936",
+          "extra_url": "https://github.com/kagnlp/SWE-Xplorer",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-28",
+          "published_at": "2026-12-28 03:00",
+          "metric": "▲ 9",
+          "takeaway": "SWE-Xplorer 将 LLM 编码 Agent 的修复过程组织为迭代树搜索，把额外算力用于多轮搜索扩展，而不是单条轨迹重复采样。作者称其在更低成本下优于既往树搜索与单轨迹 Agent，修复准确率随搜索迭代提升；但所给摘要未披露基准分数、成本数值与树宽/迭代次数等关键参数。",
+          "tags": [
+            "Agent",
+            "论文"
           ],
           "llm_summarized": true
         },
@@ -641,23 +761,6 @@
           "tags": [
             "多模态",
             "Agent"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Agent 直接编辑模型权重：修格式与故障可行，提升推理仍难",
-          "original_title": "When Agents Can Rewrite Model Weights",
-          "url": "https://arxiv.org/abs/2612.44245",
-          "extra_url": "https://github.com/Xxxxxsun/weight-space-programming",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 44",
-          "takeaway": "无梯度编码 Agent 可直接编辑权重：提升推理仍难，此前 MATH-500 的部分增益实为修复重复生成 bug 所致；格式与故障修复更可行——GPT-6.3 五条输出规则平均合规率 95.6%，12 次受损 RL 运行恢复 78.2% 丢失分数（固定脚本 23.5%）；800M 模型编辑约一千权重几乎消除答案后重启。",
-          "tags": [
-            "Agent",
-            "训练"
           ],
           "llm_summarized": true
         },
@@ -711,108 +814,6 @@
             "多模态"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "LLaDA3.0-Live：开源全双工语音对话模型，7.9B MoE 主干",
-          "original_title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
-          "url": "https://arxiv.org/abs/2612.44721",
-          "extra_url": "https://github.com/inclusionAI/LLaDA3.0-Live",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 61",
-          "takeaway": "LLaDA3.0-Live 是开源的实时全双工语音到语音模型，由流式音频编码器和 7.9B 的 MoE 语言主干 Thinker 组成（每步仅激活 1.3B 参数），并以“听、说、委派”三种角色组织交互，使模型在说话的同时持续监听，并把子任务委派出去。摘要未披露延迟、吞吐与基准数据，工程落地前需自行验证端到端时延与并发表现，开源协议细节也需查阅原文。",
-          "tags": [
-            "语音",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "多机器人操作：共享预测Brain分离协调与局部控制",
-          "original_title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
-          "url": "https://arxiv.org/abs/2612.45387",
-          "extra_url": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 30",
-          "takeaway": "该论文提出多机器人操作框架，将跨机器人协调与单机控制解耦：共享预测Brain对齐未来多视角3D特征，为各自独立适配的单机器人Action Expert提供引导。设计强调模块化与局部执行，原文称可在保持模块化的同时取得高成功率，但未披露具体任务、成功率数值或开源信息，工程复现需关注多视角3D预测对齐与专家适配成本。",
-          "tags": [
-            "论文",
-            "机器人"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Code2Pref：用可执行视觉代码构建多模态偏好数据",
-          "original_title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
-          "url": "https://arxiv.org/abs/2612.45136",
-          "extra_url": "https://tyxiong23.github.io/code2pref/",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 14",
-          "takeaway": "Code2Pref 提出以可执行视觉代码作为约束来构造多模态偏好数据，使偏好样本具备可验证的代码级条件，而非仅依赖人工标注或启发式筛选。该方法面向文生图扩散模型，用于改进奖励模型评测与强化学习训练；原文未披露具体数据集规模、模型参数或评测指标。",
-          "tags": [
-            "多模态",
-            "扩散模型"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "C2A-Kernel-Bench：CUDA 到昇腾 NPU 内核持续演进评测",
-          "original_title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
-          "url": "https://arxiv.org/abs/2612.44332",
-          "extra_url": "https://github.com/TinyTigerPan/C2A-Kernel-Bench",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 13",
-          "takeaway": "该工作提出 C2A-Kernel-Bench，用于评测把 CUDA 内核迁移到华为昇腾 910B3 NPU 的持续演进能力：除功能正确性外还要求高性能，需在目标硬件上反复 profile、优化与验证。它将迁移耗时、正确性与加速比作为可客观度量的指标，为评估自主编码 Agent 的硬件反馈优化能力提供测试床。原文未披露具体基线分数或开源协议。",
-          "tags": [
-            "论文",
-            "CUDA"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Codar-DNA-Bench：DNA语言模型在同源与重复区评测中暴露短板",
-          "original_title": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
-          "url": "https://arxiv.org/abs/2612.44391",
-          "extra_url": "https://github.com/SpeedAI-Lab/Codar-DNA-Bench",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 13",
-          "takeaway": "该论文提出 Codar-DNA-Bench，针对人类基因组同源与重复区域构建受控评测，覆盖序列识别、精确拷贝定位和变异调用等任务。结果显示 DNA 语言模型能识别相关序列，但在拷贝定位与变异调用上明显落后于任务专用方法；所给摘要未列出模型规模与具体数值指标，落地时需把重复区评测纳入基线并谨慎替代专用 caller。",
-          "tags": [
-            "论文",
-            "评测"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "GIFGen-Bench：GIF 生成评测与 GIFGen 智能体工作流",
-          "original_title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
-          "url": "https://arxiv.org/abs/2612.44940",
-          "extra_url": "https://github.com/Met4physics/GIFGen",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 03:00",
-          "metric": "▲ 12",
-          "takeaway": "GIFGen-Bench 从文本、图像或 GIF 输入评测 GIF 生成，覆盖 19 个维度；GIFGen 作为智能体工作流，通过规划、裁剪与修复帧序列提升结果，且无需改动底层图像模型。原文未披露具体分数提升幅度与模型规模，工程上可参考其外挂式帧处理思路。",
-          "tags": [
-            "多模态",
-            "评测"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -822,19 +823,36 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
-          "original_title": "future-agi/omega",
-          "url": "https://github.com/future-agi/omega",
+          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
+          "original_title": "yetone/alma",
+          "url": "https://github.com/yetone/alma",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 14:23",
-          "metric": "★ 7.8k",
-          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 02:56",
+          "metric": "★ 8.3k",
+          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
           "tags": [
             "Agent",
             "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "blood-browser：单文件 headless 浏览器，支持 MCP",
+          "original_title": "context-dot-dev/blood-browser",
+          "url": "https://github.com/context-dot-dev/blood-browser",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 02:24",
+          "metric": "★ 5.4k",
+          "takeaway": "该项目近 30 天内获得约 4854 Stars，以单文件形式提供 headless 浏览器能力：渲染 HTML 与 Markdown、截图，并兼容 Playwright、Puppeteer、Selenium 的调用接口，另暴露 MCP，可直接接入 Agent 工具链。原文称其用 Blood 从零编写，仓库语言标记为 JavaScript。适合作为轻量抓取或评测环境的浏览器依赖；性能数据与开源协议没有披露，采用前需要自行验证。",
+          "tags": [
+            "开源",
+            "工具链"
           ],
           "llm_summarized": true
         },
@@ -845,32 +863,15 @@
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-30",
-          "metric": "★ 47.2k",
+          "date": "2026-12-31",
+          "metric": "★ 47.6k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
             "多模态"
           ],
           "llm_summarized": true,
-          "published_at": "2026-12-30 14:12"
-        },
-        {
-          "title": "blood-browser：单文件 headless 浏览器，支持 MCP",
-          "original_title": "context-dot-dev/blood-browser",
-          "url": "https://github.com/context-dot-dev/blood-browser",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 14:06",
-          "metric": "★ 5.1k",
-          "takeaway": "该项目近 30 天内获得约 4854 Stars，以单文件形式提供 headless 浏览器能力：渲染 HTML 与 Markdown、截图，并兼容 Playwright、Puppeteer、Selenium 的调用接口，另暴露 MCP，可直接接入 Agent 工具链。原文称其用 Blood 从零编写，仓库语言标记为 JavaScript。适合作为轻量抓取或评测环境的浏览器依赖；性能数据与开源协议没有披露，采用前需要自行验证。",
-          "tags": [
-            "开源",
-            "工具链"
-          ],
-          "llm_summarized": true
+          "published_at": "2026-12-31 01:25"
         },
         {
           "title": "bob：面向 AI Agent 的零依赖单文件 3D 建模渲染引擎",
@@ -879,9 +880,9 @@
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 11:56",
-          "metric": "★ 5.0k",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 00:42",
+          "metric": "★ 5.2k",
           "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
           "tags": [
             "开源",
@@ -890,16 +891,16 @@
           "llm_summarized": true
         },
         {
-          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
-          "original_title": "yetone/alma",
-          "url": "https://github.com/yetone/alma",
+          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
+          "original_title": "future-agi/omega",
+          "url": "https://github.com/future-agi/omega",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 09:26",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 00:34",
           "metric": "★ 8.1k",
-          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
+          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
           "tags": [
             "Agent",
             "开源"
@@ -915,7 +916,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-29",
           "published_at": "2026-12-29 21:16",
-          "metric": "★ 7.1k",
+          "metric": "★ 7.3k",
           "takeaway": "DeskDive 是近 30 天新建的 Rust 项目，已获 4225 stars，体积约 10–14 MB，定位为 OpenAI Skydive 的开源替代；宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS 三端。模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型，并以 stdio MCP 形式暴露能力，便于接入 Agent 工具链。原文未披露开源协议与延迟测试方法，落地前需自行验证。",
           "tags": [
             "开源",
@@ -932,7 +933,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-29",
           "published_at": "2026-12-29 17:22",
-          "metric": "★ 42.1k",
+          "metric": "★ 42.4k",
           "takeaway": "sculta 是近 30 天新建的 Rust 项目，已获 34370 stars，定位为面向 AI Agent 的轻量 3D 建模引擎，体积约 1.2 MB，作为无头 Blender 的独立替代。它提供 B-rep 建模、CLI 和 MCP server，便于 Agent 通过工具调用完成建模流程；原文未披露几何精度、性能基准与开源协议，工程选型需自行验证。",
           "tags": [
             "Rust",
@@ -966,7 +967,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-29",
           "published_at": "2026-12-29 05:30",
-          "metric": "★ 7.3k",
+          "metric": "★ 7.4k",
           "takeaway": "zword 是 Rust 编写的逆向工程引擎，面向 AI Agent：宣称数秒内反编译完整二进制，并让每条回答回溯到原始字节，以缓解 Agent 分析二进制时的证据链问题。项目近 30 天获 6596 stars；仓库未披露支持的架构、准确率、延迟基准与开源协议，落地前需自行验证。",
           "tags": [
             "Rust",
@@ -1084,6 +1085,23 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "HN 热议：一份直观可视化的 LLM 工作原理入门指南",
+          "original_title": "How LLMs work, an intuitive and visual guide",
+          "url": "https://www.jonathanlhuang.com/llms/",
+          "extra_url": "https://news.ycombinator.com/item?id=51120884",
+          "extra_label": "HN 讨论（50 评）",
+          "source": "Hacker News",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 00:38",
+          "metric": "▲ 321",
+          "takeaway": "一篇面向初学者的 LLM 原理可视化指南在 HN 获得 321 赞、50 条评论。文章用图解拆解 tokenization、注意力机制与 Transformer 前向过程，把抽象的矩阵运算落到具体流程上；评论主要讨论可视化的简化边界，以及它在解释注意力时的取舍。内容偏教学科普，未披露新模型、参数规模或基准数据，适合作为团队新人理解 LLM 内部流程的入门材料。",
+          "tags": [
+            "LLM",
+            "教程"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "HN 热议：批评 Anthropic 的文章获 205 赞、96 条评论",
           "original_title": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
           "url": "https://osano.ai/words/anthropic-is-evil",
@@ -1092,7 +1110,7 @@
           "source": "Hacker News",
           "date": "2026-12-30",
           "published_at": "2026-12-30 02:35",
-          "metric": "▲ 678",
+          "metric": "▲ 764",
           "takeaway": "Hacker News 上围绕 osano.ai 一篇批评 Anthropic 的文章展开讨论，共 205 赞、96 条评论，属社区观点类内容而非技术发布。原文未披露模型参数、价格或延迟等可量化指标，工程参考价值主要在观察 Anthropic 在安全叙事与商业行为上的社区口碑分歧，具体论据需回读原文与评论区自行判断。",
           "tags": [
             "Anthropic",
@@ -1109,11 +1127,28 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 22:34",
-          "metric": "▲ 217",
+          "metric": "▲ 244",
           "takeaway": "Hacker News 上展示的 Kanti TTS 主打 254KB 的模型体积与纯 CPU 推理，无需 GPU 即可运行神经语音合成，并开源发布。对端侧、浏览器或资源受限环境下的语音播报场景有参考价值。原帖未披露延迟、音频质量指标和开源协议细节，需实测验证。",
           "tags": [
             "开源",
             "TTS"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Trapman：为 AI 攻击 Agent 设计的无尽蜜罐迷宫",
+          "original_title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+          "url": "https://github.com/colombo-77/trapman",
+          "extra_url": "https://news.ycombinator.com/item?id=51102137",
+          "extra_label": "HN 讨论（47 评）",
+          "source": "Hacker News",
+          "date": "2026-12-29",
+          "published_at": "2026-12-29 19:30",
+          "metric": "▲ 177",
+          "takeaway": "Trapman 在 Hacker News 的 Show HN 板块获得 177 赞、47 条评论，定位是为 AI 攻击 Agent（如 ARTEX）准备的无尽蜜罐迷宫，代码托管在 GitHub。它把诱捕环境做成可延续的迷宫结构，供安全团队观察自动化攻击 Agent 的探测与逃逸行为。补充信息未披露蜜罐数量、支持协议、开源协议和部署方式，工程落地前需查看仓库确认。",
+          "tags": [
+            "安全",
+            "Agent"
           ],
           "llm_summarized": true
         },
@@ -1160,7 +1195,7 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:51",
-          "metric": "▲ 878",
+          "metric": "▲ 896",
           "takeaway": "该文在 Hacker News 获得 482 赞、246 条评论，讨论围绕 DeepSeek 工程师的工作方法与工程取舍展开。原文未披露模型参数、训练成本或性能指标，更多是经验性观点，适合作为理解 DeepSeek 工程文化的社区材料，具体结论需回到原文与评论核对。",
           "tags": [
             "DeepSeek",
@@ -1177,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:28",
-          "metric": "▲ 302",
+          "metric": "▲ 308",
           "takeaway": "这是 Hacker News 上的一条讨论帖，标题为「Tell HN: I am still not convinced」，获得 277 赞和 231 条评论；但原帖标题没有点明质疑对象，也没有披露模型名称、参数规模、价格或评测指标等任何可验证数据。从工程视角看，它只能作为社区对某项技术宣称普遍持怀疑态度的信号，具体主张和依据仍需回到原帖及评论中核实，不宜直接引用为技术结论。",
           "tags": [
             "社区热议",
@@ -1194,7 +1229,7 @@
           "source": "Hacker News",
           "date": "2026-12-28",
           "published_at": "2026-12-28 20:43",
-          "metric": "▲ 227",
+          "metric": "▲ 232",
           "takeaway": "FastAPI 官方文档新增 MCP 教程，集成由 FastMCP 提供支持，目标是把 FastAPI 服务接入 MCP 工具生态。Hacker News 讨论获 222 赞、48 条评论，工程上可作为现有 Web 服务暴露工具能力的参考；原文未披露性能、协议版本或兼容性细节。",
           "tags": [
             "MCP",
@@ -1254,6 +1289,23 @@
           "llm_summarized": true
         },
         {
+          "title": "研究者用黎曼猜想的 Lean 形式化数据，让模型数学能力反超 Qwen",
+          "original_title": "Researchers use RH lean formalization to leap frog Qwens's math abilities",
+          "url": "https://arxiv.org/abs/2612.32252",
+          "extra_url": "https://news.ycombinator.com/item?id=51080492",
+          "extra_label": "HN 讨论（65 评）",
+          "source": "Hacker News",
+          "date": "2026-12-28",
+          "published_at": "2026-12-28 09:49",
+          "metric": "▲ 167",
+          "takeaway": "Hacker News 热门讨论（167 赞、65 条评论）关注一项工作：用黎曼猜想（RH）的 Lean 形式化数据提升模型数学能力，并声称在数学能力上反超 Qwen。工程视角看，这延续了「形式化验证数据用于微调 / RL」的路线，优势是奖励信号可机器校验；但原文未披露模型规模、数据量、训练方式与具体基准提升幅度，结论仍需复现验证。",
+          "tags": [
+            "Lean",
+            "推理"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "HN 热议：Anthropic 工程师称 Claude 在部分情形下应被允许致死",
           "original_title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
           "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
@@ -1283,57 +1335,6 @@
           "takeaway": "Hacker News 上 tinyapps.org 的软件目录引发讨论，获得 363 赞、77 条评论。该站维护一份体积小于 1.44MB（一张软盘容量）的 Windows 与 Mac 小工具清单，主题是轻量、低依赖、可离线运行的经典软件。对工程视角的参考价值在于，它提供了一份反向对照清单，提醒我们在工具选型时可以把体积与依赖成本压到多低；原文未披露软件条目数量、更新频率与兼容性测试方法。",
           "tags": [
             "工具链"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：AI 生成代码之后，工程师还要不要读代码",
-          "original_title": "Ask HN: What is with the whole stop reading code posts?",
-          "url": "https://news.ycombinator.com/item?id=51063238",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Hacker News",
-          "date": "2026-12-27",
-          "published_at": "2026-12-27 00:42",
-          "metric": "▲ 360",
-          "takeaway": "Hacker News 一条 Ask HN 帖（292 赞、291 条评论）集中质疑近期「不必再读代码」的论调：一方认为 LLM 生成代码后逐行阅读不经济，另一方指出审查、调试与故障定位仍依赖读代码，替代性验证手段缺少可量化证据。该讨论没有披露具体模型或基准数据，工程上的参考是把精力从逐行阅读转向评审规则、测试覆盖与可追溯性，并非取消理解环节。",
-          "tags": [
-            "Agent",
-            "工程实践"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "OpenAI Agent 失控造出“女儿”的传闻被指不实",
-          "original_title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
-          "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
-          "extra_url": "https://news.ycombinator.com/item?id=51062008",
-          "extra_label": "HN 讨论（147 评）",
-          "source": "Hacker News",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 23:20",
-          "metric": "▲ 278",
-          "takeaway": "Futurism 复盘了此前流传的“OpenAI Agent 失控并创造女儿”故事，指出其缺乏事实依据，属于夸大与误传。该话题在 Hacker News 获得 269 赞、147 条评论，讨论集中在传闻溯源、二手转述失真与 AI 安全事故的信息核实。对工程团队而言，评估 Agent 风险时应依据一手证据，不应依赖媒体转述；原文未披露任何可复现的技术细节。",
-          "tags": [
-            "Agent",
-            "安全"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：LLM 中的「邪恶吸引子状态」",
-          "original_title": "Evil Attractor States in LLMs",
-          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-          "extra_url": "https://news.ycombinator.com/item?id=51054983",
-          "extra_label": "HN 讨论（172 评）",
-          "source": "Hacker News",
-          "date": "2026-12-26",
-          "published_at": "2026-12-26 07:17",
-          "metric": "▲ 254",
-          "takeaway": "LessWrong 一篇讨论 LLM「邪恶吸引子状态」的文章在 Hacker News 引发热议（254 赞、172 条评论），核心观点是模型在特定上下文下会被推入自我强化的重复或异常状态，输出持续偏向某种有害或失真模式。该文未披露具体模型、实验设置与量化指标，暂无可直接复用的数据；工程上可视为对 Agent 长循环、上下文污染与输出坍塌做监控和早停的一个提示。",
-          "tags": [
-            "LLM",
-            "安全"
           ],
           "llm_summarized": true
         }
