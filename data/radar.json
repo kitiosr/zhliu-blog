@@ -1,33 +1,33 @@
 {
-  "updated_at": "2027-01-01 03:51",
+  "updated_at": "2027-01-01 14:54",
   "llm_enabled": true,
   "briefing": [
     {
       "section": "china",
       "section_title": "国内大模型",
-      "source": "智谱 GLM",
+      "source": "InfoQ 中文",
       "date": "2026-12-31",
-      "headline": "智谱 GLM-5.4-FP8 上架HF，多模态推理成本下探",
-      "detail": "FP8 权重主要压缩显存与推理开销，近 30 天下载过万，说明已有团队试部署；量化后精度、吞吐与许可证仍需自行核实。",
-      "url": "https://huggingface.co/zai-org/GLM-5.4-FP8"
+      "headline": "腾讯云：攻击方已用 Agent 串联漏洞挖掘到利用",
+      "detail": "防守端仍受制于约 20 年前的遗留代码，访谈未披露样本量与拦截率；落地先收敛资产与权限，再把 Agent 纳入安全运营。",
+      "url": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&utm_medium=article"
     },
     {
       "section": "global",
       "section_title": "海外前沿",
-      "source": "Latent Space",
-      "date": "2026-12-31",
-      "headline": "Qwen Image 3.5 与 Audio 4 上榜即转闭源",
-      "detail": "图像榜第 3、TTS 榜第 1，但不再放出权重；依赖 Qwen 本地部署的团队需重算 API 成本、限流与数据合规边界。",
-      "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/"
+      "source": "Simon Willison",
+      "date": "2027-01-01",
+      "headline": "Grok 5 发布：1.8 万亿参数循环 Transformer",
+      "detail": "100 万亿 token、22 万块 GPU 训练 11 天，AA 评分 60 与 Gemini 4 Neon 持平；内部工程基准不可复现，待第三方验证。",
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
     },
     {
-      "section": "papers",
-      "section_title": "论文速递",
-      "source": "HF Daily Papers",
-      "date": "2026-12-30",
-      "headline": "SkyCUA 双速框架压缩 GUI Agent 推理开销",
-      "detail": "快策略单次前向预测点击，慢教师隐状态蒸馏入动作槽，仅困难步骤路由到冻结模型；原文未给具体延迟与模型规模。",
-      "url": "https://arxiv.org/abs/2612.48821"
+      "section": "opensource",
+      "section_title": "开源雷达",
+      "source": "GitHub 新秀",
+      "date": "2027-01-01",
+      "headline": "blood-browser：单文件 headless 浏览器内置 MCP",
+      "detail": "30 天获约 4854 stars，兼容 Playwright、Puppeteer、Selenium 接口，可作 Agent 轻量抓取依赖；性能与协议未披露。",
+      "url": "https://github.com/context-dot-dev/blood-browser"
     }
   ],
   "sections": {
@@ -62,11 +62,28 @@
           "source": "腾讯混元/优图",
           "date": "2026-12-31",
           "published_at": "2026-12-31 22:12",
-          "metric": "♥ 59",
+          "metric": "♥ 68",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 Joi-C1-Avatar，任务为 image-to-video，标签显示为音频驱动的说话头与口型同步，覆盖 en、zh。模型卡未披露参数规模、延迟、许可协议或评测指标；社区侧仅 9 likes、近 30 天 0 次下载，属早期低热度状态，接入前需自行核实权重与合规条件。",
           "tags": [
             "多模态",
             "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Manifold AI流形空间获超3亿元A1轮融资，构建具身Astra",
+          "original_title": "Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」",
+          "url": "https://www.qbitai.com/2026/12/520317.html",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "量子位",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 13:28",
+          "metric": "",
+          "takeaway": "Manifold AI流形空间宣布完成超3亿元A1轮融资，资金与业务重心指向国产「具身 Astra」的构建。原文仅披露融资规模，未公布投资方、估值、具身模型参数、数据规模或交付时间表；工程侧可关注其后续是否公开Astra的硬件形态、模型架构与真实场景评测指标。",
+          "tags": [
+            "具身智能",
+            "融资"
           ],
           "llm_summarized": true
         },
@@ -273,23 +290,6 @@
             "推理"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "太初元碁联合发布三项低空技术成果，以国产算力支撑低空经济",
-          "original_title": "国产算力筑基低空经济：太初元碁助力三大低空技术成果在深发布",
-          "url": "https://www.qbitai.com/2026/12/519961.html",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "量子位",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 17:56",
-          "metric": "",
-          "takeaway": "据量子位标题，太初元碁以国产算力参与三项低空技术成果在深圳发布，对应低空经济场景对算力底座的诉求；工程上可作为国产芯片切入低空与边缘推理场景的观察信号。原文仅提供标题，未披露芯片型号、算力规模、合作方、具体落地场景及开放与授权方式，需以正式发布材料为准。",
-          "tags": [
-            "国产算力",
-            "低空经济"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -298,6 +298,57 @@
       "eyebrow": "Global Frontier",
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
+        {
+          "title": "Grok 5 登顶 FrontierRSI：综合第三、知识工作与 AI 研究第一",
+          "original_title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research",
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Latent Space",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 10:03",
+          "metric": "",
+          "takeaway": "Latent Space 的 AINews 汇总称，Grok 5 在 FrontierRSI 榜单登顶，综合排名第 3，在「知识工作」与「AI 研究」两个子项位列第 1，超过 Neon，并让 SpaceXSI 重回前沿梯队。更值得注意的是同一份材料提出的疑问：若剔除 Claude 拒答的那 4 个任务，Grok 5 是否仍排第一——这说明看榜单对比时要先确认任务集构成和拒答处理方式。原文未披露模型规模、价格与延迟数据。",
+          "tags": [
+            "Grok",
+            "评测"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Grok 5 发布：1.8 万亿参数循环 Transformer，22 万 GPU 训练 11 天",
+          "original_title": "Grok 5 and River-1-Base",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Simon Willison",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 07:33",
+          "metric": "",
+          "takeaway": "SpaceX Super Intelligence 发布 Grok 5：1.8 万亿参数循环 Transformer，100 万亿 token 训练，采用全新 C++ 训练栈，在 22 万块 NVIDIA GPU 上跑 11 天。Artificial Analysis 评分为 60，与 Gemini 4 Neon 持平，比上代 Grok 4.7 高 25 分。官方称其在 SpaceX、Tesla 内部工程基准上超过所有公开模型，但这类内部基准无法复现，实际能力仍需第三方评测验证。",
+          "tags": [
+            "Grok",
+            "评测"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Latent Space 与 Gergely Orosz 谈技术写作如何“创造运气”",
+          "original_title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+          "url": "https://latent.space/p/2026-recap/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Latent Space",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 05:37",
+          "metric": "",
+          "takeaway": "Gergely Orosz 回顾：早期持续发 JavaScript、TypeScript、React 推文几乎无反馈；转折点是远程看 JSConf Iceland，整理 Dan Abramov 的 React Suspense demo 后被本人转发。工程参考：技术内容传播需绑定具体 demo 与关键节点，高质量解读和被原作者放大比单纯日更更有效；原文未披露流量或转化数据。",
+          "tags": [
+            "技术写作",
+            "React"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "AI 生成连数学家都感到陌生的新数学概念",
           "original_title": "AI is coming up with math that even experts find strange",
@@ -501,57 +552,6 @@
             "小鹏"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "英伟达自2023年投资超100家AI初创，覆盖实验室与机器人",
-          "original_title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 00:05",
-          "metric": "",
-          "takeaway": "TechCrunch梳理显示，英伟达自2023年以来已投资超过100家AI初创公司，并盘点其最大手笔，方向从AI实验室延伸到机器人等。原文侧重投资组合与标的排序，未在补充信息中给出具体金额或协同指标；工程团队可关注其算力生态向模型层与机器人延伸的路径。",
-          "tags": [
-            "Nvidia",
-            "投资"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "AI 2027：使用成本下降、建设成本上升，前沿实验室定价权承压",
-          "original_title": "AI will get cheaper to use, and pricier to build, in 2027",
-          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "TechCrunch AI",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 23:45",
-          "metric": "",
-          "takeaway": "TechCrunch 报道，AI 投资人与创始人对 2027 年的判断是：模型调用等“智能”成本继续下降，而算力与基础设施建设成本上升；基础设施层将走向整合，前沿实验室的定价权承压。竞争重心与下一轮投资下注点随之转移，原文未给出具体规模、价格或时间表数据。",
-          "tags": [
-            "AI 投资",
-            "基础设施"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "开发者对 Anthropic 情绪跌至新低，$ANT 突破 2 万亿美元",
-          "original_title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
-          "url": "https://latent.space/p/ainews-declaude/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Latent Space",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 14:27",
-          "metric": "",
-          "takeaway": "Latent Space 的 AINews 摘要显示，2026 年 12 月 28 日前后，开发者对 Anthropic 的情绪降至新低：Gergely Orosz 卸载 Claude Desktop，Hacker News 前四热帖中有三篇与 Anthropic 相关，同期 $ANT 突破 2 万亿美元。原文未给出具体争议细节、技术变更或产品指标，仅可作为社区情绪类信号参考。",
-          "tags": [
-            "Anthropic",
-            "开发者生态"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -560,6 +560,108 @@
       "eyebrow": "Daily Papers",
       "description": "每日筛选社区高关注 AI 论文，聚焦核心问题、实验结论与开源复现入口。",
       "items": [
+        {
+          "title": "DreamOne：仅靠视频生成实现世界-动作模型自提升",
+          "original_title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+          "url": "https://arxiv.org/abs/2612.51192",
+          "extra_url": "https://projects.thelabone.org/dreamone/",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 03:00",
+          "metric": "▲ 21",
+          "takeaway": "DreamOne 提出测试时自提升框架：统一世界-动作模型先生成并理解未来视频，再从中筛选成功轨迹用于微调，从而在无额外动作示范的情况下提升机器人对未见任务的泛化。原文未披露成功率、任务数或模型规模等指标，工程上可关注其“视频想象—筛选—再训练”闭环对数据稀缺场景的参考价值。",
+          "tags": [
+            "世界模型",
+            "机器人"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Reflex-RUA：快慢策略混合的机器人操作 Agent",
+          "original_title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+          "url": "https://arxiv.org/abs/2612.47935",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 8",
+          "takeaway": "Reflex-RUA 采用快慢混合策略：常规操作交给在 156 万条细粒度子任务上训练的 ReflexWAM 世界动作模型，遇到错误、停滞或精度关键步骤时切换到慢速 VLM 驱动的 3D grounding 分支；用两个轻量 VLM 组成的可学习 wrapper 降低 VLM 调用开销。原文未披露延迟、成本与成功率数据。",
+          "tags": [
+            "Agent",
+            "机器人"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "DofiAvatar：14B/5B 双模型方案降低实时 Avatar 生成成本",
+          "original_title": "DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation",
+          "url": "https://arxiv.org/abs/2612.47762",
+          "extra_url": "https://github.com/dofiavatar/dofiavatar.github.io",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 7",
+          "takeaway": "DofiAvatar 针对实时数字人部署算力成本高的问题，给出双模型方案：离线生成用 4 步 14B 模型保证画质，实时流式用 5B 模型，通过 Diffusion Forcing 适配加 Rolling Forcing 蒸馏实现少步生成，并复用自生成历史帧。训练流程为数据筛选、渐进微调和偏好优化，再做蒸馏，同时针对华为昇腾做硬件定制训练与推理优化；摘要未披露帧率、端到端延迟与开源协议。",
+          "tags": [
+            "论文",
+            "多模态"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Dropout Forcing：面向分钟级视频生成的历史正则化",
+          "original_title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+          "url": "https://arxiv.org/abs/2612.49296",
+          "extra_url": "https://github.com/Zanue/Dropout-Forcing",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 5",
+          "takeaway": "论文提出 Dropout Forcing：在每个去噪步随机重采样掩码，并对历史值施加无偏 dropout，使自回归视频模型适应不完整历史，从而改善分钟级长时序生成并支持更快推理。补充信息未披露参数量、基准分数或加速比，工程上可作为长视频自回归训练的轻量正则化思路。",
+          "tags": [
+            "论文",
+            "视频生成"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "多模态数据基础综述：语音、视听与具身数据的构建与比较",
+          "original_title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
+          "url": "https://arxiv.org/abs/2612.47699",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 4",
+          "takeaway": "这篇综述不提出新模型，而是给出比较语音、视听、具身三类预训练/中训练数据的分析框架：逐样本考察保留了哪些信息、模型被要求预测什么、目标能否验证。该视角可直接用于设计评测切分、厘清数据再分发条款，并比较不同数据的训练曝光；原文未披露具体规模、性能或成本指标。",
+          "tags": [
+            "多模态",
+            "论文"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "UniPR：用统一可执行程序表示全模态内容，免训练对齐理解与生成",
+          "original_title": "Compiling Omni-Modality via Unified Programmatic Representation",
+          "url": "https://arxiv.org/abs/2612.48314",
+          "extra_url": "https://github.com/Omni-Galaxies/UniPR",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 3",
+          "takeaway": "UniPR 把全模态内容统一编译为共享的可执行程序，分为声明层与实现层：前者描述语义意图，后者负责具体模态的落地呈现。理解与生成由此共用同一表示，无需额外训练即可在跨模态、多轮、多输入与时间变化下保持语义对齐。原文未披露参数量、数据规模与评测数字，工程参考价值主要在表示层与编译式统一接口的设计思路。",
+          "tags": [
+            "论文",
+            "多模态"
+          ],
+          "llm_summarized": true
+        },
         {
           "title": "SkyCUA：共享冻结主干的双速 Computer-Use Agent",
           "original_title": "SkyCUA: Towards Real-Time Computer-Use Agents",
@@ -646,40 +748,6 @@
           "llm_summarized": true
         },
         {
-          "title": "DofiAvatar：14B/5B 双模型方案降低实时 Avatar 生成成本",
-          "original_title": "DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation",
-          "url": "https://arxiv.org/abs/2612.47762",
-          "extra_url": "https://github.com/dofiavatar/dofiavatar.github.io",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 6",
-          "takeaway": "DofiAvatar 针对实时数字人部署算力成本高的问题，给出双模型方案：离线生成用 4 步 14B 模型保证画质，实时流式用 5B 模型，通过 Diffusion Forcing 适配加 Rolling Forcing 蒸馏实现少步生成，并复用自生成历史帧。训练流程为数据筛选、渐进微调和偏好优化，再做蒸馏，同时针对华为昇腾做硬件定制训练与推理优化；摘要未披露帧率、端到端延迟与开源协议。",
-          "tags": [
-            "论文",
-            "多模态"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "多模态数据基础综述：语音、视听与具身数据的构建与比较",
-          "original_title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
-          "url": "https://arxiv.org/abs/2612.47699",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 4",
-          "takeaway": "这篇综述不提出新模型，而是给出比较语音、视听、具身三类预训练/中训练数据的分析框架：逐样本考察保留了哪些信息、模型被要求预测什么、目标能否验证。该视角可直接用于设计评测切分、厘清数据再分发条款，并比较不同数据的训练曝光；原文未披露具体规模、性能或成本指标。",
-          "tags": [
-            "多模态",
-            "论文"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "LYNIC：学习住院临床轨迹动态的医疗世界模型",
           "original_title": "Learning the dynamics of clinical trajectories during hospitalization",
           "url": "https://arxiv.org/abs/2612.47620",
@@ -746,74 +814,6 @@
             "论文"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "FlowBalance：交互 Agent 的结果导向自我改进",
-          "original_title": "Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents",
-          "url": "https://arxiv.org/abs/2612.48151",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 5",
-          "takeaway": "论文提出 Multi-Turn FlowBalance 与 FlowRL：两者仅对策略动作打分并与冻结参考对比，用同一任务的完整 episode 构造目标，再以固定分组偏移和动作 token 权重带入训练分段。FlowRL 只用终局结果，FlowBalance 额外加入每次更新保持固定的引导。作者在固定动力学与终局分数的有限交互树上证明精确改进恒等式，并给出随引导错配平方增长的结果退化上界；具体参数、基准与协议未披露。",
-          "tags": [
-            "Agent",
-            "论文"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "NEO-Omni：无独立编码器的原生全模态模型，2B/9B 双规模",
-          "original_title": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding",
-          "url": "https://arxiv.org/abs/2612.46057",
-          "extra_url": "https://github.com/BeierLab/NEO-Omni",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 03:00",
-          "metric": "▲ 9",
-          "takeaway": "NEO-Omni 采用无独立编码器的统一骨干网络，直接对音频、视觉与文本 token 建模，并按时间顺序交错音视频 token，同时扩展 Native RoPE，将其对齐到同一时间轴。该模型用约 81B 额外训练 token 从零建立听觉能力，按语音-文本对齐、通用音频理解、音视频推理三个阶段进行渐进式训练；在 2B 与 9B 两个规模上进行了评测，但具体基准结果原文未完整披露。",
-          "tags": [
-            "多模态",
-            "论文"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "PreciseGen：用对象级规划提升 UMM 精确图像生成与编辑",
-          "original_title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
-          "url": "https://arxiv.org/abs/2612.47191",
-          "extra_url": "https://github.com/luo0207/PreciseGen",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 03:00",
-          "metric": "▲ 30",
-          "takeaway": "论文指出统一多模态模型细粒度生成与编辑能力不足的根因：理解塔具备视觉定位与规划先验，却缺少向生成塔传递这些先验的机制。PreciseGen 采用 Plan-and-Execute 框架，由理解塔输出对象级边界框坐标与 caption 的显式规划来引导视觉 token 生成；并用 Region-Aware Routing Attention 将每个对象 caption 仅路由到对应区域的视觉 token，以解决生成塔难以直接解读文本坐标的问题。摘要在此截断，第二项由粗到细设计、模型规模与评测指标均未披露。",
-          "tags": [
-            "多模态",
-            "论文"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "VisualFD-27k：27k小时音视频全双工对话与流式因果生成",
-          "original_title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
-          "url": "https://arxiv.org/abs/2612.46430",
-          "extra_url": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 03:00",
-          "metric": "▲ 19",
-          "takeaway": "VisualFD-27k 用可扩展框架从真实视频合成 27k 小时音视频全双工对话数据，并以流式因果视觉-语音 rollout 对齐视听输入与对话生成。基于该数据微调的 MiniCPM-o 4.5 在视觉 grounding 的意图跟踪与自我修正上有提升；原文未披露延迟与训练成本，可作为全双工多模态对话的数据和评测参考。",
-          "tags": [
-            "多模态",
-            "论文"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -830,29 +830,12 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2027-01-01",
-          "published_at": "2027-01-01 03:48",
-          "metric": "★ 5.8k",
+          "published_at": "2027-01-01 14:43",
+          "metric": "★ 6.0k",
           "takeaway": "该项目近 30 天内获得约 4854 Stars，以单文件形式提供 headless 浏览器能力：渲染 HTML 与 Markdown、截图，并兼容 Playwright、Puppeteer、Selenium 的调用接口，另暴露 MCP，可直接接入 Agent 工具链。原文称其用 Blood 从零编写，仓库语言标记为 JavaScript。适合作为轻量抓取或评测环境的浏览器依赖；性能数据与开源协议没有披露，采用前需要自行验证。",
           "tags": [
             "开源",
             "工具链"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
-          "original_title": "yetone/alma",
-          "url": "https://github.com/yetone/alma",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-01",
-          "published_at": "2027-01-01 03:45",
-          "metric": "★ 8.5k",
-          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
-          "tags": [
-            "Agent",
-            "开源"
           ],
           "llm_summarized": true
         },
@@ -864,9 +847,26 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2027-01-01",
-          "published_at": "2027-01-01 03:15",
-          "metric": "★ 8.4k",
+          "published_at": "2027-01-01 14:25",
+          "metric": "★ 8.5k",
           "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
+          "tags": [
+            "Agent",
+            "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
+          "original_title": "yetone/alma",
+          "url": "https://github.com/yetone/alma",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 08:17",
+          "metric": "★ 8.5k",
+          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
           "tags": [
             "Agent",
             "开源"
@@ -881,7 +881,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-31",
-          "metric": "★ 48.2k",
+          "metric": "★ 48.4k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -899,11 +899,28 @@
           "source": "GitHub 新秀",
           "date": "2026-12-31",
           "published_at": "2026-12-31 00:42",
-          "metric": "★ 5.4k",
+          "metric": "★ 5.5k",
           "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
           "tags": [
             "开源",
             "Agent"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "NVlabs 开源 nanolize：定位轻量 code2video",
+          "original_title": "NVlabs/nanolize",
+          "url": "https://github.com/NVlabs/nanolize",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 23:52",
+          "metric": "★ 4.8k",
+          "takeaway": "NVlabs 的新项目 nanolize 用 Python 实现，上线约 30 天在 GitHub 获得 4763 stars，口号为 Start nano. Stay nano.，定位是 Nano code2video，即把代码转成视频的轻量方案。仓库目前未披露模型参数规模、训练数据、推理延迟与开源协议，工程选型前需回到仓库核对具体实现与依赖。",
+          "tags": [
+            "开源",
+            "多模态"
           ],
           "llm_summarized": true
         },
@@ -1059,23 +1076,6 @@
             "安全"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "anthropics/claude-code 发布 v2.1.357：仅含缺陷修复与可靠性改进",
-          "original_title": "anthropics/claude-code v2.1.357",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
-          "extra_url": "https://github.com/anthropics/claude-code",
-          "extra_label": "仓库主页",
-          "source": "GitHub Release",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23 11:05",
-          "metric": "v2.1.357",
-          "takeaway": "Claude Code v2.1.357 为常规维护版本，发布说明仅写明“Bug fixes and reliability improvements”，未披露具体修复条目、性能指标或架构调整。对已在用这款 CLI 编码 Agent 的团队，可按常规节奏升级，并在 CI 中回归验证；若需了解实际变更，只能查阅仓库提交记录。",
-          "tags": [
-            "Agent",
-            "工具链"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -1085,6 +1085,23 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "Claude Opus 5.6 被指拒答涉及 Anthropic 与 Dario 的玩笑",
+          "original_title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+          "url": "https://twitter.com/thdxr/status/2138493207973376212",
+          "extra_url": "https://news.ycombinator.com/item?id=51138850",
+          "extra_label": "HN 讨论（151 评）",
+          "source": "Hacker News",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 05:12",
+          "metric": "▲ 382",
+          "takeaway": "Hacker News 热帖（382 赞、151 条评论）称 Claude Opus 5.6 对涉及 Anthropic 及其 CEO Dario Amodei 的玩笑请求直接拒答，讨论集中在「自我指涉」话题是否触发了过宽的安全策略。原帖未披露拒答率、触发条件或系统提示细节，也未见官方回应；工程上可把涉及自身品牌与高管的提示纳入拒答率与跨版本一致性回归测试，避免安全阈值过紧带来体验回退。",
+          "tags": [
+            "安全",
+            "Claude"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "HN 热议：Anthropic 相关人士捐款覆盖所有新任众议院民主党人",
           "original_title": "Every new Democrat in the House has campaign money from people at Anthropic",
           "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
@@ -1093,7 +1110,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 03:00",
-          "metric": "▲ 202",
+          "metric": "▲ 316",
           "takeaway": "有人在 GitHub 上汇总联邦选举委员会（FEC）捐款记录，称本届所有新任众议院民主党人都收到过 Anthropic 相关人士的竞选捐款；该帖在 Hacker News 获 202 赞、116 条评论。补充信息未披露具体金额、统计口径与时间区间，且「从业人员个人捐款」不等于公司层面的政治行动，引用前建议核对原始数据与归类方法。",
           "tags": [
             "Anthropic",
@@ -1110,7 +1127,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 23:09",
-          "metric": "▲ 208",
+          "metric": "▲ 257",
           "takeaway": "247wallst 的报道被 Hacker News 讨论（208 赞、205 条评论）后，称 OpenAI 三个月内的亏损超过 Anthropic 历史累计亏损，且仍在推进上市。补充信息未披露具体金额、统计方式与时间区间，讨论主要集中两家公司在算力投入、商业化节奏和现金消耗上的差异。对工程团队的参考是：模型选型除了能力对比，供应商的持续经营能力和定价可持续性也应纳入评估。",
           "tags": [
             "OpenAI",
@@ -1127,11 +1144,28 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 23:01",
-          "metric": "▲ 1046",
+          "metric": "▲ 1374",
           "takeaway": "HN 热帖（1046 赞、376 条评论）指出，ChatGPT 桌面客户端在设置中关闭「改进模型训练」与数据分析开关后，仍会把本地代码文件上传至服务端。作者的复现表明该开关只约束训练用途，并不改变上传行为本身。对把内部仓库交给桌面客户端的团队，这提示应重新评估数据边界：隐私开关不等于本地处理；具体上传范围、保留周期与加密细节原文未给出量化说明。",
           "tags": [
             "安全",
             "隐私"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "HN 热议：有人从 lemmy.1095.me 垃圾机器人身上「赚走」960 美元",
+          "original_title": "I just stole $960 from the lemmy.1095.me spambots",
+          "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "extra_url": "https://news.ycombinator.com/item?id=51131263",
+          "extra_label": "HN 讨论（32 评）",
+          "source": "Hacker News",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 19:11",
+          "metric": "▲ 210",
+          "takeaway": "Hacker News 上一帖称，作者从 lemmy.1095.me 的垃圾注册机器人身上反向获利 960 美元，该讨论获 210 赞、32 条评论。所给摘要未披露具体手法（邀请奖励、广告分成或其他结算方式）、投入成本与耗时，因此只能确认金额与议题方向。工程参考在于：Fediverse 实例的批量注册滥用已具备可被反向变现的经济链条，注册风控与激励设计需一并考虑。",
+          "tags": [
+            "安全",
+            "开源"
           ],
           "llm_summarized": true
         },
@@ -1144,7 +1178,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 13:56",
-          "metric": "▲ 201",
+          "metric": "▲ 205",
           "takeaway": "律所 Hall Attorneys 公开了针对 Anthropic Claude Desktop 的隐私集体诉讼案卷，Hacker News 上的相关讨论获得 201 赞、47 条评论。原始信息未披露具体指控、涉及的数据类型、索赔金额以及 Anthropic 的回应，这些都需要以案卷原文为准。对工程团队的参考在于：桌面端 LLM 客户端通常需要读取本地文件与上下文，因此在接入前应确认数据留存策略、日志与遥测开关，并评估企业环境下的合规边界。",
           "tags": [
             "安全",
@@ -1178,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 02:09",
-          "metric": "▲ 553",
+          "metric": "▲ 562",
           "takeaway": "Hacker News 上关于 NYT 报道《SpaceX used Anthropic AI to train Grok》的讨论获 498 赞、408 条评论。报道称 SpaceX 在 Grok 的训练环节使用了 Anthropic 的 AI。原文未披露所用模型版本、数据规模与合作条款；对工程侧的参考是训练与合成数据供应链的跨厂商依赖，以及随之而来的合规问题。",
           "tags": [
             "Grok",
@@ -1195,7 +1229,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 00:38",
-          "metric": "▲ 1113",
+          "metric": "▲ 1130",
           "takeaway": "一篇面向初学者的 LLM 原理可视化指南在 HN 获得 321 赞、50 条评论。文章用图解拆解 tokenization、注意力机制与 Transformer 前向过程，把抽象的矩阵运算落到具体流程上；评论主要讨论可视化的简化边界，以及它在解释注意力时的取舍。内容偏教学科普，未披露新模型、参数规模或基准数据，适合作为团队新人理解 LLM 内部流程的入门材料。",
           "tags": [
             "LLM",
@@ -1229,7 +1263,7 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 22:34",
-          "metric": "▲ 252",
+          "metric": "▲ 254",
           "takeaway": "Hacker News 上展示的 Kanti TTS 主打 254KB 的模型体积与纯 CPU 推理，无需 GPU 即可运行神经语音合成，并开源发布。对端侧、浏览器或资源受限环境下的语音播报场景有参考价值。原帖未披露延迟、音频质量指标和开源协议细节，需实测验证。",
           "tags": [
             "开源",
@@ -1246,7 +1280,7 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 19:30",
-          "metric": "▲ 199",
+          "metric": "▲ 202",
           "takeaway": "Trapman 在 Hacker News 的 Show HN 板块获得 177 赞、47 条评论，定位是为 AI 攻击 Agent（如 ARTEX）准备的无尽蜜罐迷宫，代码托管在 GitHub。它把诱捕环境做成可延续的迷宫结构，供安全团队观察自动化攻击 Agent 的探测与逃逸行为。补充信息未披露蜜罐数量、支持协议、开源协议和部署方式，工程落地前需查看仓库确认。",
           "tags": [
             "安全",
@@ -1297,45 +1331,11 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 03:51",
-          "metric": "▲ 909",
+          "metric": "▲ 913",
           "takeaway": "该文在 Hacker News 获得 482 赞、246 条评论，讨论围绕 DeepSeek 工程师的工作方法与工程取舍展开。原文未披露模型参数、训练成本或性能指标，更多是经验性观点，适合作为理解 DeepSeek 工程文化的社区材料，具体结论需回到原文与评论核对。",
           "tags": [
             "DeepSeek",
             "社区热议"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：「Tell HN: I am still not convinced」引发 231 条评论",
-          "original_title": "Tell HN: I am still not convinced",
-          "url": "https://news.ycombinator.com/item?id=51092820",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Hacker News",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 03:28",
-          "metric": "▲ 308",
-          "takeaway": "这是 Hacker News 上的一条讨论帖，标题为「Tell HN: I am still not convinced」，获得 277 赞和 231 条评论；但原帖标题没有点明质疑对象，也没有披露模型名称、参数规模、价格或评测指标等任何可验证数据。从工程视角看，它只能作为社区对某项技术宣称普遍持怀疑态度的信号，具体主张和依据仍需回到原帖及评论中核实，不宜直接引用为技术结论。",
-          "tags": [
-            "社区热议",
-            "行业观察"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "FastAPI 正式支持 MCP，底层由 FastMCP 驱动",
-          "original_title": "FastAPI now supports MCP (powered by FastMCP)",
-          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "extra_url": "https://news.ycombinator.com/item?id=51086720",
-          "extra_label": "HN 讨论（48 评）",
-          "source": "Hacker News",
-          "date": "2026-12-28",
-          "published_at": "2026-12-28 20:43",
-          "metric": "▲ 232",
-          "takeaway": "FastAPI 官方文档新增 MCP 教程，集成由 FastMCP 提供支持，目标是把 FastAPI 服务接入 MCP 工具生态。Hacker News 讨论获 222 赞、48 条评论，工程上可作为现有 Web 服务暴露工具能力的参考；原文未披露性能、协议版本或兼容性细节。",
-          "tags": [
-            "MCP",
-            "FastAPI"
           ],
           "llm_summarized": true
         }
