@@ -1,33 +1,33 @@
 {
-  "updated_at": "2027-01-02 03:53",
+  "updated_at": "2027-01-02 14:11",
   "llm_enabled": true,
   "briefing": [
     {
       "section": "china",
       "section_title": "国内大模型",
-      "source": "InfoQ 中文",
-      "date": "2026-12-31",
-      "headline": "腾讯云：攻击方已用 Agent，防守方仍困于遗留系统",
-      "detail": "Agent 把信息搜集、漏洞挖掘与利用生成压成自动化链路；企业应先收敛资产与权限，再纳入安全运营。",
-      "url": "https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&utm_medium=article"
+      "source": "腾讯混元/优图",
+      "date": "2027-01-02",
+      "headline": "腾讯混元发布 WeMM-Decision-27B，底座为 Qwen3.5 多模态",
+      "detail": "模型卡未披露许可、训练数据与评测指标，社区热度低，接入前建议先小规模验证效果与合规条件。",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-27B"
     },
     {
       "section": "global",
       "section_title": "海外前沿",
       "source": "Simon Willison",
-      "date": "2027-01-01",
-      "headline": "Grok 5 发布：1.8 万亿参数，22 万 GPU 训练",
-      "detail": "Artificial Analysis 评分 60，与 Gemini 4 Neon 持平；内部工程基准不可复现，实际能力待第三方验证。",
-      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      "date": "2027-01-02",
+      "headline": "Simon Willison 年度回顾：主线是工具循环中的 Agent",
+      "detail": "Agent 已成可用软件并撑起模型实验室商业模式，软件工程实践随之重塑，可作年度技术路线对照。",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
     },
     {
-      "section": "opensource",
-      "section_title": "开源雷达",
-      "source": "GitHub 新秀",
-      "date": "2027-01-02",
-      "headline": "blood-browser：单文件浏览器支持 MCP",
-      "detail": "兼容 Playwright、Puppeteer、Selenium 并暴露 MCP，可作轻量抓取或评测环境；协议与性能未披露。",
-      "url": "https://github.com/context-dot-dev/blood-browser"
+      "section": "papers",
+      "section_title": "论文速递",
+      "source": "HF Daily Papers",
+      "date": "2026-12-31",
+      "headline": "DreamOne 用视频生成实现世界-动作模型自提升",
+      "detail": "先生成并理解未来视频，再筛选成功轨迹微调，无需额外动作示范；成功率等指标未披露，值得数据稀缺场景关注。",
+      "url": "https://arxiv.org/abs/2612.51192"
     }
   ],
   "sections": {
@@ -43,9 +43,9 @@
           "extra_url": "",
           "extra_label": "",
           "source": "腾讯混元/优图",
-          "date": "2027-01-01",
-          "published_at": "2027-01-01 19:47",
-          "metric": "♥ 14",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 12:48",
+          "metric": "♥ 16",
           "takeaway": "腾讯混元/优图在 Hugging Face 发布 WeMM-Decision-27B，模型卡将其归为 image-text-to-text 任务，标签显示底座为 qwen3_5，同时支持 feature-extraction 与对话式调用，safetensors 权重可用 transformers 直接加载。目前社区热度仍低（14 likes、近 30 天 43 次下载），许可协议、训练数据与评测指标均未披露，建议先小规模验证再评估接入。",
           "tags": [
             "腾讯混元",
@@ -299,6 +299,23 @@
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
         {
+          "title": "Simon Willison 2026 年度回顾：LLM 主线是工具循环中的 Agent",
+          "original_title": "2026 in LLMs: The year of tools in a loop",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Simon Willison",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 07:58",
+          "metric": "",
+          "takeaway": "作者第四次做年度回顾，把 2026 年概括为「工具循环中的 Agent」：Agent 已成为一类可用软件，模型实验室也借此找到商业模式（文中提到 Anthropic 完成万亿美元级 IPO，但没有给出估值细节）；95% 的代码由 AI 写出已不算稀奇，软件工程实践随之被重塑；数学、密码学、游戏开发领域出现「深蓝时刻」，并初现递归自我改进的迹象。该文属于宏观趋势观察，没有披露模型参数、价格与延迟等数据。",
+          "tags": [
+            "Agent",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "TechCrunch：不想弃用社交平台时，如何重新掌控信息流",
           "original_title": "How to regain control of your feed if you’re sticking with social media",
           "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
@@ -535,23 +552,6 @@
             "开源"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Simon Willison 回顾 Datasette 视频日历：25 条视频补齐文档，并用编码 Agent 辅助剪辑",
-          "original_title": "Datasette video advent calendar retrospective",
-          "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Simon Willison",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 04:24",
-          "metric": "",
-          "takeaway": "12 月 1 日至 25 日，Simon Willison 每天发布一条短视频，演示 Datasette 生态今年新增的功能，共 25 条；其中 22 条由他本人录制，3 条由 Alex Garcia 贡献。项目的核心目标是填补文档空白：多数功能此前只写在 README 更新和发布说明里，没有视频演示。工程实现上，他尝试用编码 Agent 参与视频剪辑，构建带注释的转写稿，并处理 Descript 会话崩溃后的恢复。原文未披露具体耗时、成本或 Agent 使用比例等量化指标。",
-          "tags": [
-            "工具链",
-            "Agent"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -569,11 +569,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-31",
           "published_at": "2026-12-31 03:00",
-          "metric": "▲ 26",
+          "metric": "▲ 37",
           "takeaway": "DreamOne 提出测试时自提升框架：统一世界-动作模型先生成并理解未来视频，再从中筛选成功轨迹用于微调，从而在无额外动作示范的情况下提升机器人对未见任务的泛化。原文未披露成功率、任务数或模型规模等指标，工程上可关注其“视频想象—筛选—再训练”闭环对数据稀缺场景的参考价值。",
           "tags": [
             "世界模型",
             "机器人"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "ABForge：用后训练让 LLM 设计受控消融实验",
+          "original_title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+          "url": "https://arxiv.org/abs/2612.49973",
+          "extra_url": "https://github.com/SlowGuess/Abforge",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-31",
+          "published_at": "2026-12-31 03:00",
+          "metric": "▲ 28",
+          "takeaway": "消融实验要回答测什么、如何只改目标因子做受控对比。ABForge 把问题拆成消融目标识别与实验合成，从论文重建常被省略的基线协议，并用生成器仅见任务输入、审计器见全文的闭环合成推理轨迹。基于 Qwen-3-8B 经 SFT 与 GRPO 训练出 ABForge-8B，并发布 1000 条专家标注的 Ablation-Eval；具体性能提升原文未披露。",
+          "tags": [
+            "论文",
+            "LLM"
           ],
           "llm_summarized": true
         },
@@ -586,7 +603,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-31",
           "published_at": "2026-12-31 03:00",
-          "metric": "▲ 20",
+          "metric": "▲ 22",
           "takeaway": "RoboITT 针对视觉-语言-动作（VLA）策略难以从失败轨迹中学到有效信号的问题，把失败试次重放后由主动接管与被动接管两类干预切成动作片段和缺陷片段，对缺陷段做掩码后再训练，让策略学会区分「该纠正什么」与「不该模仿什么」。方法在仿真和真实机器人任务上均报告成功率提升，但原文摘要未给出具体成功率、任务数量与训练开销等数字，落地前需自行复现验证。",
           "tags": [
             "论文",
@@ -629,6 +646,23 @@
           "llm_summarized": true
         },
         {
+          "title": "ReconViaGen-Agent：开放权重VLM可编辑场景重建",
+          "original_title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+          "url": "https://arxiv.org/abs/2612.48539",
+          "extra_url": "https://akirikka.github.io/ReconViaGen-Agent/",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 31",
+          "takeaway": "该工作面向开放权重视觉语言模型的室内场景重建：先用专用3D对象模型处理有姿态的网格，再由编码Agent补全其余场景元素，从而生成可编辑场景。摘要称其在渲染与深度精度上优于基线，但未披露模型规模、训练数据、推理延迟或开源协议等关键指标，落地前需复现验证。",
+          "tags": [
+            "VLM",
+            "3D重建"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Reflex-RUA：快慢策略混合的机器人操作 Agent",
           "original_title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
           "url": "https://arxiv.org/abs/2612.47935",
@@ -654,7 +688,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-30",
           "published_at": "2026-12-30 03:00",
-          "metric": "▲ 8",
+          "metric": "▲ 9",
           "takeaway": "论文提出 Dropout Forcing：在每个去噪步随机重采样掩码，并对历史值施加无偏 dropout，使自回归视频模型适应不完整历史，从而改善分钟级长时序生成并支持更快推理。补充信息未披露参数量、基准分数或加速比，工程上可作为长视频自回归训练的轻量正则化思路。",
           "tags": [
             "论文",
@@ -671,11 +705,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-30",
           "published_at": "2026-12-30 03:00",
-          "metric": "▲ 8",
+          "metric": "▲ 9",
           "takeaway": "UniPR 把全模态内容统一编译为共享的可执行程序，分为声明层与实现层：前者描述语义意图，后者负责具体模态的落地呈现。理解与生成由此共用同一表示，无需额外训练即可在跨模态、多轮、多输入与时间变化下保持语义对齐。原文未披露参数量、数据规模与评测数字，工程参考价值主要在表示层与编译式统一接口的设计思路。",
           "tags": [
             "论文",
             "多模态"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "HiBlock：用GRPO学习扩散LLM的分层块大小策略",
+          "original_title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+          "url": "https://arxiv.org/abs/2612.47860",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 5",
+          "takeaway": "HiBlock 面向扩散大语言模型的跨域泛化，学习分层块大小策略：以 Group Relative Policy Optimization 做策略优化，让不同层级选择不同块大小。工程上可把块大小从静态超参转为可学习决策；原文未披露基准分数、加速比、训练成本与开源协议，复现前需核实训练稳定性和推理兼容性。",
+          "tags": [
+            "论文",
+            "扩散LLM"
           ],
           "llm_summarized": true
         },
@@ -763,57 +814,6 @@
             "论文"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "R-DiT：把递归深度作为算力扩展轴的扩散 Transformer",
-          "original_title": "R-DiT: Recursive Diffusion Transformers",
-          "url": "https://arxiv.org/abs/2612.48479",
-          "extra_url": "https://github.com/cosmosjhj/R-DiT",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 23",
-          "takeaway": "R-DiT 将递归深度作为与参数量解耦的算力扩展维度：同一组 Transformer 块被重复调用，并按扩散时间步自适应决定递归次数，让噪声较大的早期步骤多算、后期少算。这样在不增大参数量的前提下改善生成质量，在图像、语言、分子扩散任务上验证了质量-算力-参数的折中。原文未披露具体模型规模与评测数字。",
-          "tags": [
-            "论文",
-            "扩散模型"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "PAMPA：1.18 亿条多语言地理定位文本，覆盖 88 种语言",
-          "original_title": "PAMPA: Photos And Multilingual Polygon Annotations",
-          "url": "https://arxiv.org/abs/2612.48898",
-          "extra_url": "https://github.com/NoeFlandre/PAMPA",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 7",
-          "takeaway": "PAMPA 开放发布 1.18 亿条地理定位文本：99.9M 句、88 种语言，对齐 2.60M 个 OSM 多边形，源自网站、维基与制图员描述；每句用两个小模型打土地利用相关性标签（经人工基准筛选），非英文附英译、相关句附嵌入。可缓解遥感 VLM 依赖影像 caption 与土地覆盖图的词汇和地理覆盖不足（第二部分摘要截断）。",
-          "tags": [
-            "多模态",
-            "遥感"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "CineLong：长时多镜头音视频生成的一致性与记忆机制",
-          "original_title": "CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation",
-          "url": "https://arxiv.org/abs/2612.48799",
-          "extra_url": "https://github.com/onevfall/CineLong",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 7",
-          "takeaway": "CineLong 构建 CineLong-709K 数据集，含 708,794 段视频、约 2 万小时，单段最长 148 秒，用全局到局部标注连接角色身份、对白与跨片段依赖。方法以长期记忆召回角色、声音和场景，短期记忆延续动作与语音，解决多镜头长视频的一致性与音画连续性问题；原文未披露延迟与分辨率指标。",
-          "tags": [
-            "多模态",
-            "生成"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -823,19 +823,36 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "wet-pixels：带动态光照的像素画 AI Agent 工具包",
-          "original_title": "DeadInternetStudios/wet-pixels",
-          "url": "https://github.com/DeadInternetStudios/wet-pixels",
+          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
+          "original_title": "yetone/alma",
+          "url": "https://github.com/yetone/alma",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2027-01-02",
-          "published_at": "2027-01-02 03:49",
-          "metric": "★ 5.1k",
-          "takeaway": "GitHub 新项目 wet-pixels 近 30 天获 5071 stars，用 Python 实现，定位为可接入任意游戏引擎的 AI Agent 技能与工具包，重点在 Godot 中提供实时 3D 光照与天气效果，把像素画生成和动态光照结合起来。原文未披露模型、许可证和性能指标，工程落地需自行验证引擎集成方式与资源管线。",
+          "published_at": "2027-01-02 14:02",
+          "metric": "★ 8.6k",
+          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
           "tags": [
             "Agent",
-            "Godot"
+            "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
+          "original_title": "future-agi/omega",
+          "url": "https://github.com/future-agi/omega",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 14:01",
+          "metric": "★ 8.6k",
+          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
+          "tags": [
+            "Agent",
+            "开源"
           ],
           "llm_summarized": true
         },
@@ -847,12 +864,46 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2027-01-02",
-          "published_at": "2027-01-02 03:48",
-          "metric": "★ 6.3k",
+          "published_at": "2027-01-02 13:47",
+          "metric": "★ 6.4k",
           "takeaway": "该项目近 30 天内获得约 4854 Stars，以单文件形式提供 headless 浏览器能力：渲染 HTML 与 Markdown、截图，并兼容 Playwright、Puppeteer、Selenium 的调用接口，另暴露 MCP，可直接接入 Agent 工具链。原文称其用 Blood 从零编写，仓库语言标记为 JavaScript。适合作为轻量抓取或评测环境的浏览器依赖；性能数据与开源协议没有披露，采用前需要自行验证。",
           "tags": [
             "开源",
             "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "bob：面向 AI Agent 的零依赖单文件 3D 建模渲染引擎",
+          "original_title": "Bndrwe/bob",
+          "url": "https://github.com/Bndrwe/bob",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 10:27",
+          "metric": "★ 5.8k",
+          "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
+          "tags": [
+            "开源",
+            "Agent"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "wet-pixels：带动态光照的像素画 AI Agent 工具包",
+          "original_title": "DeadInternetStudios/wet-pixels",
+          "url": "https://github.com/DeadInternetStudios/wet-pixels",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 04:13",
+          "metric": "★ 5.5k",
+          "takeaway": "GitHub 新项目 wet-pixels 近 30 天获 5071 stars，用 Python 实现，定位为可接入任意游戏引擎的 AI Agent 技能与工具包，重点在 Godot 中提供实时 3D 光照与天气效果，把像素画生成和动态光照结合起来。原文未披露模型、许可证和性能指标，工程落地需自行验证引擎集成方式与资源管线。",
+          "tags": [
+            "Agent",
+            "Godot"
           ],
           "llm_summarized": true
         },
@@ -874,57 +925,6 @@
           "llm_summarized": true
         },
         {
-          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
-          "original_title": "yetone/alma",
-          "url": "https://github.com/yetone/alma",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 03:05",
-          "metric": "★ 8.6k",
-          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
-          "tags": [
-            "Agent",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
-          "original_title": "future-agi/omega",
-          "url": "https://github.com/future-agi/omega",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-01",
-          "published_at": "2027-01-01 22:48",
-          "metric": "★ 8.6k",
-          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
-          "tags": [
-            "Agent",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "bob：面向 AI Agent 的零依赖单文件 3D 建模渲染引擎",
-          "original_title": "Bndrwe/bob",
-          "url": "https://github.com/Bndrwe/bob",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-01",
-          "published_at": "2027-01-01 15:56",
-          "metric": "★ 5.7k",
-          "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
-          "tags": [
-            "开源",
-            "Agent"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "freefall：macOS 语音与屏幕 Agent，兼容任意模型",
           "original_title": "walidboulanouar/freefall",
           "url": "https://github.com/walidboulanouar/freefall",
@@ -932,7 +932,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-31",
-          "metric": "★ 48.7k",
+          "metric": "★ 48.9k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -1001,7 +1001,7 @@
           "source": "GitHub 新秀",
           "date": "2026-12-29",
           "published_at": "2026-12-29 05:30",
-          "metric": "★ 7.5k",
+          "metric": "★ 7.6k",
           "takeaway": "zword 是 Rust 编写的逆向工程引擎，面向 AI Agent：宣称数秒内反编译完整二进制，并让每条回答回溯到原始字节，以缓解 Agent 分析二进制时的证据链问题。项目近 30 天获 6596 stars；仓库未披露支持的架构、准确率、延迟基准与开源协议，落地前需自行验证。",
           "tags": [
             "Rust",
@@ -1085,6 +1085,40 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "OoOpsie：可视化观察 CPU 乱序执行",
+          "original_title": "OoOpsie: watch a CPU run code out of order",
+          "url": "https://ooopsie.dev/#program=sum-array",
+          "extra_url": "https://news.ycombinator.com/item?id=51150192",
+          "extra_label": "HN 讨论（3 评）",
+          "source": "Hacker News",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 02:32",
+          "metric": "▲ 274",
+          "takeaway": "Hacker News 热门讨论（274 赞、3 条评论）介绍 OoOpsie，提供交互式可视化让用户观察 CPU 乱序执行代码的过程，示例为 sum-array 程序。原文未披露支持架构、实现细节、性能指标或开源协议，适合作为理解乱序执行与微架构教学的参考。",
+          "tags": [
+            "CPU",
+            "可视化"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "HN 热议：如何避免被单一 AI 供应商锁定",
+          "original_title": "Ask HN: What tools are you using to avoid AI lock in?",
+          "url": "https://news.ycombinator.com/item?id=51147014",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "Hacker News",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 22:12",
+          "metric": "▲ 442",
+          "takeaway": "Hacker News 上 442 赞、406 条评论的讨论，主题是如何避免被单一 AI 供应商锁定。参与者交流的做法集中在以下几层：用统一网关或抽象层封装多家模型 API；把提示词与评测集做成可迁移资产；保留本地或自托管开源模型的退路；确保数据与向量索引可导出。讨论未形成统一工具清单，也无量化对比，但反映出工程团队把模型供应商当作可替换依赖的诉求。",
+          "tags": [
+            "LLM",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Anthropic 账号邮箱无法更改引发 HN 热议",
           "original_title": "Tell HN: You can't ever change your Anthropic email",
           "url": "https://news.ycombinator.com/item?id=51145835",
@@ -1093,7 +1127,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 20:02",
-          "metric": "▲ 390",
+          "metric": "▲ 423",
           "takeaway": "Hacker News 上获得 390 赞、254 条评论的讨论围绕 Anthropic 账号邮箱不可更改展开：账号身份与邮箱强绑定，用户失去原邮箱或需要移交组织所有权时，缺少自助迁移路径。对工程团队的提醒是，把登录凭据与不可变账号 ID 分离，预先设计邮箱变更、所有权转移和离职交接流程；原帖未给出 Anthropic 官方政策、影响范围或修复时间表。",
           "tags": [
             "Anthropic",
@@ -1110,7 +1144,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 15:21",
-          "metric": "▲ 963",
+          "metric": "▲ 972",
           "takeaway": "GitHub issue 指出，Codex Desktop 在用户关闭 analytics 后仍把原始 Git diff 发往分析端点，说明遥测链路没有对源码内容做脱敏或摘要化。原文未披露受影响版本、上报域名与数据保留策略。工程参考：客户端工具应默认关闭遥测，用摘要或哈希替代 diff/patch 原文，并在出口代理或 CI 侧验证实际请求，形成可审计的合规基线。",
           "tags": [
             "Codex",
@@ -1127,7 +1161,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 05:12",
-          "metric": "▲ 407",
+          "metric": "▲ 410",
           "takeaway": "Hacker News 热帖（382 赞、151 条评论）称 Claude Opus 5.6 对涉及 Anthropic 及其 CEO Dario Amodei 的玩笑请求直接拒答，讨论集中在「自我指涉」话题是否触发了过宽的安全策略。原帖未披露拒答率、触发条件或系统提示细节，也未见官方回应；工程上可把涉及自身品牌与高管的提示纳入拒答率与跨版本一致性回归测试，避免安全阈值过紧带来体验回退。",
           "tags": [
             "安全",
@@ -1144,7 +1178,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 03:00",
-          "metric": "▲ 334",
+          "metric": "▲ 339",
           "takeaway": "有人在 GitHub 上汇总联邦选举委员会（FEC）捐款记录，称本届所有新任众议院民主党人都收到过 Anthropic 相关人士的竞选捐款；该帖在 Hacker News 获 202 赞、116 条评论。补充信息未披露具体金额、统计口径与时间区间，且「从业人员个人捐款」不等于公司层面的政治行动，引用前建议核对原始数据与归类方法。",
           "tags": [
             "Anthropic",
@@ -1178,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 23:01",
-          "metric": "▲ 1461",
+          "metric": "▲ 1487",
           "takeaway": "HN 热帖（1046 赞、376 条评论）指出，ChatGPT 桌面客户端在设置中关闭「改进模型训练」与数据分析开关后，仍会把本地代码文件上传至服务端。作者的复现表明该开关只约束训练用途，并不改变上传行为本身。对把内部仓库交给桌面客户端的团队，这提示应重新评估数据边界：隐私开关不等于本地处理；具体上传范围、保留周期与加密细节原文未给出量化说明。",
           "tags": [
             "安全",
@@ -1195,7 +1229,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 19:11",
-          "metric": "▲ 212",
+          "metric": "▲ 214",
           "takeaway": "Hacker News 上一帖称，作者从 lemmy.1095.me 的垃圾注册机器人身上反向获利 960 美元，该讨论获 210 赞、32 条评论。所给摘要未披露具体手法（邀请奖励、广告分成或其他结算方式）、投入成本与耗时，因此只能确认金额与议题方向。工程参考在于：Fediverse 实例的批量注册滥用已具备可被反向变现的经济链条，注册风控与激励设计需一并考虑。",
           "tags": [
             "安全",
@@ -1246,7 +1280,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 02:09",
-          "metric": "▲ 569",
+          "metric": "▲ 571",
           "takeaway": "Hacker News 上关于 NYT 报道《SpaceX used Anthropic AI to train Grok》的讨论获 498 赞、408 条评论。报道称 SpaceX 在 Grok 的训练环节使用了 Anthropic 的 AI。原文未披露所用模型版本、数据规模与合作条款；对工程侧的参考是训练与合成数据供应链的跨厂商依赖，以及随之而来的合规问题。",
           "tags": [
             "Grok",
@@ -1297,45 +1331,11 @@
           "source": "Hacker News",
           "date": "2026-12-29",
           "published_at": "2026-12-29 22:34",
-          "metric": "▲ 255",
+          "metric": "▲ 257",
           "takeaway": "Hacker News 上展示的 Kanti TTS 主打 254KB 的模型体积与纯 CPU 推理，无需 GPU 即可运行神经语音合成，并开源发布。对端侧、浏览器或资源受限环境下的语音播报场景有参考价值。原帖未披露延迟、音频质量指标和开源协议细节，需实测验证。",
           "tags": [
             "开源",
             "TTS"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Trapman：为 AI 攻击 Agent 设计的无尽蜜罐迷宫",
-          "original_title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-          "url": "https://github.com/colombo-77/trapman",
-          "extra_url": "https://news.ycombinator.com/item?id=51102137",
-          "extra_label": "HN 讨论（47 评）",
-          "source": "Hacker News",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 19:30",
-          "metric": "▲ 202",
-          "takeaway": "Trapman 在 Hacker News 的 Show HN 板块获得 177 赞、47 条评论，定位是为 AI 攻击 Agent（如 ARTEX）准备的无尽蜜罐迷宫，代码托管在 GitHub。它把诱捕环境做成可延续的迷宫结构，供安全团队观察自动化攻击 Agent 的探测与逃逸行为。补充信息未披露蜜罐数量、支持协议、开源协议和部署方式，工程落地前需查看仓库确认。",
-          "tags": [
-            "安全",
-            "Agent"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Anthropic 移除静默扫描用户设备的 Claude 模块",
-          "original_title": "Anthropic removes Claude feature that silently scanned your devices",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-          "extra_url": "https://news.ycombinator.com/item?id=51101985",
-          "extra_label": "HN 讨论（222 评）",
-          "source": "Hacker News",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 19:12",
-          "metric": "▲ 642",
-          "takeaway": "Anthropic 移除了 Claude 客户端中一个在未明确告知的情况下扫描用户设备的模块（代号 Umber Finch），该消息在 Hacker News 获 553 赞、222 条评论，讨论集中在用户知情同意与客户端遥测的边界。对桌面端 Agent 类产品的工程参考是：本地设备探测与环境采集类能力应默认关闭或显式授权，并在更新日志中说明；原文未披露扫描的具体范围、触发条件与数据保留周期。",
-          "tags": [
-            "Anthropic",
-            "安全"
           ],
           "llm_summarized": true
         }
