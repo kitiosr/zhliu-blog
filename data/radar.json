@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 14:11",
+  "updated_at": "2027-01-03 02:24",
   "llm_enabled": true,
   "briefing": [
     {
@@ -7,17 +7,17 @@
       "section_title": "国内大模型",
       "source": "腾讯混元/优图",
       "date": "2027-01-02",
-      "headline": "腾讯混元发布 WeMM-Decision-27B，底座为 Qwen3.5 多模态",
-      "detail": "模型卡未披露许可、训练数据与评测指标，社区热度低，接入前建议先小规模验证效果与合规条件。",
+      "headline": "腾讯混元发布 WeMM-Decision-27B 多模态模型，评测未披露",
+      "detail": "模型卡显示基于 Qwen3.5，但许可、训练数据和评测均未披露，宜先小规模验证再评估接入。",
       "url": "https://huggingface.co/tencent/WeMM-Decision-27B"
     },
     {
-      "section": "global",
-      "section_title": "海外前沿",
+      "section": "community",
+      "section_title": "社区热议",
       "source": "Simon Willison",
       "date": "2027-01-02",
-      "headline": "Simon Willison 年度回顾：主线是工具循环中的 Agent",
-      "detail": "Agent 已成可用软件并撑起模型实验室商业模式，软件工程实践随之重塑，可作年度技术路线对照。",
+      "headline": "年度回顾：Agent 成可用软件，LLM 主线是工具循环",
+      "detail": "作者称 Agent 已成可用软件并找到商业模式，95% 代码由 AI 写出不稀奇，工程实践正被重塑。",
       "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
     },
     {
@@ -25,8 +25,8 @@
       "section_title": "论文速递",
       "source": "HF Daily Papers",
       "date": "2026-12-31",
-      "headline": "DreamOne 用视频生成实现世界-动作模型自提升",
-      "detail": "先生成并理解未来视频，再筛选成功轨迹微调，无需额外动作示范；成功率等指标未披露，值得数据稀缺场景关注。",
+      "headline": "DreamOne：用视频生成闭环自提升世界-动作模型",
+      "detail": "先想象未来视频再筛选成功轨迹微调，为缺少动作示范的机器人任务提供自提升路径。",
       "url": "https://arxiv.org/abs/2612.51192"
     }
   ],
@@ -299,6 +299,23 @@
       "description": "追踪 OpenAI、Google DeepMind、Hugging Face 与一线 AI 工程师博客的最新动向。",
       "items": [
         {
+          "title": "TechCrunch：Anthropic 遭遇隐私问题困扰的一周",
+          "original_title": "A bad week for Anthropic and privacy",
+          "url": "https://techcrunch.com/2027/01/02/a-bad-week-for-anthropic-and-privacy/",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "TechCrunch AI",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 02:12",
+          "metric": "",
+          "takeaway": "这是 TechCrunch AI 的一篇周度评论/汇总类文章，主题为 Anthropic 在隐私方面遇到的麻烦，原文未披露具体的模型参数、价格、延迟或架构改动。可供工程团队参考之处在于：使用第三方 LLM API 时，需要持续关注服务商的数据留存、训练数据使用与合规条款的变化，并将其纳入选型与风险评估。",
+          "tags": [
+            "Anthropic",
+            "安全"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "Simon Willison 2026 年度回顾：LLM 主线是工具循环中的 Agent",
           "original_title": "2026 in LLMs: The year of tools in a loop",
           "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
@@ -535,23 +552,6 @@
             "科技媒体"
           ],
           "llm_summarized": true
-        },
-        {
-          "title": "Latent Space 对话 Deepgram：对话式交互与实时语音 Agent 的延迟问题",
-          "original_title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
-          "url": "https://latent.space/p/dailygram/",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "Latent Space",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 05:57",
-          "metric": "",
-          "takeaway": "Deepgram 开源负责人 Kwindla Hultman Kramer 把对话式交互视为下一代计算界面：会议引导 Agent 报出下一个会场房间号只是第一步，真正决定体验的是用户等待的 dead air 时长。他围绕实时语音 Agent 的延迟预算、打断与轮次切换、音频链路与开源工具谈工程取舍；原文未披露具体延迟数字，落地需自测端到端 p95。",
-          "tags": [
-            "语音 Agent",
-            "开源"
-          ],
-          "llm_summarized": true
         }
       ]
     },
@@ -569,7 +569,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-31",
           "published_at": "2026-12-31 03:00",
-          "metric": "▲ 37",
+          "metric": "▲ 44",
           "takeaway": "DreamOne 提出测试时自提升框架：统一世界-动作模型先生成并理解未来视频，再从中筛选成功轨迹用于微调，从而在无额外动作示范的情况下提升机器人对未见任务的泛化。原文未披露成功率、任务数或模型规模等指标，工程上可关注其“视频想象—筛选—再训练”闭环对数据稀缺场景的参考价值。",
           "tags": [
             "世界模型",
@@ -586,7 +586,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-31",
           "published_at": "2026-12-31 03:00",
-          "metric": "▲ 28",
+          "metric": "▲ 32",
           "takeaway": "消融实验要回答测什么、如何只改目标因子做受控对比。ABForge 把问题拆成消融目标识别与实验合成，从论文重建常被省略的基线协议，并用生成器仅见任务输入、审计器见全文的闭环合成推理轨迹。基于 Qwen-3-8B 经 SFT 与 GRPO 训练出 ABForge-8B，并发布 1000 条专家标注的 Ablation-Eval；具体性能提升原文未披露。",
           "tags": [
             "论文",
@@ -654,7 +654,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-30",
           "published_at": "2026-12-30 03:00",
-          "metric": "▲ 31",
+          "metric": "▲ 47",
           "takeaway": "该工作面向开放权重视觉语言模型的室内场景重建：先用专用3D对象模型处理有姿态的网格，再由编码Agent补全其余场景元素，从而生成可编辑场景。摘要称其在渲染与深度精度上优于基线，但未披露模型规模、训练数据、推理延迟或开源协议等关键指标，落地前需复现验证。",
           "tags": [
             "VLM",
@@ -671,11 +671,28 @@
           "source": "HF Daily Papers",
           "date": "2026-12-30",
           "published_at": "2026-12-30 03:00",
-          "metric": "▲ 13",
+          "metric": "▲ 15",
           "takeaway": "Reflex-RUA 采用快慢混合策略：常规操作交给在 156 万条细粒度子任务上训练的 ReflexWAM 世界动作模型，遇到错误、停滞或精度关键步骤时切换到慢速 VLM 驱动的 3D grounding 分支；用两个轻量 VLM 组成的可学习 wrapper 降低 VLM 调用开销。原文未披露延迟、成本与成功率数据。",
           "tags": [
             "Agent",
             "机器人"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "UniPR：用统一可执行程序表示全模态内容，免训练对齐理解与生成",
+          "original_title": "Compiling Omni-Modality via Unified Programmatic Representation",
+          "url": "https://arxiv.org/abs/2612.48314",
+          "extra_url": "https://github.com/Omni-Galaxies/UniPR",
+          "extra_label": "代码 / 项目页",
+          "source": "HF Daily Papers",
+          "date": "2026-12-30",
+          "published_at": "2026-12-30 03:00",
+          "metric": "▲ 10",
+          "takeaway": "UniPR 把全模态内容统一编译为共享的可执行程序，分为声明层与实现层：前者描述语义意图，后者负责具体模态的落地呈现。理解与生成由此共用同一表示，无需额外训练即可在跨模态、多轮、多输入与时间变化下保持语义对齐。原文未披露参数量、数据规模与评测数字，工程参考价值主要在表示层与编译式统一接口的设计思路。",
+          "tags": [
+            "论文",
+            "多模态"
           ],
           "llm_summarized": true
         },
@@ -697,23 +714,6 @@
           "llm_summarized": true
         },
         {
-          "title": "UniPR：用统一可执行程序表示全模态内容，免训练对齐理解与生成",
-          "original_title": "Compiling Omni-Modality via Unified Programmatic Representation",
-          "url": "https://arxiv.org/abs/2612.48314",
-          "extra_url": "https://github.com/Omni-Galaxies/UniPR",
-          "extra_label": "代码 / 项目页",
-          "source": "HF Daily Papers",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 03:00",
-          "metric": "▲ 9",
-          "takeaway": "UniPR 把全模态内容统一编译为共享的可执行程序，分为声明层与实现层：前者描述语义意图，后者负责具体模态的落地呈现。理解与生成由此共用同一表示，无需额外训练即可在跨模态、多轮、多输入与时间变化下保持语义对齐。原文未披露参数量、数据规模与评测数字，工程参考价值主要在表示层与编译式统一接口的设计思路。",
-          "tags": [
-            "论文",
-            "多模态"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "HiBlock：用GRPO学习扩散LLM的分层块大小策略",
           "original_title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
           "url": "https://arxiv.org/abs/2612.47860",
@@ -722,7 +722,7 @@
           "source": "HF Daily Papers",
           "date": "2026-12-30",
           "published_at": "2026-12-30 03:00",
-          "metric": "▲ 5",
+          "metric": "▲ 6",
           "takeaway": "HiBlock 面向扩散大语言模型的跨域泛化，学习分层块大小策略：以 Group Relative Policy Optimization 做策略优化，让不同层级选择不同块大小。工程上可把块大小从静态超参转为可学习决策；原文未披露基准分数、加速比、训练成本与开源协议，复现前需核实训练稳定性和推理兼容性。",
           "tags": [
             "论文",
@@ -823,53 +823,36 @@
       "description": "追踪近期涌现的高星 AI/Agent 开源项目，以及推理引擎、协议和工具链的重要版本更新。",
       "items": [
         {
-          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
-          "original_title": "yetone/alma",
-          "url": "https://github.com/yetone/alma",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 14:02",
-          "metric": "★ 8.6k",
-          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
-          "tags": [
-            "Agent",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
-          "original_title": "future-agi/omega",
-          "url": "https://github.com/future-agi/omega",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 14:01",
-          "metric": "★ 8.6k",
-          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
-          "tags": [
-            "Agent",
-            "开源"
-          ],
-          "llm_summarized": true
-        },
-        {
           "title": "blood-browser：单文件 headless 浏览器，支持 MCP",
           "original_title": "context-dot-dev/blood-browser",
           "url": "https://github.com/context-dot-dev/blood-browser",
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 13:47",
-          "metric": "★ 6.4k",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 02:23",
+          "metric": "★ 6.6k",
           "takeaway": "该项目近 30 天内获得约 4854 Stars，以单文件形式提供 headless 浏览器能力：渲染 HTML 与 Markdown、截图，并兼容 Playwright、Puppeteer、Selenium 的调用接口，另暴露 MCP，可直接接入 Agent 工具链。原文称其用 Blood 从零编写，仓库语言标记为 JavaScript。适合作为轻量抓取或评测环境的浏览器依赖；性能数据与开源协议没有披露，采用前需要自行验证。",
           "tags": [
             "开源",
             "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "yetone/alma：Go 编写的跨平台 Agent harness 与 GUI 客户端",
+          "original_title": "yetone/alma",
+          "url": "https://github.com/yetone/alma",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 02:06",
+          "metric": "★ 8.7k",
+          "takeaway": "该项目创建不足 30 天，已获得 4620 stars。它以 Go 实现，定位为 herdr 的 agent harness 及图形客户端，覆盖 macOS、Windows、Linux、iPhone、Android 五端，解决 Agent 运行编排缺少统一界面与跨平台入口的问题。原文未披露调度机制、模型接入方式、开源协议及性能指标，工程落地前建议先核对源码与依赖。",
+          "tags": [
+            "Agent",
+            "开源"
           ],
           "llm_summarized": true
         },
@@ -880,13 +863,47 @@
           "extra_url": "",
           "extra_label": "",
           "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 10:27",
-          "metric": "★ 5.8k",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 01:46",
+          "metric": "★ 6.1k",
           "takeaway": "GitHub 新项目 bob 用单个 Python 文件实现面向 AI Agent 的 3D 建模、光照与渲染引擎，强调零依赖，降低 Agent 生成或操作 3D 场景的集成成本。项目近 30 天获 4291 stars，但原文未披露渲染质量、延迟与开源协议等信息，落地前需自行验证。",
           "tags": [
             "开源",
             "Agent"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Omega：面向前述长时运行、自我改进 Agent 与 Agent 团队的 TypeScript 开源框架",
+          "original_title": "future-agi/omega",
+          "url": "https://github.com/future-agi/omega",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 01:06",
+          "metric": "★ 8.9k",
+          "takeaway": "future-agi/omega 以 TypeScript 实现，采用 Apache-2.0 协议，定位为长时运行、可自我改进的自主 Agent 与 Agent 团队编排框架，近 30 天获约 4516 stars。仓库未披露任务成功率、上下文与状态持久化、并发调度开销等具体指标，架构取舍需查阅代码自行评估；接入前建议先验证长任务中断恢复与单位任务成本。",
+          "tags": [
+            "Agent",
+            "开源"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "DeskDive：Rust 桌面采集工具，支持 DeepSeek 与 MCP",
+          "original_title": "lymvista/DeskDive",
+          "url": "https://github.com/lymvista/DeskDive",
+          "extra_url": "",
+          "extra_label": "",
+          "source": "GitHub 新秀",
+          "date": "2027-01-03",
+          "published_at": "2027-01-03 01:05",
+          "metric": "★ 7.7k",
+          "takeaway": "DeskDive 是近 30 天新建的 Rust 项目，已获 4225 stars，体积约 10–14 MB，定位为 OpenAI Skydive 的开源替代；宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS 三端。模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型，并以 stdio MCP 形式暴露能力，便于接入 Agent 工具链。原文未披露开源协议与延迟测试方法，落地前需自行验证。",
+          "tags": [
+            "开源",
+            "MCP"
           ],
           "llm_summarized": true
         },
@@ -898,29 +915,12 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2027-01-02",
-          "published_at": "2027-01-02 04:13",
-          "metric": "★ 5.5k",
+          "published_at": "2027-01-02 21:22",
+          "metric": "★ 6.0k",
           "takeaway": "GitHub 新项目 wet-pixels 近 30 天获 5071 stars，用 Python 实现，定位为可接入任意游戏引擎的 AI Agent 技能与工具包，重点在 Godot 中提供实时 3D 光照与天气效果，把像素画生成和动态光照结合起来。原文未披露模型、许可证和性能指标，工程落地需自行验证引擎集成方式与资源管线。",
           "tags": [
             "Agent",
             "Godot"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "DeskDive：Rust 桌面采集工具，支持 DeepSeek 与 MCP",
-          "original_title": "lymvista/DeskDive",
-          "url": "https://github.com/lymvista/DeskDive",
-          "extra_url": "",
-          "extra_label": "",
-          "source": "GitHub 新秀",
-          "date": "2027-01-02",
-          "published_at": "2027-01-02 03:27",
-          "metric": "★ 7.6k",
-          "takeaway": "DeskDive 是近 30 天新建的 Rust 项目，已获 4225 stars，体积约 10–14 MB，定位为 OpenAI Skydive 的开源替代；宣称屏幕采集延迟低于 6 ms，覆盖 Linux、Windows、macOS 三端。模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型，并以 stdio MCP 形式暴露能力，便于接入 Agent 工具链。原文未披露开源协议与延迟测试方法，落地前需自行验证。",
-          "tags": [
-            "开源",
-            "MCP"
           ],
           "llm_summarized": true
         },
@@ -932,7 +932,7 @@
           "extra_label": "",
           "source": "GitHub 新秀",
           "date": "2026-12-31",
-          "metric": "★ 48.9k",
+          "metric": "★ 49.3k",
           "takeaway": "该项目是面向 macOS 的语音与屏幕 Agent，定位为 OpenAI Skydive 的开源替代，并宣称可配合任意模型使用。工程上可关注其桌面端交互与多模型接入方式，具体能力边界需结合代码和文档核实。",
           "tags": [
             "Agent",
@@ -1085,6 +1085,57 @@
       "description": "筛选 Hacker News 上高分 AI 工程讨论，看一线开发者真正在争论什么。",
       "items": [
         {
+          "title": "CoMaps 2026.12.27 发布：新增室内地图",
+          "original_title": "CoMaps release 2026.12.27 – Indoor maps",
+          "url": "https://www.comaps.app/news/2026-12-27/Release-2026.12.27-release-notes/",
+          "extra_url": "https://news.ycombinator.com/item?id=51159838",
+          "extra_label": "HN 讨论（76 评）",
+          "source": "Hacker News",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 21:29",
+          "metric": "▲ 275",
+          "takeaway": "CoMaps 发布 2026.12.27 版本，新增室内地图支持，相关发布说明登上 Hacker News 热门，获 275 赞、76 条评论。原文未披露室内地图的数据格式、覆盖范围或性能指标；对离线地图与室内导航场景的工程实现，可关注其后续文档与社区讨论。",
+          "tags": [
+            "开源",
+            "地图"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Maple Mono 8 发布：圆角等宽字体，支持可变字重",
+          "original_title": "Maple Mono 8: open-source rounded monospace font with variable weight",
+          "url": "https://font.subf.dev/?v=8",
+          "extra_url": "https://news.ycombinator.com/item?id=51157653",
+          "extra_label": "HN 讨论（68 评）",
+          "source": "Hacker News",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 16:15",
+          "metric": "▲ 231",
+          "takeaway": "Maple Mono 8 在 Hacker News 获得 231 赞、68 条评论，讨论集中在代码字体的可读性以及编辑器中的渲染细节。这款字体以圆角字形和可变字重轴为主要特点，同时保留编程连字（ligature）与 Nerd Font 图标兼容，适合作为终端和 IDE 中现有等宽字体的替代选择。原文未披露字形数量、语言覆盖范围和渲染性能等具体数据，因此在工程选型时，建议自行验证 CJK 字形覆盖和终端兼容性。",
+          "tags": [
+            "开源",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "Simon Willison 2026 年度回顾：LLM 主线是工具循环中的 Agent",
+          "original_title": "2026 in LLMs: The year of tools in a loop",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "extra_url": "https://news.ycombinator.com/item?id=51154827",
+          "extra_label": "HN 讨论（211 评）",
+          "source": "Simon Willison",
+          "date": "2027-01-02",
+          "published_at": "2027-01-02 09:14",
+          "metric": "▲ 409",
+          "takeaway": "作者第四次做年度回顾，把 2026 年概括为「工具循环中的 Agent」：Agent 已成为一类可用软件，模型实验室也借此找到商业模式（文中提到 Anthropic 完成万亿美元级 IPO，但没有给出估值细节）；95% 的代码由 AI 写出已不算稀奇，软件工程实践随之被重塑；数学、密码学、游戏开发领域出现「深蓝时刻」，并初现递归自我改进的迹象。该文属于宏观趋势观察，没有披露模型参数、价格与延迟等数据。",
+          "tags": [
+            "Agent",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
           "title": "OoOpsie：可视化观察 CPU 乱序执行",
           "original_title": "OoOpsie: watch a CPU run code out of order",
           "url": "https://ooopsie.dev/#program=sum-array",
@@ -1093,7 +1144,7 @@
           "source": "Hacker News",
           "date": "2027-01-02",
           "published_at": "2027-01-02 02:32",
-          "metric": "▲ 274",
+          "metric": "▲ 276",
           "takeaway": "Hacker News 热门讨论（274 赞、3 条评论）介绍 OoOpsie，提供交互式可视化让用户观察 CPU 乱序执行代码的过程，示例为 sum-array 程序。原文未披露支持架构、实现细节、性能指标或开源协议，适合作为理解乱序执行与微架构教学的参考。",
           "tags": [
             "CPU",
@@ -1110,10 +1161,27 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 22:12",
-          "metric": "▲ 442",
+          "metric": "▲ 710",
           "takeaway": "Hacker News 上 442 赞、406 条评论的讨论，主题是如何避免被单一 AI 供应商锁定。参与者交流的做法集中在以下几层：用统一网关或抽象层封装多家模型 API；把提示词与评测集做成可迁移资产；保留本地或自托管开源模型的退路；确保数据与向量索引可导出。讨论未形成统一工具清单，也无量化对比，但反映出工程团队把模型供应商当作可替换依赖的诉求。",
           "tags": [
             "LLM",
+            "工具链"
+          ],
+          "llm_summarized": true
+        },
+        {
+          "title": "OoOpsie：乱序流水线模拟器与交互式探索器",
+          "original_title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+          "url": "https://ooopsie.dev/",
+          "extra_url": "https://news.ycombinator.com/item?id=51146566",
+          "extra_label": "HN 讨论（110 评）",
+          "source": "Hacker News",
+          "date": "2027-01-01",
+          "published_at": "2027-01-01 21:29",
+          "metric": "▲ 285",
+          "takeaway": "OoOpsie 是面向乱序执行 CPU 流水线的交互式模拟器，用可视化方式展示指令调度、依赖关系与流水线状态，帮助建立现代处理器的性能直觉。HN 讨论获 285 赞、110 条评论；原文未披露支持的具体 ISA、微架构参数与开源协议，作为教学/分析工具复用前需核对。",
+          "tags": [
+            "体系结构",
             "工具链"
           ],
           "llm_summarized": true
@@ -1127,7 +1195,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 20:02",
-          "metric": "▲ 423",
+          "metric": "▲ 431",
           "takeaway": "Hacker News 上获得 390 赞、254 条评论的讨论围绕 Anthropic 账号邮箱不可更改展开：账号身份与邮箱强绑定，用户失去原邮箱或需要移交组织所有权时，缺少自助迁移路径。对工程团队的提醒是，把登录凭据与不可变账号 ID 分离，预先设计邮箱变更、所有权转移和离职交接流程；原帖未给出 Anthropic 官方政策、影响范围或修复时间表。",
           "tags": [
             "Anthropic",
@@ -1144,7 +1212,7 @@
           "source": "Hacker News",
           "date": "2027-01-01",
           "published_at": "2027-01-01 15:21",
-          "metric": "▲ 972",
+          "metric": "▲ 975",
           "takeaway": "GitHub issue 指出，Codex Desktop 在用户关闭 analytics 后仍把原始 Git diff 发往分析端点，说明遥测链路没有对源码内容做脱敏或摘要化。原文未披露受影响版本、上报域名与数据保留策略。工程参考：客户端工具应默认关闭遥测，用摘要或哈希替代 diff/patch 原文，并在出口代理或 CI 侧验证实际请求，形成可审计的合规基线。",
           "tags": [
             "Codex",
@@ -1212,7 +1280,7 @@
           "source": "Hacker News",
           "date": "2026-12-31",
           "published_at": "2026-12-31 23:01",
-          "metric": "▲ 1487",
+          "metric": "▲ 1504",
           "takeaway": "HN 热帖（1046 赞、376 条评论）指出，ChatGPT 桌面客户端在设置中关闭「改进模型训练」与数据分析开关后，仍会把本地代码文件上传至服务端。作者的复现表明该开关只约束训练用途，并不改变上传行为本身。对把内部仓库交给桌面客户端的团队，这提示应重新评估数据边界：隐私开关不等于本地处理；具体上传范围、保留周期与加密细节原文未给出量化说明。",
           "tags": [
             "安全",
@@ -1268,74 +1336,6 @@
           "tags": [
             "Anthropic",
             "安全"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：NYT 称 SpaceX 用 Anthropic 的 AI 训练 Grok",
-          "original_title": "SpaceX used Anthropic AI to train Grok",
-          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-          "extra_url": "https://news.ycombinator.com/item?id=51121955",
-          "extra_label": "HN 讨论（408 评）",
-          "source": "Hacker News",
-          "date": "2026-12-31",
-          "published_at": "2026-12-31 02:09",
-          "metric": "▲ 571",
-          "takeaway": "Hacker News 上关于 NYT 报道《SpaceX used Anthropic AI to train Grok》的讨论获 498 赞、408 条评论。报道称 SpaceX 在 Grok 的训练环节使用了 Anthropic 的 AI。原文未披露所用模型版本、数据规模与合作条款；对工程侧的参考是训练与合成数据供应链的跨厂商依赖，以及随之而来的合规问题。",
-          "tags": [
-            "Grok",
-            "训练数据"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：一份直观可视化的 LLM 工作原理入门指南",
-          "original_title": "How LLMs work, an intuitive and visual guide",
-          "url": "https://www.jonathanlhuang.com/llms/",
-          "extra_url": "https://news.ycombinator.com/item?id=51120884",
-          "extra_label": "HN 讨论（50 评）",
-          "source": "Hacker News",
-          "date": "2026-12-31",
-          "published_at": "2026-12-31 00:38",
-          "metric": "▲ 1144",
-          "takeaway": "一篇面向初学者的 LLM 原理可视化指南在 HN 获得 321 赞、50 条评论。文章用图解拆解 tokenization、注意力机制与 Transformer 前向过程，把抽象的矩阵运算落到具体流程上；评论主要讨论可视化的简化边界，以及它在解释注意力时的取舍。内容偏教学科普，未披露新模型、参数规模或基准数据，适合作为团队新人理解 LLM 内部流程的入门材料。",
-          "tags": [
-            "LLM",
-            "教程"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "HN 热议：批评 Anthropic 的文章获 205 赞、96 条评论",
-          "original_title": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
-          "url": "https://osano.ai/words/anthropic-is-evil",
-          "extra_url": "https://news.ycombinator.com/item?id=51107845",
-          "extra_label": "HN 讨论（96 评）",
-          "source": "Hacker News",
-          "date": "2026-12-30",
-          "published_at": "2026-12-30 02:35",
-          "metric": "▲ 780",
-          "takeaway": "Hacker News 上围绕 osano.ai 一篇批评 Anthropic 的文章展开讨论，共 205 赞、96 条评论，属社区观点类内容而非技术发布。原文未披露模型参数、价格或延迟等可量化指标，工程参考价值主要在观察 Anthropic 在安全叙事与商业行为上的社区口碑分歧，具体论据需回读原文与评论区自行判断。",
-          "tags": [
-            "Anthropic",
-            "社区热议"
-          ],
-          "llm_summarized": true
-        },
-        {
-          "title": "Kanti TTS：254KB 纯 CPU 开源神经 TTS 模型",
-          "original_title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
-          "url": "https://kantiai.com/",
-          "extra_url": "https://news.ycombinator.com/item?id=51104266",
-          "extra_label": "HN 讨论（79 评）",
-          "source": "Hacker News",
-          "date": "2026-12-29",
-          "published_at": "2026-12-29 22:34",
-          "metric": "▲ 257",
-          "takeaway": "Hacker News 上展示的 Kanti TTS 主打 254KB 的模型体积与纯 CPU 推理，无需 GPU 即可运行神经语音合成，并开源发布。对端侧、浏览器或资源受限环境下的语音播报场景有参考价值。原帖未披露延迟、音频质量指标和开源协议细节，需实测验证。",
-          "tags": [
-            "开源",
-            "TTS"
           ],
           "llm_summarized": true
         }
